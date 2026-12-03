@@ -212,7 +212,8 @@ dotnet run --project CsharpCourse/CsharpCourse/Herencia
 <div align="center">
 
 El contenido del curso pertenece a su autor.<br>
-**Curso de C# .NET** · Autor: **Héctor de León** · 🌐 [metalcode.io](https://metalcode.io/)
+**Curso de C# .NET** · Autor: **Héctor de León** · 🌐 [metalcode.io](https://metalcode.io/)<br>
+✅ Estas notas de estudio se comparten con autorización de Héctor de León (3 de diciembre de 2026).
 
 Hecho con 💻 y ☕ mientras aprendo C#.
 
