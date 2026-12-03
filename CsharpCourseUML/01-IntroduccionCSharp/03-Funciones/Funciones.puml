@@ -1,0 +1,100 @@
+@startuml Funciones
+' Diagrama de clases del proyecto Funciones (curso C# de Héctor de León)
+' Fuente: D:\Archivos\HdeLeon\CsharpCourse\CsharpCourse\Funciones\Program.cs
+
+title Funciones: Show, Sum y Mul
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam noteBackgroundColor #FFFDE7
+skinparam noteBorderColor #C9B458
+hide empty members
+
+class Program <<internal>> {
+    {static} - Main(args : string[]) : void
+    {static} - Mul(num1 : int, num2 : int) : int
+    {static} - Sum(num1 : int, num2 : int) : void
+    {static} - Show() : void
+}
+
+' ---------- Notas ----------
+
+note top of Program
+  **internal class Program**
+  **internal** = visible solo dentro de este proyecto.
+  Los métodos sin modificador son **private** (**-**).
+  Todos son **static** (subrayados): se llaman directo
+  desde Main, sin crear un objeto con **new**.
+end note
+
+note left of Program::Main
+  **Main: llamadas a las funciones**
+  <code>
+  int a = 1;          // declaradas pero no se usan
+  int b = 2;
+
+  Show();             // sin parámetros
+  Sum(1, 2);          // imprime 3
+  Sum(3, 4);          // imprime 7
+  int m = Mul(5, 5);  // guarda lo que regresa: 25
+  Console.WriteLine(m);
+  </code>
+  **Argumentos** = valores que se mandan: (1, 2), (5, 5).
+  **Parámetros** = variables que los reciben: num1, num2.
+  Una función se escribe **una vez** y se llama muchas.
+
+  **Salida completa:**
+  <code>
+  Hola soy un texto que se imprime desde función.
+  3
+  7
+  25
+  </code>
+end note
+
+note right of Program::Mul
+  **Función que regresa un valor**
+  Tipo de retorno **int** + **return**:
+  <code>
+  static int Mul(int num1, int num2)
+  {
+      return num1 * num2;
+  }
+  </code>
+  Quien la llama recibe el resultado
+  y lo puede guardar: <font:monospaced>int m = Mul(5, 5);</font>
+end note
+
+note right of Program::Sum
+  **Función void (no regresa nada)**
+  Calcula e imprime ella misma:
+  <code>
+  static void Sum(int num1, int num2)
+  {
+      int num3 = num1 + num2;
+      Console.WriteLine(num3);
+  }
+  </code>
+  **num3** es **local**: solo existe dentro de Sum.
+  Comparada con Mul: Sum **imprime**, Mul **regresa**.
+end note
+
+note right of Program::Show
+  **Función sin parámetros**
+  Paréntesis vacíos: <font:monospaced>Show();</font>
+  Siempre hace lo mismo: imprime el texto.
+end note
+
+legend right
+  **Partes de una función**
+  <font:monospaced>static int Mul(int num1, int num2) { return num1 * num2; }</font>
+  | parte | en el ejemplo |
+  | modificador | static |
+  | tipo de retorno | int |
+  | nombre | Mul |
+  | parámetros | (int num1, int num2) |
+  | cuerpo | { return num1 * num2; } |
+  **void** = no regresa nada (no lleva return con valor).
+endlegend
+
+@enduml

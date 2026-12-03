@@ -1,0 +1,17 @@
+# Este repositorio solo incluye el curso de C# y su material de estudio.
+# Todo lo demás de D:\Archivos\HdeLeon (otros cursos) queda fuera.
+/*
+!/.gitignore
+!/README.md
+!/CsharpCourse/
+!/CsharpCourseUML/
+
+# Archivos que Visual Studio genera al compilar (se vuelven a crear solos)
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# Configuración local de Claude Code
+.claude/

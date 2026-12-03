@@ -1,0 +1,97 @@
+@startuml Sobrecarga
+' Diagrama de clases y objetos del proyecto Sobrecarga (curso C# de Héctor de León)
+' Fuente: D:\Archivos\HdeLeon\CsharpCourse\CsharpCourse\Sobrecarga\Program.cs
+
+' Permite mezclar clases y objetos en el mismo diagrama
+allowmixing
+
+title Sobrecarga: tres métodos Sum en la clase Math
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam noteBackgroundColor #FFFDE7
+skinparam noteBorderColor #C9B458
+hide empty members
+
+' ===== Programa principal =====
+class Program {
+    {static} + Main(args : string[]) : void
+}
+
+' ===== Clase con métodos sobrecargados =====
+class Math {
+    + Sum(a : int, b : int) : int
+    + Sum(a : string, b : string) : int
+    + Sum(numbers : int[]) : int
+}
+
+' Math está declarada DENTRO de Program (clase anidada)
+Program +-- Math
+Program ..> Math : crea con new
+
+' ===== Objeto (instancia creada con new) =====
+object "math : Math" as math
+
+Math <.. math : <<instanceOf>>
+
+' ---------- Notas de POO ----------
+
+note left of Program
+  **Creación del objeto (instancia)**
+  Math no declara constructor, así que C# usa
+  el **constructor por defecto** (sin parámetros):
+  <code>
+  Math math = new Math();
+  </code>
+  **math** es el **objeto**; **Math** es la **clase**.
+  **Clase anidada**: Math está escrita dentro de
+  Program (el símbolo ⊕ en la línea).
+  Por eso aquí **Math** es esta clase y no
+  System.Math de .NET.
+end note
+
+note right of Math
+  **Sobrecarga de métodos**
+  Varios métodos con el **mismo nombre**
+  pero **distintos parámetros** (firma).
+  El compilador elige cuál ejecutar
+  según los argumentos que le pases.
+  El tipo de retorno **no** cuenta:
+  dos Sum que solo cambien el retorno
+  no compilan.
+end note
+
+note right of Math::"Sum(a : int, b : int)"
+  **Versión 1: dos int**
+  <code>
+  math.Sum(1, 2);   // 3
+  return a + b;
+  </code>
+end note
+
+note right of Math::"Sum(a : string, b : string)"
+  **Versión 2: dos string**
+  Convierte el texto a número antes de sumar:
+  <code>
+  math.Sum("1", "2");   // 3
+  return int.Parse(a) + int.Parse(b);
+  </code>
+  Con "1" y "2" sin convertir, + daría "12".
+end note
+
+note right of Math::"Sum(numbers : int[])"
+  **Versión 3: un arreglo de int**
+  Recorre el arreglo con **while**:
+  <code>
+  int[] numbers = new int[] { 1, 2, 5 };
+  math.Sum(numbers);   // 8
+
+  while (i < numbers.Length)
+  {
+      result += numbers[i];
+      i++;
+  }
+  </code>
+end note
+
+@enduml

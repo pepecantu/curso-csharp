@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>02 · Tipos de datos – código anotado</title>
+<link rel="stylesheet" href="_recursos/anotado.css">
+</head>
+<body>
+<script type="text/plain" id="codigo" data-fuente="TipoDeDatos\Program.cs">using System;
+using System.Transactions;
+
+namespace TipoDeDatos
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            int number = 12121;
+            double doubleNumber = 12.1212;
+            char character = 'A';
+            string name = "Josè";
+            bool isWorking = true;
+
+            Console.WriteLine(isWorking);
+        }
+    }
+}
+</script>
+<script>
+window.PAGINA = {
+  archivo: "02-TiposDeDatos",
+  proyecto: "TipoDeDatos",
+  resumen: "Los cinco tipos básicos de C#: entero, decimal, carácter, texto y verdadero/falso.",
+  sinUso: [2],
+  bloques: [
+    { de: 1, a: 5, color: "archivo", titulo: "El archivo y el namespace", intro: "Las líneas en gris no se usan: Visual Studio las agregó solo y se pueden borrar." },
+    { de: 6, a: 19, color: "main", titulo: "Program y Main: una variable de cada tipo" },
+  ],
+  notas: {
+    1:  ["Directiva using", "Importa <code>System</code>, donde está <code>Console</code>."],
+    2:  ["Directiva using (sin uso)", "Importa <code>System.Transactions</code>, pero no se usa. Se puede borrar."],
+    4:  ["Namespace", "Agrupa el código del proyecto bajo el nombre <code>TipoDeDatos</code>."],
+    6:  ["Declaración de clase", "Define la clase <code>Program</code>, que contiene a <code>Main</code>."],
+    8:  ["Método Main (punto de entrada)", "Lo primero que ejecuta .NET. <code>static</code>: sin crear objeto. <code>void</code>: no devuelve nada."],
+    10: ["Tipo int", "Número <b>entero</b>, sin decimales. Va de unos −2,100 millones a +2,100 millones."],
+    11: ["Tipo double", "Número <b>con decimales</b>. Se escribe con punto: <code>12.1212</code>."],
+    12: ["Tipo char", "<b>Un solo carácter</b>, entre comillas simples: <code>'A'</code>."],
+    13: ["Tipo string", "<b>Texto</b> de cualquier largo, entre comillas dobles."],
+    14: ["Tipo bool", "Solo puede ser <code>true</code> (verdadero) o <code>false</code> (falso). Es el tipo de las condiciones."],
+    16: ["Impresión", "Muestra el valor de <code>isWorking</code>. C# imprime los booleanos con mayúscula inicial: <code>True</code>."],
+    17: ["Cierre de Main", "Las variables de las líneas 10 a 13 se crean pero nunca se usan; por eso Visual Studio las marca con una advertencia."],
+    18: ["Cierre de Program", ""],
+    19: ["Cierre del namespace", "Fin del archivo."],
+  },
+  flujo: [
+    ".NET entra a <b>Main</b> (línea 8).",
+    "Crea las cinco variables, una de cada tipo (líneas 10–14).",
+    "Imprime solo la de tipo <code>bool</code> (línea 16).",
+    "Main termina.",
+  ],
+  salida: "True",
+  clave: "El tipo decide qué puede guardar una variable. C# no te deja guardar un texto en un <code>int</code> ni un decimal en un <code>char</code>: lo detecta antes de ejecutar.",
+};
+</script>
+<script src="_recursos/anotado.js"></script>
+</body>
+</html>

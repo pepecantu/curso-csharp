@@ -1,0 +1,93 @@
+@startuml SentenciaIf
+' Diagrama de actividad del proyecto SentenciaIfElseIf (curso C# de Héctor de León)
+' Fuente: D:\Archivos\HdeLeon\CsharpCourse\CsharpCourse\SentenciaIfElseIf\Program.cs
+
+title Sentencia if / else if / else: ¿comes o no comes?
+
+skinparam shadowing false
+skinparam noteBackgroundColor #FFFDE7
+skinparam noteBorderColor #C9B458
+skinparam activityBackgroundColor #F5F5F5
+skinparam activityBorderColor #555555
+skinparam partitionBorderColor #888888
+skinparam activityDiamondBackgroundColor #E3F2FD
+
+partition "Main" {
+  start
+  #C8E6C9:bool areYouHungry = true<U+003B>|
+  #C8E6C9:bool youHavveMoney = true<U+003B>|
+
+  if (areYouHungry && youHavveMoney\n&& IsOpenRestautant("Lonches pepe", 8)) then (true)
+    :Console.WriteLine("come")<U+003B><
+  else (false)
+    #C8E6C9:Console.WriteLine("No comes")<U+003B><
+  endif
+  note right
+    **if / else**
+    <code>
+    if (condición)
+    {
+        // se ejecuta si es true
+    }
+    else
+    {
+        // se ejecuta si es false
+    }
+    </code>
+    **&&** (AND) = las tres deben ser true.
+    Se evalúa de izquierda a derecha y si una
+    es false **ya no revisa las demás**.
+    Aquí las dos primeras son true, así que
+    **sí** llama a IsOpenRestautant(...), que regresa
+    **false** → se imprime **No comes**.
+  end note
+  stop
+}
+
+partition "IsOpenRestautant(string name, int hour = 0)  —  función local" {
+  start
+  note right
+    **Función local**: está declarada **dentro** de Main,
+    así que solo Main la puede usar.
+    Regresa **bool**: true o false.
+    **int hour = 0** = parámetro **opcional**:
+    si no se manda, vale 0.
+    Llamada: name = "Lonches pepe", hour = **8**
+  end note
+
+  if (name == "Lonches pepe"\n&& hour > 8 && hour < 23) then (true)
+    :return true<U+003B>;
+  elseif (name == "Restaurant 24 horas") then (true)
+    :return true<U+003B>;
+  else (false)
+    #C8E6C9:return false<U+003B>;
+    note right
+    **if / else if / else**
+    Revisa las condiciones **en orden** y ejecuta
+    **solo la primera** que sea true.
+    Si ninguna lo es, ejecuta el **else**.
+
+    Con hour = **8**: <font:monospaced>8 > 8</font> es **false**
+    (8 no es mayor que 8), así que el primer if falla.
+    El nombre no es "Restaurant 24 horas" → **else**.
+    Para que abriera a las 8 tendría que ser <font:monospaced>hour >= 8</font>.
+
+    **==** compara (¿es igual?); **=** asigna.
+    end note
+  endif
+  stop
+}
+
+legend right
+  **Verde** = lo que se ejecuta con los valores del código.
+  **Salida:** <font:monospaced>No comes</font>
+  ----
+  **Operadores usados**
+  | operador | significado |
+  | && | y (AND): todas true |
+  | == | igual a |
+  | > | mayor que |
+  | < | menor que |
+endlegend
+
+@enduml

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>01 · Variables – código anotado</title>
+<link rel="stylesheet" href="_recursos/anotado.css">
+</head>
+<body>
+<script type="text/plain" id="codigo" data-fuente="Variables\Program.cs">using System;
+
+namespace Variables
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            int number1 = 1;
+            int number2 = 2;
+
+            Console.WriteLine(number1);
+            Console.WriteLine(number2);
+
+            number1 = 3;
+
+            Console.WriteLine(number1);
+
+            int number3 = number1 + number2;
+            Console.WriteLine(number3);
+                
+        }
+    }
+}
+</script>
+<script>
+window.PAGINA = {
+  archivo: "01-Variables",
+  proyecto: "Variables",
+  resumen: "Cómo se crea una variable, cómo se muestra su valor, cómo se cambia y cómo se usa en una operación.",
+  bloques: [
+    { de: 1, a: 4, color: "archivo", titulo: "El archivo y el namespace", intro: "Lo que va antes de cualquier clase: qué bibliotecas se importan y en qué namespace vive el código." },
+    { de: 5, a: 24, color: "main", titulo: "Program y Main: crear, mostrar y cambiar variables", intro: "Todo el ejercicio sucede dentro de <b>Main</b>, el método donde arranca el programa." },
+  ],
+  notas: {
+    1:  ["Directiva using", "Importa <code>System</code>, donde está <code>Console</code>. Sin esta línea habría que escribir <code>System.Console.WriteLine</code>."],
+    3:  ["Namespace", "Agrupa el código del proyecto bajo el nombre <code>Variables</code>."],
+    5:  ["Declaración de clase", "Define la clase <code>Program</code>. Aquí solo sirve para contener a <code>Main</code>."],
+    7:  ["Método Main (punto de entrada)", "Lo primero que ejecuta .NET. <code>static</code>: se puede llamar sin crear un objeto. <code>void</code>: no devuelve nada. <code>string[] args</code>: argumentos opcionales que llegan desde la consola."],
+    9:  ["Declaración + inicialización", "Crea una variable de tipo <code>int</code> (número entero) llamada <code>number1</code> y le guarda el valor 1."],
+    10: ["Declaración + inicialización", "Otra variable entera, <code>number2</code>, con el valor 2."],
+    12: ["Impresión", "<code>Console.WriteLine</code> muestra el valor de <code>number1</code> en la consola y salta de línea → <code>1</code>."],
+    13: ["Impresión", "Muestra <code>2</code>."],
+    15: ["Reasignación", "Cambia el valor de <code>number1</code> a 3. No lleva <code>int</code> porque la variable ya existe. El 1 anterior se pierde."],
+    17: ["Impresión", "Ahora muestra <code>3</code>: una variable guarda solo su último valor."],
+    19: ["Declaración + operación", "Suma <code>number1 + number2</code> (3 + 2) y guarda el resultado, 5, en una variable nueva."],
+    20: ["Impresión", "Muestra <code>5</code>."],
+    22: ["Cierre de Main", "Al llegar aquí el programa termina."],
+    23: ["Cierre de Program", ""],
+    24: ["Cierre del namespace", "Fin del archivo."],
+  },
+  flujo: [
+    ".NET entra a <b>Main</b> (línea 7).",
+    "Se crean <code>number1 = 1</code> y <code>number2 = 2</code> y se imprimen (líneas 9–13).",
+    "<code>number1</code> cambia a 3 y se imprime (líneas 15–17).",
+    "Se calcula <code>number3 = 3 + 2</code> y se imprime 5 (líneas 19–20).",
+    "Main llega a su <code>}</code> y el programa termina.",
+  ],
+  salida: "1\n2\n3\n5",
+  clave: "Una variable es un espacio con nombre y tipo. Se declara una sola vez (con su tipo, como <code>int</code>) y después solo se le asignan valores nuevos.",
+};
+</script>
+<script src="_recursos/anotado.js"></script>
+</body>
+</html>

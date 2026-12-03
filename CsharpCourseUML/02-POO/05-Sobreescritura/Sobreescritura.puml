@@ -1,0 +1,176 @@
+@startuml Sobreescritura
+' Diagrama de clases y objetos del proyecto Sobreescritura (curso C# de Héctor de León)
+' Fuente: D:\Archivos\UML\02-POO\05-Sobreescritura\Program.cs
+' (copia de D:\Archivos\HdeLeon\CsharpCourse\CsharpCourse\Sobreescritura\Program.cs)
+
+' Permite mezclar clases y objetos en el mismo diagrama
+allowmixing
+
+title Sobreescritura: virtual y override (A / B y Sale / SaleWithTax)
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam noteBackgroundColor #FFFDE7
+skinparam noteBorderColor #C9B458
+hide empty members
+
+' ===== Programa principal =====
+class Program {
+    {static} + Main(args : string[]) : void
+}
+
+' ===== Ejemplo 1: A y B =====
+class A {
+    + <<virtual>> Hi() : string
+}
+
+class B {
+    + <<override>> Hi() : string
+}
+
+A <|-- B : hereda de
+
+' ===== Ejemplo 2: Sale y SaleWithTax =====
+class Sale {
+    - _amounts : decimal[]
+    - _n : int
+    - _end : int
+    __
+    + <<constructor>> Sale(n : int)
+    + Add(amount : decimal) : void
+    + <<virtual>> GetTotal() : decimal
+}
+
+class SaleWithTax {
+    - _tax : decimal
+    __
+    + <<constructor>> SaleWithTax(n : int, tax : decimal)
+    + <<override>> GetTotal() : decimal
+}
+
+Sale <|-- SaleWithTax : hereda de
+
+' ===== Objetos (instancias creadas con new) =====
+object "b : B" as b
+
+object "sale : Sale" as sale {
+    _amounts = [2, 3, 0, 0, ... 0]
+    _n = 10
+    _end = 2
+}
+
+object "saleWithTax : SaleWithTax" as saleWithTax {
+    _amounts = [2, 3, 0, 0, ... 0]
+    _n = 10
+    _end = 2
+    _tax = 1.16
+}
+
+B <.. b : <<instanceOf>>
+Sale <.. sale : <<instanceOf>>
+SaleWithTax <.. saleWithTax : <<instanceOf>>
+
+' ---------- Notas de POO ----------
+
+note right of Program
+  **Creación de objetos (instancias)**
+  Con **new** se llama al constructor:
+  <code>
+  B b = new B();
+  Sale sale = new Sale(10);
+  SaleWithTax saleWithTax = new SaleWithTax(10, 1.16m);
+  </code>
+  **B** no escribe constructor: C# le da uno
+  **por defecto** (sin parámetros).
+  Luego llama a sus **métodos**:
+  <code>
+  b.Hi();               // "Hola soy AHola soy B"
+  sale.Add(2);  sale.Add(3);
+  sale.GetTotal();      // 5
+  saleWithTax.GetTotal(); // 5.80  (5 * 1.16)
+  </code>
+  El mismo nombre **GetTotal()** da resultados
+  distintos según la clase del objeto.
+end note
+
+note top of A
+  **Clase base** (padre)
+  Solo tiene un **método**, sin campos.
+end note
+
+note right of A::Hi
+  **Método virtual**
+  **virtual** = permite que una hija
+  lo **reemplace** con **override**.
+  Sin virtual, la hija no podría usar override.
+  <code>
+  return "Hola soy A";
+  </code>
+end note
+
+note right of B::Hi
+  **Sobreescritura (override)**
+  Mismo nombre, mismos parámetros y
+  mismo tipo de retorno que en A.
+  **base.Hi()** llama a la versión del padre
+  y le agrega texto:
+  <code>
+  return base.Hi() + "Hola soy B";
+  </code>
+end note
+
+note right of Sale::_amounts
+  **Campos / atributos**
+  **-** = private (**encapsulamiento**).
+  **_amounts** = arreglo de montos
+  **_n** = tamaño máximo
+  **_end** = cuántos se han agregado
+end note
+
+note right of Sale::Sale
+  **Constructor**
+  Crea el arreglo con **n** lugares:
+  <code>
+  _amounts = new decimal[n];
+  </code>
+end note
+
+note right of Sale::Add
+  **Método**
+  Guarda el monto solo si hay lugar:
+  <code>
+  if (_end < _n)
+  </code>
+end note
+
+note right of Sale::GetTotal
+  **Método virtual**
+  Suma todo el arreglo con un **while**.
+  Recorre los 10 lugares (**_amounts.Length**);
+  los vacíos valen 0, por eso da 5.
+end note
+
+note left of SaleWithTax
+  **Clase derivada** (hija)
+  **: Sale** = hereda de Sale.
+  **Constructor** que llama al de la base
+  y guarda su propio campo:
+  <code>
+  : base(n)
+  _tax = tax;
+  </code>
+  **override GetTotal()** reutiliza la suma
+  del padre y le aplica el impuesto:
+  <code>
+  return base.GetTotal() * _tax;
+  </code>
+  **Add()** no se reescribe: se **hereda** tal cual.
+end note
+
+note bottom of saleWithTax
+  **Objeto** de la hija: tiene los campos
+  heredados de Sale **y** su propio **_tax**.
+  1.16**m** = literal decimal.
+end note
+
+@enduml

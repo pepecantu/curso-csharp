@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>09 · Clases y objetos – código anotado</title>
+<link rel="stylesheet" href="_recursos/anotado.css">
+</head>
+<body>
+<script type="text/plain" id="codigo" data-fuente="ClasesYObjetos\Program.cs">using System;
+using System.Data.SqlTypes;
+
+namespace ClasesYObjetos
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Sale sale1 = new Sale(100, DateTime.Now);
+            Sale sale2 = new Sale(200, DateTime.Now);
+            Console.WriteLine(sale1.GetInfo());
+            Console.WriteLine(sale2.GetInfo());
+        }
+    }
+
+    class Sale
+    {
+        int total;
+        DateTime date;
+
+        public Sale(int total, DateTime date)
+        {
+            this.total = total;
+            this.date = date;
+        }
+
+        public string GetInfo()
+        {
+            return total + " " + date.ToLongDateString();
+        }
+    }
+}
+</script>
+<script>
+window.PAGINA = {
+  archivo: "09-ClasesYObjetos",
+  proyecto: "ClasesYObjetos",
+  resumen: "Qué es una clase (el molde), qué es un objeto (algo hecho con el molde), y cómo un constructor le da sus datos a cada objeto.",
+  tipos: ["Sale"],
+  sinUso: [2],
+  bloques: [
+    { de: 1, a: 5, color: "archivo", titulo: "El archivo y el namespace", intro: "La línea en gris no se usa: Visual Studio la agregó sola." },
+    { de: 6, a: 16, color: "main", titulo: "Program y Main: crear y usar objetos", intro: "Main crea <b>dos objetos</b> con la misma clase; cada uno guarda sus propios datos." },
+    { de: 17, a: 33, color: "clase", titulo: "La clase Sale (el molde)", intro: "Describe qué <b>datos</b> tiene cada venta (campos) y qué <b>puede hacer</b> (métodos)." },
+  ],
+  notas: {
+    1:  ["Directiva using", "Importa <code>System</code>, donde están <code>Console</code> y <code>DateTime</code>."],
+    2:  ["Directiva using (sin uso)", "No se usa. Se puede borrar."],
+    4:  ["Namespace", "Agrupa el código bajo el nombre <code>ClasesYObjetos</code>."],
+    6:  ["Declaración de clase", "Define <code>Program</code>, que contiene a <code>Main</code>."],
+    8:  ["Método Main (punto de entrada)", "Lo primero que ejecuta .NET."],
+    10: ["Instanciación", "<code>new Sale(...)</code> <b>crea un objeto</b> con total 100 y la fecha y hora actuales (<code>DateTime.Now</code>). Se guarda en la variable <code>sale1</code>."],
+    11: ["Instanciación", "Mismo molde, <b>otro objeto</b> con sus propios datos: total 200."],
+    12: ["Llamada a método", "Le pide a <code>sale1</code> su información → “100” + la fecha."],
+    13: ["Llamada a método", "El mismo método, pero sobre <code>sale2</code>: usa los datos de <b>ese</b> objeto → “200” + la fecha."],
+    14: ["Cierre de Main", "Termina el programa."],
+    15: ["Cierre de Program", ""],
+    17: ["Declaración de clase", "El molde <code>Sale</code> (venta)."],
+    19: ["Campo", "Guarda el total. Sin modificador de acceso, un campo es <code>private</code> por defecto: solo Sale lo puede usar."],
+    20: ["Campo", "<code>DateTime</code> es el tipo de .NET para guardar fecha y hora."],
+    22: ["Constructor", "Se llama igual que la clase y no tiene tipo de retorno. Se ejecuta con cada <code>new Sale(...)</code>."],
+    24: ["this", "El parámetro y el campo se llaman igual. <code>this.total</code> es el <b>campo</b> del objeto; <code>total</code> solo es el <b>parámetro</b>."],
+    25: ["this", "Lo mismo con la fecha."],
+    26: ["Cierre del constructor", ""],
+    28: ["Método público", "<code>public</code>: se puede llamar desde Main. <code>string</code>: devuelve un texto."],
+    30: ["return", "Une el total, un espacio y la fecha en formato largo (<code>ToLongDateString()</code>)."],
+    31: ["Cierre del método", ""],
+    32: ["Cierre de Sale", ""],
+    33: ["Cierre del namespace", "Fin del archivo."],
+  },
+  flujo: [
+    ".NET entra a <b>Main</b>.",
+    "Línea 10: <code>new Sale(100, ...)</code> ejecuta el constructor (líneas 22–26), que guarda 100 y la fecha en los campos de <code>sale1</code>.",
+    "Línea 11: otro <code>new</code> crea <code>sale2</code> con 200. Los campos de sale1 no cambian.",
+    "Líneas 12–13: <code>GetInfo()</code> se ejecuta dos veces, y cada vez usa los datos de su objeto.",
+    "Main termina.",
+  ],
+  salida: "100 jueves, 3 de diciembre de 2026\n200 jueves, 3 de diciembre de 2026",
+  salidaNota: "La fecha será la del día en que lo ejecutes, y su formato depende del idioma de Windows.",
+  clave: "La <b>clase</b> es el molde y el <b>objeto</b> es lo que se crea con <code>new</code>. Puedes crear muchos objetos con la misma clase, y cada uno guarda sus propios datos.",
+};
+</script>
+<script src="_recursos/anotado.js"></script>
+</body>
+</html>

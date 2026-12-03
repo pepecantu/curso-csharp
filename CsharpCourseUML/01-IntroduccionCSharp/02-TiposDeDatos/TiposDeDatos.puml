@@ -1,0 +1,79 @@
+@startuml TiposDeDatos
+' Diagrama de actividad del proyecto TipoDeDatos (curso C# de Héctor de León)
+' Fuente: D:\Archivos\HdeLeon\CsharpCourse\CsharpCourse\TipoDeDatos\Program.cs
+
+title Tipos de datos: int, double, char, string y bool
+
+skinparam shadowing false
+skinparam noteBackgroundColor #FFFDE7
+skinparam noteBorderColor #C9B458
+skinparam activityBackgroundColor #F5F5F5
+skinparam activityBorderColor #555555
+skinparam partitionBorderColor #888888
+
+start
+
+partition "Números" {
+  :int number = 12121<U+003B>|
+  note right
+    **int** = número **entero** (sin decimales).
+    Ocupa 32 bits: de -2,147,483,648
+    a 2,147,483,647.
+  end note
+
+  :double doubleNumber = 12.1212<U+003B>|
+  note right
+    **double** = número con **decimales**.
+    Se escribe con **punto**: <font:monospaced>12.1212</font>
+    <font:monospaced>int x = 12.5;</font> da error: un int
+    no puede guardar decimales.
+  end note
+}
+
+partition "Texto" {
+  :char character = 'A'<U+003B>|
+  note right
+    **char** = **un solo** carácter.
+    Va entre comillas **simples**: <font:monospaced>'A'</font>
+  end note
+
+  :string name = "Josè"<U+003B>|
+  note right
+    **string** = **texto** (cero o más caracteres).
+    Va entre comillas **dobles**: <font:monospaced>"Josè"</font>
+    <font:monospaced>'A'</font> es char; <font:monospaced>"A"</font> es string.
+  end note
+}
+
+partition "Lógico" {
+  :bool isWorking = true<U+003B>|
+  note right
+    **bool** = solo **true** o **false** (verdadero o falso).
+    Se usa en condiciones (tema **Sentencia If**).
+  end note
+
+  :Console.WriteLine(isWorking)<U+003B><
+  note right
+    **Salida:** <font:monospaced>True</font>
+    C# imprime el bool con **mayúscula**
+    (True / False), aunque en el código
+    se escribe en minúscula (true / false).
+  end note
+}
+
+stop
+
+legend right
+  **Resumen de tipos**
+  | tipo | guarda | ejemplo |
+  | int | entero | 12121 |
+  | double | decimal | 12.1212 |
+  | char | un carácter | 'A' |
+  | string | texto | "Josè" |
+  | bool | verdadero / falso | true |
+  ----
+  C# es de **tipado fuerte**: cada variable
+  tiene un tipo y solo guarda valores de ese tipo.
+endlegend
+
+@enduml

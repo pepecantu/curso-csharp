@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>06 · Arreglos – código anotado</title>
+<link rel="stylesheet" href="_recursos/anotado.css">
+</head>
+<body>
+<script type="text/plain" id="codigo" data-fuente="Arreglos\Program.cs">using System;
+
+namespace Arreglos
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            string[] friends = new string[7]
+            {
+                "Pancho",
+                "Paco",
+                "Ana",
+                "Ruben",
+                "Karla",
+                "Luis",
+                null
+            };
+                
+            friends[0] = "José";
+
+            Console.WriteLine(friends[0]);
+            Console.WriteLine(friends[1]);
+            Console.WriteLine(friends[2]);
+            Console.WriteLine(friends[3]);
+            Console.WriteLine(friends[4]);
+            Console.WriteLine(friends[5]);
+            Console.WriteLine(friends[6]);
+            friends[6] = "Angel";
+            Console.WriteLine(friends[6]);
+        }
+    }
+}
+</script>
+<script>
+window.PAGINA = {
+  archivo: "06-Arreglos",
+  proyecto: "Arreglos",
+  resumen: "Cómo guardar varios valores del mismo tipo bajo un solo nombre, y cómo leerlos y cambiarlos por su posición (índice).",
+  bloques: [
+    { de: 1, a: 4, color: "archivo", titulo: "El archivo y el namespace" },
+    { de: 5, a: 8, color: "main", titulo: "Program y Main" },
+    { de: 9, a: 18, color: "main", titulo: "Crear el arreglo", intro: "Un arreglo de 7 posiciones. Los índices van del <b>0 al 6</b>, no del 1 al 7." },
+    { de: 19, a: 30, color: "main", titulo: "Cambiar y leer posiciones" },
+    { de: 31, a: 33, color: "main", titulo: "Cierres" },
+  ],
+  notas: {
+    1:  ["Directiva using", "Importa <code>System</code>, donde está <code>Console</code>."],
+    3:  ["Namespace", "Agrupa el código bajo el nombre <code>Arreglos</code>."],
+    5:  ["Declaración de clase", "Define <code>Program</code>, que contiene a <code>Main</code>."],
+    7:  ["Método Main (punto de entrada)", "Lo primero que ejecuta .NET."],
+    9:  ["Declaración de arreglo", "<code>string[]</code>: arreglo de textos. <code>new string[7]</code> reserva <b>7 posiciones</b>."],
+    10: ["Inicializador", "Las llaves dan los valores iniciales, en orden. Se cierra en la línea 18."],
+    11: ["Posición [0]", "“Pancho”. Se reemplaza en la línea 20."],
+    12: ["Posición [1]", "“Paco”."],
+    13: ["Posición [2]", "“Ana”."],
+    14: ["Posición [3]", "“Ruben”."],
+    15: ["Posición [4]", "“Karla”."],
+    16: ["Posición [5]", "“Luis”."],
+    17: ["Posición [6] = null", "<code>null</code> significa “sin valor”. Hay que poner los 7 valores porque se pidió un tamaño de 7."],
+    18: ["Fin del inicializador", "El <code>;</code> termina la instrucción que empezó en la línea 9."],
+    20: ["Asignación por índice", "Reemplaza la posición 0: ahora vale “José”."],
+    22: ["Lectura por índice", "Imprime la posición 0 → José."],
+    23: ["Lectura por índice", "Posición 1 → Paco."],
+    24: ["Lectura por índice", "Posición 2 → Ana."],
+    25: ["Lectura por índice", "Posición 3 → Ruben."],
+    26: ["Lectura por índice", "Posición 4 → Karla."],
+    27: ["Lectura por índice", "Posición 5 → Luis."],
+    28: ["Lectura de null", "La posición 6 está vacía: imprime una <b>línea en blanco</b>."],
+    29: ["Asignación por índice", "Llena la posición 6 con “Angel”."],
+    30: ["Lectura por índice", "Ahora sí muestra Angel."],
+    31: ["Cierre de Main", "Termina el programa."],
+    32: ["Cierre de Program", ""],
+    33: ["Cierre del namespace", "Fin del archivo."],
+  },
+  flujo: [
+    ".NET entra a <b>Main</b> y crea el arreglo con 6 nombres y un hueco (<code>null</code>).",
+    "Línea 20: cambia “Pancho” por “José” en la posición 0.",
+    "Líneas 22–28: imprime las 7 posiciones, una por una; la última sale vacía.",
+    "Línea 29: llena la posición 6 con “Angel” y la imprime.",
+    "Main termina.",
+  ],
+  salida: "José\nPaco\nAna\nRuben\nKarla\nLuis\n\nAngel",
+  salidaNota: "La línea vacía antes de “Angel” es la posición 6 cuando todavía valía null.",
+  clave: "Un arreglo guarda varios valores del mismo tipo bajo un solo nombre. Cada valor se alcanza con su <b>índice</b>, que empieza en 0. Su tamaño es fijo: si pides 7 posiciones, no puedes agregar una octava.",
+};
+</script>
+<script src="_recursos/anotado.js"></script>
+</body>
+</html>

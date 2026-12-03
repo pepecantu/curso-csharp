@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>07 · while y do while – código anotado</title>
+<link rel="stylesheet" href="_recursos/anotado.css">
+</head>
+<body>
+<script type="text/plain" id="codigo" data-fuente="While\Program.cs">using System;
+
+namespace While
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            int i = 0;
+
+            while(i < 21)
+            {
+                Console.WriteLine("Iteración de i " + i);
+                i++;
+            }
+
+            Console.WriteLine("\n------------------");
+
+            int j = 0;
+            int ultimoNumero = 10;
+
+            while(j < 21)
+            {
+                if (j > 10)                    
+                    break;
+
+                Console.WriteLine("Iteración de j " + j);
+                j++;                
+            }
+
+            Console.WriteLine($"---Iteración de j interumpida en: {ultimoNumero} por la condición if---\n");
+
+
+            Console.WriteLine("---Iteracion de strings con while---");
+            string[] friends = new string[6]
+            {
+                "Pancho",
+                "Paco",
+                "Ana",
+                "Ruben",
+                "Karla",
+                "Luis"             
+            };            
+            
+            int index = 0;
+            
+            while(index < friends.Length)
+            {
+                Console.WriteLine(friends[index]);
+                index++;
+            }
+
+            Console.WriteLine("\n---Usando el do while para ejecutar de perdido una vez---");
+
+            index = 0;
+
+            do
+            {
+                Console.WriteLine(friends[index]);
+                index++;
+
+            } while (false); // Entra una vez y termina obligatoriamente
+
+
+            
+        }
+    }
+}
+</script>
+<script>
+window.PAGINA = {
+  archivo: "07-WhileDoWhile",
+  proyecto: "While",
+  resumen: "Cómo repetir código mientras se cumpla una condición: <code>while</code>, cómo salir antes con <code>break</code>, cómo recorrer un arreglo y en qué se distingue <code>do while</code>.",
+  bloques: [
+    { de: 1, a: 4, color: "archivo", titulo: "El archivo y el namespace" },
+    { de: 5, a: 8, color: "main", titulo: "Program y Main" },
+    { de: 9, a: 17, color: "main", titulo: "while básico: contar de 0 a 20" },
+    { de: 18, a: 32, color: "main", titulo: "while con break: salir antes de tiempo" },
+    { de: 33, a: 52, color: "main", titulo: "while para recorrer un arreglo" },
+    { de: 53, a: 63, color: "main", titulo: "do while: se ejecuta al menos una vez" },
+    { de: 64, a: 68, color: "main", titulo: "Cierres" },
+  ],
+  notas: {
+    1:  ["Directiva using", "Importa <code>System</code>, donde está <code>Console</code>."],
+    3:  ["Namespace", "Agrupa el código bajo el nombre <code>While</code>."],
+    5:  ["Declaración de clase", "Define <code>Program</code>, que contiene a <code>Main</code>."],
+    7:  ["Método Main (punto de entrada)", "Lo primero que ejecuta .NET."],
+    9:  ["Contador", "La variable que controla el ciclo. Empieza en 0."],
+    11: ["while", "Repite el bloque <b>mientras</b> la condición sea true. La condición se revisa <b>antes</b> de cada vuelta."],
+    13: ["Impresión", "Une el texto con el valor de <code>i</code> usando <code>+</code>."],
+    14: ["Incremento", "<code>i++</code> suma 1 a <code>i</code>. Sin esta línea, <code>i</code> siempre valdría 0 y el ciclo no terminaría nunca (<b>ciclo infinito</b>)."],
+    15: ["Fin de la vuelta", "Regresa a la línea 11. Cuando <code>i</code> llega a 21, la condición es false y sale. Da 21 vueltas (del 0 al 20)."],
+    17: ["Separador", "<code>\\n</code> dentro de un texto es un salto de línea: deja una línea en blanco antes de los guiones."],
+    19: ["Contador", "Segundo contador, <code>j</code>, empezando en 0."],
+    20: ["Variable informativa", "Vale 10 fijo. Solo se usa para el mensaje de la línea 31; no se calcula."],
+    22: ["while", "Según la condición iría del 0 al 20, pero el <code>break</code> lo corta antes."],
+    24: ["if sin llaves", "Si un <code>if</code> tiene una sola instrucción, las llaves son opcionales. Cuando <code>j</code> vale 11, se cumple."],
+    25: ["break", "Sale del ciclo <b>de inmediato</b>, aunque la condición del while siga siendo true."],
+    27: ["Impresión", "Se imprime de j 0 a j 10."],
+    28: ["Incremento", ""],
+    29: ["Fin de la vuelta", "Regresa a la línea 22."],
+    31: ["Texto interpolado", "Con <code>$</code> antes de las comillas puedes meter variables entre <code>{ }</code> dentro del texto. El <code>\\n</code> final deja una línea en blanco."],
+    34: ["Título", "Imprime un encabezado."],
+    35: ["Arreglo", "Seis nombres, en las posiciones 0 a 5."],
+    36: ["Inicializador", "Se cierra en la línea 43."],
+    37: ["Posición [0]", "Pancho"],
+    38: ["Posición [1]", "Paco"],
+    39: ["Posición [2]", "Ana"],
+    40: ["Posición [3]", "Ruben"],
+    41: ["Posición [4]", "Karla"],
+    42: ["Posición [5]", "Luis"],
+    43: ["Fin del inicializador", "El <code>;</code> termina la instrucción de la línea 35."],
+    45: ["Índice", "Empieza en la primera posición, la 0."],
+    47: ["while con Length", "<code>friends.Length</code> es el tamaño del arreglo (6). Recorre los índices del 0 al 5. Usar <code>Length</code> en vez de escribir 6 evita errores si el arreglo cambia."],
+    49: ["Lectura por índice", "Imprime el nombre de la posición actual."],
+    50: ["Incremento", "Pasa a la siguiente posición."],
+    51: ["Fin de la vuelta", ""],
+    53: ["Título", "Con <code>\\n</code> al inicio: deja una línea en blanco antes."],
+    55: ["Reinicio", "Regresa el índice a 0. No lleva <code>int</code> porque <code>index</code> ya existe."],
+    57: ["do", "Empieza un <b>do while</b>: primero se ejecuta el bloque y la condición se revisa <b>al final</b>."],
+    59: ["Impresión", "Imprime Pancho."],
+    60: ["Incremento", ""],
+    62: ["while (false)", "La condición se revisa después de la primera vuelta. Como es false, sale. Por eso un do while se ejecuta <b>al menos una vez</b>, aunque la condición sea falsa desde el principio."],
+    66: ["Cierre de Main", "Termina el programa."],
+    67: ["Cierre de Program", ""],
+    68: ["Cierre del namespace", "Fin del archivo."],
+  },
+  flujo: [
+    "<b>Primer while</b>: imprime “Iteración de i” del 0 al 20 y sale cuando i vale 21.",
+    "Imprime una línea en blanco y los guiones.",
+    "<b>Segundo while</b>: imprime j del 0 al 10. Cuando j vale 11, el <code>if</code> se cumple y <code>break</code> lo saca.",
+    "Imprime el mensaje con la variable interpolada y el título del siguiente ejercicio.",
+    "<b>Tercer while</b>: recorre el arreglo con <code>index</code> del 0 al 5 e imprime los 6 nombres.",
+    "<b>do while</b>: imprime Pancho una vez; al revisar <code>while (false)</code> sale. Main termina.",
+  ],
+  salida: Array.from({ length: 21 }, (_, i) => "Iteración de i " + i).join("\n")
+    + "\n\n------------------\n"
+    + Array.from({ length: 11 }, (_, j) => "Iteración de j " + j).join("\n")
+    + "\n---Iteración de j interumpida en: 10 por la condición if---\n\n"
+    + "---Iteracion de strings con while---\nPancho\nPaco\nAna\nRuben\nKarla\nLuis\n\n"
+    + "---Usando el do while para ejecutar de perdido una vez---\nPancho",
+  clave: "<code>while</code> revisa la condición <b>antes</b> de cada vuelta (puede no ejecutarse nunca). <code>do while</code> la revisa <b>después</b> (se ejecuta al menos una vez). En los dos casos, algo dentro del ciclo debe cambiar la condición, o nunca termina.",
+};
+</script>
+<script src="_recursos/anotado.js"></script>
+</body>
+</html>

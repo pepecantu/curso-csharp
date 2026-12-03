@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>03 · Funciones – código anotado</title>
+<link rel="stylesheet" href="_recursos/anotado.css">
+</head>
+<body>
+<script type="text/plain" id="codigo" data-fuente="Funciones\Program.cs">using System;
+
+namespace Funciones
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            int a = 1;
+            int b = 2;
+
+            Show();
+            Sum(1, 2);
+            Sum(3, 4);
+            int m = Mul(5, 5);
+            Console.WriteLine(m);
+        }
+
+        static int Mul(int num1, int num2)
+        {
+            return num1 * num2;
+        }
+
+        static void Sum(int num1, int num2)
+        {
+            int num3 = num1 + num2;
+            Console.WriteLine(num3);
+        }
+
+        static void Show()
+        {
+            Console.WriteLine("Hola soy un texto que se imprime desde función.");
+        }
+    }
+}
+</script>
+<script>
+window.PAGINA = {
+  archivo: "03-Funciones",
+  proyecto: "Funciones",
+  resumen: "Cómo se escribe una función, cómo se le mandan datos (parámetros) y la diferencia entre una que solo hace algo (<code>void</code>) y una que devuelve un valor.",
+  bloques: [
+    { de: 1, a: 4, color: "archivo", titulo: "El archivo y el namespace" },
+    { de: 5, a: 18, color: "main", titulo: "Program y Main: llamar a las funciones", intro: "Main no hace las operaciones; <b>llama</b> a funciones que las hacen." },
+    { de: 19, a: 35, color: "funcion", titulo: "Las funciones", intro: "Están escritas <b>después</b> de Main, y aun así Main las puede usar: en una clase, el orden en que se escriben los métodos no importa." },
+  ],
+  notas: {
+    1:  ["Directiva using", "Importa <code>System</code>, donde está <code>Console</code>."],
+    3:  ["Namespace", "Agrupa el código bajo el nombre <code>Funciones</code>."],
+    5:  ["Declaración de clase", "<code>internal</code>: la clase solo se puede usar dentro de este proyecto. Es el valor por defecto; Visual Studio lo escribe en las plantillas nuevas."],
+    7:  ["Método Main (punto de entrada)", "Lo primero que ejecuta .NET."],
+    9:  ["Variable sin usar", "Se declara <code>a = 1</code>, pero no se usa después (Visual Studio lo marca con una advertencia)."],
+    10: ["Variable sin usar", "Igual con <code>b</code>. Las llamadas de abajo usan números escritos directamente."],
+    12: ["Llamada a función", "Ejecuta <code>Show()</code> (línea 30), que imprime un texto. No le manda nada y no recibe nada."],
+    13: ["Llamada con argumentos", "Ejecuta <code>Sum</code> mandándole 1 y 2. La función imprime <code>3</code>."],
+    14: ["Llamada con argumentos", "La misma función con otros valores imprime <code>7</code>. Esa es la ventaja de una función: se escribe una vez y se usa muchas."],
+    15: ["Llamada que devuelve valor", "<code>Mul(5, 5)</code> <b>devuelve</b> 25, y ese valor se guarda en <code>m</code>."],
+    16: ["Impresión", "Muestra <code>25</code>."],
+    17: ["Cierre de Main", "Termina el programa."],
+    19: ["Firma de función", "<code>static</code>: se llama sin objeto, igual que Main. <code>int</code>: <b>devuelve</b> un entero. <code>num1</code> y <code>num2</code> son sus <b>parámetros</b>, los datos que recibe."],
+    21: ["return", "Multiplica y <b>devuelve</b> el resultado a quien la llamó (línea 15)."],
+    22: ["Cierre de Mul", ""],
+    24: ["Firma de función", "<code>void</code>: no devuelve nada; solo hace algo (imprimir)."],
+    26: ["Variable local", "<code>num3</code> solo existe dentro de <code>Sum</code>: se crea en cada llamada y desaparece al terminar."],
+    27: ["Impresión", "Muestra la suma."],
+    28: ["Cierre de Sum", ""],
+    30: ["Función sin parámetros", "Paréntesis vacíos: no recibe nada. <code>void</code>: no devuelve nada."],
+    32: ["Impresión", "Muestra el texto fijo."],
+    33: ["Cierre de Show", ""],
+    34: ["Cierre de Program", ""],
+    35: ["Cierre del namespace", "Fin del archivo."],
+  },
+  flujo: [
+    ".NET entra a <b>Main</b> (línea 7).",
+    "Línea 12: salta a <code>Show</code> (línea 30), imprime el texto y regresa.",
+    "Línea 13: salta a <code>Sum</code> con 1 y 2, imprime 3 y regresa.",
+    "Línea 14: salta otra vez a <code>Sum</code>, ahora con 3 y 4, imprime 7 y regresa.",
+    "Línea 15: salta a <code>Mul</code> con 5 y 5. Esta función no imprime: <b>devuelve</b> 25, que se guarda en <code>m</code>.",
+    "Línea 16: imprime <code>m</code> y Main termina.",
+  ],
+  salida: "Hola soy un texto que se imprime desde función.\n3\n7\n25",
+  clave: "Una función <code>void</code> <b>hace</b> algo y no devuelve nada. Una función con tipo (como <code>int</code>) <b>calcula</b> algo y lo devuelve con <code>return</code>, para que puedas guardarlo o usarlo.",
+};
+</script>
+<script src="_recursos/anotado.js"></script>
+</body>
+</html>

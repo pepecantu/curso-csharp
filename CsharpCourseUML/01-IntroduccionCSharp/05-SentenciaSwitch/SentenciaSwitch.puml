@@ -1,0 +1,82 @@
+@startuml SentenciaSwitch
+' Diagrama de actividad del proyecto SetenciaSwitch (curso C# de Héctor de León)
+' Fuente: D:\Archivos\HdeLeon\CsharpCourse\CsharpCourse\SetenciaSwitch\Program.cs
+
+title Sentencia switch: ¿qué opción elegiste?
+
+skinparam shadowing false
+skinparam noteBackgroundColor #FFFDE7
+skinparam noteBorderColor #C9B458
+skinparam activityBackgroundColor #F5F5F5
+skinparam activityBorderColor #555555
+skinparam activityDiamondBackgroundColor #E3F2FD
+
+start
+#C8E6C9:int op = 7<U+003B>|
+note right
+  **switch** compara **una** variable contra varios valores
+  (cada **case**) y ejecuta el bloque del que coincida.
+  Es más limpio que muchos if / else if sobre la misma variable.
+end note
+
+switch (switch (op))
+case (case 1)
+  :"Seleccionaste el 1"<
+case (case 2)
+  :"Seleccionaste el 2"<
+case (case 3:\ncase 4)
+  :"Seleccionaste la opción 3 o 4"<
+  note left
+    **Cases agrupados**
+    <code>
+    case 3:
+    case 4:
+        Console.WriteLine(...);
+        break;
+    </code>
+    case 3 está **vacío**, así que cae al
+    siguiente: el 3 y el 4 hacen lo mismo.
+  end note
+case (case < 0:\ncase > 100)
+  :"Fuera de rango"<
+case (case > 4 and < 10)
+  #C8E6C9:"Seleccionaste una opción entre 4 y 10"<
+  note right
+    **Patrones relacionales** (C# 9 en adelante)
+    <code>
+    case > 4 and < 10:
+    </code>
+    No compara contra un valor fijo, sino contra
+    un **rango**: mayor que 4 **y** menor que 10.
+    Con **op = 7** coincide este case.
+  end note
+case (default)
+  :"Invalido"<
+  note right
+    **default** = si **ningún** case coincide.
+    En tu código está escrito a la mitad, pero
+    da igual: C# primero revisa **todos** los case
+    y solo si ninguno coincide va al default.
+  end note
+endswitch
+
+#C8E6C9:break<U+003B>;
+note right
+  **break** = sale del switch.
+  En C# cada case con código **debe** terminar
+  con break (no deja "caer" al siguiente case
+  como en C o Java). Si falta, no compila.
+end note
+
+stop
+
+legend right
+  **Verde** = lo que se ejecuta con op = 7.
+  **Salida:** <font:monospaced>Seleccionaste una opción entre 4 y 10</font>
+  ----
+  Cada caja de salida es un
+  <font:monospaced>Console.WriteLine(...);</font>
+  seguido de su <font:monospaced>break;</font>
+endlegend
+
+@enduml

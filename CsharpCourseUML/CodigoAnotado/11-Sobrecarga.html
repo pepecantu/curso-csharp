@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>11 · Sobrecarga de métodos – código anotado</title>
+<link rel="stylesheet" href="_recursos/anotado.css">
+</head>
+<body>
+<script type="text/plain" id="codigo" data-fuente="Sobrecarga\Program.cs">using System;
+
+namespace Sobrecarga
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Math math = new Math();
+            Console.WriteLine(math.Sum(1,2));
+            Console.WriteLine(math.Sum("1","2"));
+
+            int[] numbers = new int[] { 1, 2, 5};
+            Console.WriteLine(math.Sum(numbers));
+        }
+
+        class Math
+        {
+            public int Sum(int a, int b)
+            {
+                return a + b;
+            }
+            
+            public int Sum(string a, string b)
+            {
+                return int.Parse(a) + int.Parse(b);
+            }
+
+            public int Sum(int[] numbers)
+            {
+                int result = 0;
+                int i = 0;
+
+                while (i < numbers.Length)                    
+                {
+                    result += numbers[i];
+                    i++;
+                }
+
+                return result;
+            }
+                
+        }
+    }
+}
+</script>
+<script>
+window.PAGINA = {
+  archivo: "11-Sobrecarga",
+  proyecto: "Sobrecarga",
+  resumen: "Varios métodos con el <b>mismo nombre</b> en una clase, que se distinguen por los parámetros que reciben. C# elige cuál usar según lo que le mandes.",
+  tipos: ["Math"],
+  bloques: [
+    { de: 1, a: 4, color: "archivo", titulo: "El archivo y el namespace" },
+    { de: 5, a: 16, color: "main", titulo: "Program y Main: tres llamadas a Sum", intro: "Las tres líneas dicen <code>math.Sum(...)</code>, pero cada una ejecuta una versión distinta." },
+    { de: 17, a: 43, color: "clase", titulo: "La clase Math y sus tres versiones de Sum", intro: "Esta clase está escrita <b>dentro</b> de Program (Program cierra en la línea 44): es una <b>clase anidada</b>." },
+    { de: 44, a: 45, color: "main", titulo: "Cierres" },
+  ],
+  notas: {
+    1:  ["Directiva using", "Importa <code>System</code>, donde está <code>Console</code>."],
+    3:  ["Namespace", "Agrupa el código bajo el nombre <code>Sobrecarga</code>."],
+    5:  ["Declaración de clase", "Define <code>Program</code>, que contiene a <code>Main</code> y a la clase <code>Math</code>."],
+    7:  ["Método Main (punto de entrada)", "Lo primero que ejecuta .NET."],
+    9:  ["Instanciación", "Crea un objeto de la clase <code>Math</code> de abajo. No es la <code>Math</code> de .NET: la tuya tiene prioridad porque está más cerca."],
+    10: ["Sum(int, int)", "Le mandas dos enteros → C# elige la versión de la <b>línea 19</b>. Imprime 3."],
+    11: ["Sum(string, string)", "Le mandas dos textos → elige la versión de la <b>línea 24</b>. Imprime 3."],
+    13: ["Arreglo de int", "Arreglo con 1, 2 y 5. No se indica el tamaño porque C# lo saca de los valores."],
+    14: ["Sum(int[])", "Le mandas un arreglo → elige la versión de la <b>línea 29</b>. Imprime 8."],
+    15: ["Cierre de Main", "Termina el programa."],
+    17: ["Clase anidada", "La clase <code>Math</code>, declarada dentro de Program."],
+    19: ["Sum versión 1", "Recibe <b>dos int</b>."],
+    21: ["return", "Devuelve la suma."],
+    22: ["Cierre de la versión 1", ""],
+    24: ["Sum versión 2", "Mismo nombre, pero recibe <b>dos string</b>. Eso es la sobrecarga: el nombre se repite y los parámetros cambian."],
+    26: ["int.Parse", "Convierte el texto “1” en el número 1. Si el texto no es un número, el programa marca un error."],
+    27: ["Cierre de la versión 2", ""],
+    29: ["Sum versión 3", "Recibe <b>un arreglo de int</b> de cualquier tamaño."],
+    31: ["Acumulador", "Aquí se va sumando. Empieza en 0."],
+    32: ["Índice", "Posición actual del arreglo."],
+    34: ["while", "Recorre todas las posiciones del arreglo."],
+    36: ["+=", "<code>result += numbers[i]</code> es lo mismo que <code>result = result + numbers[i]</code>."],
+    37: ["Incremento", "Pasa a la siguiente posición."],
+    38: ["Fin de la vuelta", ""],
+    40: ["return", "Devuelve el total: 1 + 2 + 5 = 8."],
+    41: ["Cierre de la versión 3", ""],
+    43: ["Cierre de Math", ""],
+    44: ["Cierre de Program", ""],
+    45: ["Cierre del namespace", "Fin del archivo."],
+  },
+  flujo: [
+    ".NET entra a <b>Main</b> y crea el objeto <code>math</code>.",
+    "Línea 10: los argumentos son <code>(int, int)</code> → ejecuta la versión 1 → 3.",
+    "Línea 11: los argumentos son <code>(string, string)</code> → ejecuta la versión 2, convierte los textos a números → 3.",
+    "Líneas 13–14: el argumento es un <code>int[]</code> → ejecuta la versión 3, que recorre el arreglo → 8.",
+    "Main termina.",
+  ],
+  salida: "3\n3\n8",
+  clave: "La <b>sobrecarga</b> es tener varios métodos con el mismo nombre y <b>distintos parámetros</b> (en tipo o en cantidad). C# decide cuál ejecutar según los argumentos de la llamada. Que solo cambie el tipo de retorno no basta.",
+};
+</script>
+<script src="_recursos/anotado.js"></script>
+</body>
+</html>

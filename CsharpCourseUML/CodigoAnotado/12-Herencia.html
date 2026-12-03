@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>12 · Herencia – código anotado</title>
+<link rel="stylesheet" href="_recursos/anotado.css">
+</head>
+<body>
+<script type="text/plain" id="codigo" data-fuente="Herencia\Program.cs">using Microsoft.Extensions.Primitives;
+using System;
+using System.Diagnostics.SymbolStore;
+using System.Security.AccessControl;
+
+namespace Herencia
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Doctor doctor1 = new Doctor("Juan", 40, "cardiologo");
+            Console.WriteLine(doctor1.GetInfo());
+            Console.WriteLine(doctor1.GetData());
+
+            Dev dev1 = new Dev("José", 70, "c#");
+            Console.WriteLine(dev1.GetInfo());
+            Console.WriteLine(dev1.GetData());
+
+            Student student1 = new Student("santiago", 13, "Ingenieria");
+            Console.WriteLine(student1.GetInfo());
+            Console.WriteLine(student1.GetData());
+            
+        }
+    }
+
+    class People
+    {
+        private string _name;
+        private int _age;
+
+        public People(string name, int age)
+        {
+            _name = name;
+            _age = age;
+        }
+
+        public string GetInfo()
+        {
+            return _name + " " + _age;
+        }
+    }
+
+    class Doctor : People
+    {
+        private string _speciality;
+        public Doctor (string name, int age, string speciality) : base(name, age)
+        {
+            _speciality = speciality;
+        }
+
+        public string GetData()
+        {
+            return GetInfo() + " " + _speciality;
+        }
+    }
+    
+    class Dev : People
+    {
+        private string _language;
+
+        public Dev(string name, int age, string language ) : base (name, age)
+        {
+            _language = language;
+        }
+
+        public string GetData()
+        {
+            return GetInfo() + " " + _language;
+        }
+    }
+
+    class Student : People
+    {
+        private string _carrera;
+
+        public Student(string name, int age, string carrera) : base (name, age)
+        {
+            _carrera = carrera;
+        }
+
+        public string GetData()
+        {
+            return GetInfo() + " " + _carrera;
+        }
+    }
+}</script>
+<script>
+window.PAGINA = {
+  archivo: "12-Herencia",
+  proyecto: "Herencia",
+  resumen: "Una clase padre (<code>People</code>) con lo que todas comparten, y tres clases hijas que lo heredan y solo agregan lo que las hace distintas.",
+  tipos: ["People", "Doctor", "Dev", "Student"],
+  sinUso: [1, 3, 4],
+  bloques: [
+    { de: 1, a: 7, color: "archivo", titulo: "El archivo y el namespace", intro: "Las líneas en gris no se usan: Visual Studio las agregó solo y se pueden borrar." },
+    { de: 8, a: 26, color: "main", titulo: "La clase Program y el método Main", intro: "<b>Program</b> es la clase y <b>Main</b> es el método donde arranca el programa. Aquí se crean los objetos y se imprimen sus datos." },
+    { de: 27, a: 43, color: "base", titulo: "Clase base (padre): People", intro: "El <b>molde general</b>. Tiene lo que comparten todas las personas: nombre, edad y un método para mostrarlos." },
+    { de: 44, a: 57, color: "hija", titulo: "Clase hija: Doctor", intro: "<code>Doctor : People</code> significa “Doctor <b>es una</b> People”: recibe nombre, edad y <code>GetInfo()</code> sin volver a escribirlos." },
+    { de: 58, a: 72, color: "hija", titulo: "Clase hija: Dev", intro: "La misma estructura que Doctor; su dato propio es el <b>lenguaje</b> de programación." },
+    { de: 73, a: 87, color: "hija", titulo: "Clase hija: Student", intro: "Otra hija de People; su dato propio es la <b>carrera</b>." },
+  ],
+  notas: {
+    1:  ["Directiva using (sin uso)", "Agregada automáticamente; no se usa."],
+    2:  ["Directiva using", "Importa <code>System</code>, que contiene <code>Console</code>."],
+    3:  ["Directiva using (sin uso)", "Agregada automáticamente; no se usa."],
+    4:  ["Directiva using (sin uso)", "Agregada automáticamente; no se usa."],
+    6:  ["Namespace", "Agrupa todas las clases del proyecto bajo el nombre <code>Herencia</code>."],
+    8:  ["Declaración de clase", "Define <code>Program</code>. Su única función es contener a <code>Main</code>."],
+    10: ["Método Main (punto de entrada)", "<b>Lo primero que ejecuta .NET.</b> <code>static</code>: se puede llamar sin crear un objeto. <code>void</code>: no devuelve nada. <code>string[] args</code>: argumentos opcionales que llegan desde la consola."],
+    12: ["Declaración + instanciación", "<code>Doctor</code> es el tipo de la variable, <code>doctor1</code> es su nombre y <code>new Doctor(...)</code> <b>crea el objeto</b> llamando al constructor con 3 argumentos."],
+    13: ["Llamada a método heredado", "<code>GetInfo()</code> no está escrito en Doctor: lo <b>heredó de People</b>. Devuelve <code>\"Juan 40\"</code>."],
+    14: ["Llamada a método propio", "<code>GetData()</code> sí está en Doctor. Devuelve <code>\"Juan 40 cardiologo\"</code>."],
+    16: ["Declaración + instanciación", "Crea un objeto <code>Dev</code>: nombre, edad y lenguaje."],
+    17: ["Llamada a método heredado", "Imprime <code>\"José 70\"</code> (viene de People)."],
+    18: ["Llamada a método propio", "Imprime <code>\"José 70 c#\"</code>."],
+    20: ["Declaración + instanciación", "Crea un objeto <code>Student</code>: nombre, edad y carrera."],
+    21: ["Llamada a método heredado", "Imprime <code>\"santiago 13\"</code>."],
+    22: ["Llamada a método propio", "Imprime <code>\"santiago 13 Ingenieria\"</code>."],
+    24: ["Cierre de Main", "Al llegar aquí, el programa termina."],
+    25: ["Cierre de Program", ""],
+    27: ["Clase base / padre", "Define <code>People</code>. Las otras clases van a <b>heredar</b> de ella."],
+    29: ["Campo privado", "Guarda el nombre. <code>private</code>: solo se puede usar <b>dentro de People</b>; ni las hijas ni Main lo tocan directamente."],
+    30: ["Campo privado", "Guarda la edad (número entero)."],
+    32: ["Constructor", "Se ejecuta al crear el objeto. Se llama igual que la clase y no tiene tipo de retorno. Recibe 2 <b>parámetros</b>."],
+    34: ["Asignación", "Copia el parámetro <code>name</code> en el campo <code>_name</code> para que el objeto lo recuerde."],
+    35: ["Asignación", "Copia <code>age</code> en <code>_age</code>."],
+    36: ["Cierre del constructor", ""],
+    38: ["Método público", "<code>public</code>: lo puede llamar cualquiera, incluidas las hijas y Main. <code>string</code>: devuelve texto."],
+    40: ["return + concatenación", "Une nombre, un espacio y edad, y <b>devuelve</b> ese texto a quien llamó al método."],
+    41: ["Cierre del método", ""],
+    42: ["Cierre de People", ""],
+    44: ["Clase derivada (hija)", "Los <code>:</code> indican <b>herencia</b>: Doctor hereda todo lo público de People."],
+    46: ["Campo propio", "Lo único que Doctor agrega: su especialidad."],
+    47: ["Constructor + llamada a base", "<code>: base(name, age)</code> <b>manda nombre y edad al constructor de People</b>, que se ejecuta primero. Es obligatorio porque People no tiene un constructor sin parámetros."],
+    48: ["", "Este cuerpo se ejecuta <b>después</b> del constructor de People."],
+    49: ["Asignación", "Guarda la especialidad en el campo propio."],
+    50: ["Cierre del constructor", ""],
+    52: ["Método propio", "Método nuevo que solo tiene Doctor."],
+    54: ["Reutiliza un método heredado", "Llama a <code>GetInfo()</code> de People (no puede leer <code>_name</code> porque es privado) y le agrega la especialidad."],
+    55: ["Cierre del método", ""],
+    56: ["Cierre de Doctor", ""],
+    58: ["Clase derivada (hija)", "Dev hereda de People."],
+    60: ["Campo propio", "Guarda el lenguaje (ej. <code>\"c#\"</code>)."],
+    62: ["Constructor + llamada a base", "Envía nombre y edad a People con <code>base</code> y se queda con <code>language</code>."],
+    64: ["Asignación", "Guarda el lenguaje."],
+    65: ["Cierre del constructor", ""],
+    67: ["Método propio", "Mismo nombre que en Doctor, pero es <b>otro método</b> en otra clase."],
+    69: ["Reutiliza un método heredado", "Nombre y edad (de People) + lenguaje."],
+    70: ["Cierre del método", ""],
+    71: ["Cierre de Dev", ""],
+    73: ["Clase derivada (hija)", "Student hereda de People."],
+    75: ["Campo propio", "Guarda la carrera (ej. <code>\"Ingenieria\"</code>)."],
+    77: ["Constructor + llamada a base", "Nombre y edad van a People y <code>carrera</code> se queda aquí."],
+    79: ["Asignación", "Guarda la carrera."],
+    80: ["Cierre del constructor", ""],
+    82: ["Método propio", "La versión de Student."],
+    84: ["Reutiliza un método heredado", "Nombre y edad + carrera."],
+    85: ["Cierre del método", ""],
+    86: ["Cierre de Student", ""],
+    87: ["Cierre del namespace", "Fin del archivo."],
+  },
+  flujo: [
+    ".NET arranca y entra a <b>Main</b> (línea 10).",
+    "Línea 12: <code>new Doctor(...)</code> llama al constructor de <b>Doctor</b>, que con <code>: base(name, age)</code> ejecuta <b>primero el constructor de People</b> (líneas 32–36: guarda nombre y edad) y <b>después</b> el cuerpo del de Doctor (línea 49: guarda la especialidad).",
+    "Línea 13: <code>GetInfo()</code> es un método que Doctor <b>heredó</b> de People → devuelve <code>\"Juan 40\"</code>.",
+    "Línea 14: <code>GetData()</code> es un método <b>propio</b> de Doctor; adentro reutiliza <code>GetInfo()</code> y le agrega la especialidad.",
+    "Pasa exactamente lo mismo con <b>Dev</b> (líneas 16–18) y con <b>Student</b> (líneas 20–22).",
+    "Main llega a su <code>}</code> (línea 24) y el programa termina.",
+  ],
+  salida: "Juan 40\nJuan 40 cardiologo\nJosé 70\nJosé 70 c#\nsantiago 13\nsantiago 13 Ingenieria",
+  clave: "Las hijas <b>no repiten</b> <code>_name</code>, <code>_age</code> ni <code>GetInfo()</code>: los reciben de People. Cada hija solo agrega lo que la hace distinta (un campo y <code>GetData()</code>), y con <code>: base(...)</code> le pasa al padre los datos que le tocan.",
+};
+</script>
+<script src="_recursos/anotado.js"></script>
+</body>
+</html>

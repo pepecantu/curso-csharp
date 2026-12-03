@@ -1,0 +1,120 @@
+@startuml WhileDoWhile
+' Diagrama de actividad del proyecto While (curso C# de Héctor de León)
+' Fuente: D:\Archivos\HdeLeon\CsharpCourse\CsharpCourse\While\Program.cs
+
+title While y Do While: cuatro ciclos
+
+skinparam shadowing false
+skinparam noteBackgroundColor #FFFDE7
+skinparam noteBorderColor #C9B458
+skinparam activityBackgroundColor #F5F5F5
+skinparam activityBorderColor #555555
+skinparam partitionBorderColor #888888
+skinparam activityDiamondBackgroundColor #E3F2FD
+
+start
+
+partition "1. while con contador" {
+  :int i = 0<U+003B>|
+  while (i < 21 ?) is (true)
+    :Console.WriteLine("Iteración de i " + i)<U+003B><
+    :i++<U+003B>|
+    note right
+      **while** = "mientras": repite el bloque
+      **mientras** la condición sea true.
+      Revisa la condición **antes** de cada vuelta.
+      **i++** suma 1 a i. Sin él, i siempre valdría 0
+      y el ciclo sería **infinito**.
+      Imprime i de **0 a 20** (21 vueltas).
+      Con i = 21 la condición es false y sale.
+    end note
+  endwhile (false)
+  :Console.WriteLine("<U+005C>n<U+002D><U+002D><U+002D><U+002D><U+002D><U+002D><U+002D><U+002D><U+002D><U+002D><U+002D><U+002D><U+002D><U+002D><U+002D><U+002D><U+002D><U+002D>")<U+003B><
+}
+
+partition "2. while con break" {
+  :int j = 0<U+003B>|
+  :int ultimoNumero = 10<U+003B>|
+  while (j < 21 ?) is (true)
+    if (j > 10 ?) then (true)
+      :break<U+003B>;
+      note left
+        **break** sale del ciclo **de inmediato**,
+        aunque la condición del while siga true.
+        Aquí sale cuando **j = 11**,
+        mucho antes de llegar a 21.
+      end note
+      break
+    endif
+    :Console.WriteLine("Iteración de j " + j)<U+003B><
+    :j++<U+003B>|
+    note right
+      Imprime j de **0 a 10** (11 vueltas).
+    end note
+  endwhile (false)
+  :Console.WriteLine($"---Iteración de j interumpida en: {ultimoNumero} ...")<U+003B><
+  note right
+    **$"...{variable}..."** = interpolación:
+    mete el valor de la variable en el texto.
+    Ojo: imprime **10** porque **ultimoNumero**
+    vale 10 fijo; no se calcula. El ciclo en
+    realidad se cortó con j = **11**.
+  end note
+}
+
+partition "3. while para recorrer un arreglo" {
+  :string[] friends = new string[6] { "Pancho", ... "Luis" }<U+003B>|
+  :int index = 0<U+003B>|
+  while (index < friends.Length ?) is (true)
+    :Console.WriteLine(friends[index])<U+003B><
+    :index++<U+003B>|
+    note right
+      **friends.Length** = cuántos elementos tiene (6).
+      Los índices van de 0 a 5, por eso se usa **<**
+      y no **<=** (con <= intentaría friends[6]: error).
+      Imprime los 6 nombres en orden.
+    end note
+  endwhile (false)
+}
+
+partition "4. do while: se ejecuta de perdido una vez" {
+  :index = 0<U+003B>|
+  repeat
+    :Console.WriteLine(friends[index])<U+003B><
+    :index++<U+003B>|
+    note right
+      **do while** ejecuta el bloque **primero**
+      y revisa la condición **después**.
+      Por eso entra **al menos una vez**,
+      aunque la condición sea false desde el inicio.
+      Aquí imprime solo **Pancho**.
+    end note
+  repeat while (false ?) is (true)
+  ->false;
+}
+
+stop
+
+legend right
+  **Comparación**
+  | ciclo | revisa la condición | mínimo de vueltas |
+  | while | antes | 0 |
+  | do while | después | 1 |
+  ----
+  **Salida (resumen)**
+  <code>
+  Iteración de i 0 ... Iteración de i 20
+
+  ------------------
+  Iteración de j 0 ... Iteración de j 10
+  ---Iteración de j interumpida en: 10 por la condición if---
+
+  ---Iteracion de strings con while---
+  Pancho, Paco, Ana, Ruben, Karla, Luis (uno por línea)
+
+  ---Usando el do while para ejecutar de perdido una vez---
+  Pancho
+  </code>
+endlegend
+
+@enduml

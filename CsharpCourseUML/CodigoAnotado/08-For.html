@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>08 · Ciclo for – código anotado</title>
+<link rel="stylesheet" href="_recursos/anotado.css">
+</head>
+<body>
+<script type="text/plain" id="codigo" data-fuente="For\Program.cs">using System;
+
+namespace For
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            string[] friends = new string[6]
+            {
+                "Pancho",
+                "Paco",
+                "Ana",
+                "Ruben",
+                "Karla",
+                "Luis"                
+            };
+
+            for (int i = 0; i < friends.Length; i++)
+            {
+                Console.WriteLine(friends[i]);
+            }
+        }
+    }
+}
+</script>
+<script>
+window.PAGINA = {
+  archivo: "08-For",
+  proyecto: "For",
+  resumen: "El ciclo <code>for</code>: el contador, la condición y el incremento escritos en una sola línea. Es la forma más común de recorrer un arreglo.",
+  bloques: [
+    { de: 1, a: 4, color: "archivo", titulo: "El archivo y el namespace" },
+    { de: 5, a: 8, color: "main", titulo: "Program y Main" },
+    { de: 9, a: 17, color: "main", titulo: "El arreglo" },
+    { de: 18, a: 22, color: "main", titulo: "El for", intro: "Hace lo mismo que el tercer while del tema 07, pero en menos líneas." },
+    { de: 23, a: 25, color: "main", titulo: "Cierres" },
+  ],
+  notas: {
+    1:  ["Directiva using", "Importa <code>System</code>, donde está <code>Console</code>."],
+    3:  ["Namespace", "Agrupa el código bajo el nombre <code>For</code>."],
+    5:  ["Declaración de clase", "Define <code>Program</code>, que contiene a <code>Main</code>."],
+    7:  ["Método Main (punto de entrada)", "Lo primero que ejecuta .NET."],
+    9:  ["Arreglo", "Seis nombres, en las posiciones 0 a 5."],
+    10: ["Inicializador", "Se cierra en la línea 17."],
+    11: ["Posición [0]", "Pancho"],
+    12: ["Posición [1]", "Paco"],
+    13: ["Posición [2]", "Ana"],
+    14: ["Posición [3]", "Ruben"],
+    15: ["Posición [4]", "Karla"],
+    16: ["Posición [5]", "Luis"],
+    17: ["Fin del inicializador", "El <code>;</code> termina la instrucción de la línea 9."],
+    19: ["for", "Tres partes separadas por <code>;</code>: <b>inicio</b> <code>int i = 0</code> (se ejecuta una sola vez), <b>condición</b> <code>i &lt; friends.Length</code> (se revisa antes de cada vuelta) e <b>incremento</b> <code>i++</code> (se ejecuta al final de cada vuelta)."],
+    21: ["Lectura por índice", "Imprime el nombre de la posición <code>i</code>."],
+    22: ["Fin de la vuelta", "Hace <code>i++</code> y regresa a la condición. Con i = 6, sale."],
+    23: ["Cierre de Main", "Termina el programa."],
+    24: ["Cierre de Program", ""],
+    25: ["Cierre del namespace", "Fin del archivo."],
+  },
+  flujo: [
+    ".NET entra a <b>Main</b> y crea el arreglo de 6 nombres.",
+    "El for crea <code>i = 0</code>. ¿0 &lt; 6? Sí → imprime friends[0] → i pasa a 1.",
+    "Se repite con i = 1, 2, 3, 4 y 5.",
+    "Con i = 6, la condición 6 &lt; 6 es false: sale del for y Main termina.",
+  ],
+  salida: "Pancho\nPaco\nAna\nRuben\nKarla\nLuis",
+  clave: "El <code>for</code> junta en una línea lo que en el <code>while</code> estaba repartido en tres lugares: crear el contador, la condición y el incremento. Úsalo cuando sabes cuántas vueltas vas a dar.",
+};
+</script>
+<script src="_recursos/anotado.js"></script>
+</body>
+</html>

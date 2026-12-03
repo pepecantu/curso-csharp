@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>13 · Sobreescritura – código anotado</title>
+<link rel="stylesheet" href="_recursos/anotado.css">
+</head>
+<body>
+<script type="text/plain" id="codigo" data-fuente="Sobreescritura\Program.cs">using System;
+
+namespace Sobreescritura
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            B b = new B();
+            Console.WriteLine(b.Hi());
+
+            Sale sale = new Sale(10);
+            sale.Add(2);
+            sale.Add(3);
+            Console.WriteLine(sale.GetTotal());
+
+            SaleWithTax saleWithTax = new SaleWithTax(10, 1.16m);
+            saleWithTax.Add(2);
+            saleWithTax.Add(3);
+            Console.WriteLine(saleWithTax.GetTotal());
+
+        }
+
+    }
+
+    public class Sale
+    {
+        private decimal[] _amounts;
+        private int _n;
+        private int _end;
+
+        public Sale(int n)
+        {
+            _amounts = new decimal[n];
+            _n = n;
+            _end = 0;
+        }
+
+        public void Add(decimal amount)
+        {
+            if (_end < _n)
+            {
+                _amounts[_end] = amount;
+                _end++;
+            }
+        }
+
+        public virtual decimal GetTotal()
+        {
+            decimal result = 0;
+            int i = 0;
+            while (i < _amounts.Length)
+            {
+                result += _amounts[i];
+                i++;
+            }
+
+            return result;
+        }
+    }
+
+    public class SaleWithTax : Sale
+    {
+        private decimal _tax;
+        public SaleWithTax(int n, decimal tax) : base(n)
+        {
+            _tax = tax;
+        }
+
+        public override decimal GetTotal()
+        {
+            return base.GetTotal() * _tax;
+        }
+    }
+ 
+     public class A    
+        {
+            public virtual string Hi()
+            {
+                return "Hola soy A";
+            }
+        }
+
+    public class B : A
+    {
+        public override string Hi()
+        {
+            return base.Hi() + "Hola soy B";
+        }
+    }
+    
+}
+</script>
+<script>
+window.PAGINA = {
+  archivo: "13-Sobreescritura",
+  proyecto: "Sobreescritura",
+  resumen: "Cómo una clase hija <b>reemplaza</b> un método de su padre: el padre lo marca con <code>virtual</code>, la hija lo reescribe con <code>override</code> y puede reutilizar el original con <code>base.</code>.",
+  tipos: ["Sale", "SaleWithTax", "A", "B"],
+  bloques: [
+    { de: 1, a: 4, color: "archivo", titulo: "El archivo y el namespace" },
+    { de: 5, a: 25, color: "main", titulo: "Program y Main", intro: "Dos ejemplos: A y B (el sencillo) y Sale y SaleWithTax (el de una venta con impuesto)." },
+    { de: 26, a: 61, color: "base", titulo: "Clase base: Sale", intro: "Una venta que guarda varios montos y los suma. Su <code>GetTotal()</code> es <code>virtual</code>: deja que una hija lo reemplace." },
+    { de: 62, a: 75, color: "hija", titulo: "Clase hija: SaleWithTax", intro: "Una venta con impuesto. Hereda todo de Sale y solo cambia cómo se calcula el total." },
+    { de: 76, a: 83, color: "base", titulo: "Clase base: A", intro: "El ejemplo más simple de <code>virtual</code>." },
+    { de: 84, a: 92, color: "hija", titulo: "Clase hija: B" },
+  ],
+  notas: {
+    1:  ["Directiva using", "Importa <code>System</code>, donde está <code>Console</code>."],
+    3:  ["Namespace", "Agrupa el código bajo el nombre <code>Sobreescritura</code>."],
+    5:  ["Declaración de clase", "Define <code>Program</code>, que contiene a <code>Main</code>."],
+    7:  ["Método Main (punto de entrada)", "Lo primero que ejecuta .NET."],
+    9:  ["Instanciación", "Crea un objeto de la clase <code>B</code> (línea 84)."],
+    10: ["Método sobrescrito", "Ejecuta el <code>Hi()</code> de <b>B</b>, que a su vez llama al de A → “Hola soy AHola soy B”, sin espacio entre los dos."],
+    12: ["Instanciación", "Una venta con espacio para 10 montos."],
+    13: ["Llamada a Add", "Agrega el monto 2."],
+    14: ["Llamada a Add", "Agrega el monto 3."],
+    15: ["GetTotal de Sale", "La versión original: suma 2 + 3 → 5."],
+    17: ["Instanciación de la hija", "Venta con 10 espacios e impuesto de 1.16 (16 %). La <code>m</code> marca el número como <code>decimal</code>."],
+    18: ["Add heredado", "<code>Add</code> no está escrito en SaleWithTax: lo heredó de Sale."],
+    19: ["Add heredado", ""],
+    20: ["GetTotal sobrescrito", "Se llama igual, pero ejecuta la versión de <b>SaleWithTax</b>: 5 × 1.16 = 5.80."],
+    22: ["Cierre de Main", "Termina el programa."],
+    24: ["Cierre de Program", ""],
+    26: ["Clase base", "<code>public</code>: se puede usar desde cualquier parte."],
+    28: ["Campo arreglo", "Guarda los montos. <code>decimal</code> es el tipo recomendado para dinero porque no redondea como <code>double</code>."],
+    29: ["Capacidad", "Cuántos montos caben."],
+    30: ["Siguiente posición", "Índice donde se guardará el próximo monto; también dice cuántos hay."],
+    32: ["Constructor", "Recibe cuántos montos caben."],
+    34: ["Crear el arreglo", "Reserva <code>n</code> posiciones, todas en 0."],
+    35: ["Asignación", ""],
+    36: ["Asignación", "Todavía no hay montos."],
+    37: ["Cierre del constructor", ""],
+    39: ["Método Add", "Recibe un monto <code>decimal</code>. Si le mandas <code>2</code> (int), C# lo convierte solo."],
+    41: ["Validación", "Solo agrega si todavía hay espacio."],
+    43: ["Guardar", "Pone el monto en la siguiente posición libre."],
+    44: ["Avanzar", "Mueve la posición para el siguiente monto."],
+    45: ["Cierre del if", ""],
+    46: ["Cierre de Add", ""],
+    48: ["virtual", "Permite que una clase hija <b>reemplace</b> este método con <code>override</code>. Sin <code>virtual</code> no se podría."],
+    50: ["Acumulador", "Empieza en 0."],
+    51: ["Índice", ""],
+    52: ["while", "Recorre <b>todas</b> las posiciones; las vacías valen 0 y no cambian la suma."],
+    54: ["+=", "Suma el monto actual al acumulador."],
+    55: ["Incremento", ""],
+    56: ["Fin de la vuelta", ""],
+    58: ["return", "Devuelve la suma."],
+    59: ["Cierre de GetTotal", ""],
+    60: ["Cierre de Sale", ""],
+    62: ["Clase hija", "<code>SaleWithTax</code> hereda de Sale: recibe <code>Add</code> y <code>GetTotal</code>."],
+    64: ["Campo propio", "El factor de impuesto."],
+    65: ["Constructor + base", "<code>: base(n)</code> manda <code>n</code> al constructor de Sale, que crea el arreglo."],
+    67: ["Asignación", "Guarda el impuesto."],
+    68: ["Cierre del constructor", ""],
+    70: ["override", "<b>Reemplaza</b> el <code>GetTotal</code> de Sale. Debe tener la misma firma, y el del padre debe ser <code>virtual</code>."],
+    72: ["base.GetTotal()", "Llama a la versión <b>original</b> de Sale (la suma) y la multiplica por el impuesto. Así reutiliza el while en lugar de copiarlo."],
+    73: ["Cierre del método", ""],
+    74: ["Cierre de SaleWithTax", ""],
+    76: ["Clase base", "La clase <code>A</code>. (La sangría está corrida; no afecta.)"],
+    78: ["virtual", "<code>Hi()</code> se puede reemplazar en una hija."],
+    80: ["return", "Devuelve el saludo de A."],
+    81: ["Cierre de Hi", ""],
+    82: ["Cierre de A", ""],
+    84: ["Clase hija", "B hereda de A."],
+    86: ["override", "Reemplaza el <code>Hi()</code> de A."],
+    88: ["base.Hi()", "Toma el texto de A y le pega el de B. Como no hay espacio entre los dos, salen juntos."],
+    89: ["Cierre de Hi", ""],
+    90: ["Cierre de B", ""],
+    92: ["Cierre del namespace", "Fin del archivo."],
+  },
+  flujo: [
+    ".NET entra a <b>Main</b>.",
+    "Líneas 9–10: <code>b.Hi()</code> ejecuta la versión de B; dentro, <code>base.Hi()</code> trae “Hola soy A” y le pega “Hola soy B”.",
+    "Líneas 12–15: una <code>Sale</code> normal guarda 2 y 3, y su <code>GetTotal()</code> original devuelve 5.",
+    "Línea 17: <code>new SaleWithTax(10, 1.16m)</code> llama primero al constructor de Sale (con <code>base(n)</code>) y después guarda el impuesto.",
+    "Líneas 18–19: <code>Add</code> heredado guarda 2 y 3.",
+    "Línea 20: <code>GetTotal()</code> ejecuta el <b>override</b> → <code>base.GetTotal()</code> devuelve 5 → 5 × 1.16 = 5.80.",
+  ],
+  salida: "Hola soy AHola soy B\n5\n5.80",
+  clave: "<b>Sobrecarga</b> (tema 11) = mismo nombre, <b>distintos parámetros</b>, en la misma clase. <b>Sobreescritura</b> = mismo nombre y <b>mismos parámetros</b>, pero la hija reemplaza el método del padre. El padre lo permite con <code>virtual</code> y la hija lo hace con <code>override</code>.",
+};
+</script>
+<script src="_recursos/anotado.js"></script>
+</body>
+</html>

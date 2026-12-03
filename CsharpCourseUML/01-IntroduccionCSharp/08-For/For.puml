@@ -1,0 +1,76 @@
+@startuml For
+' Diagrama de actividad del proyecto For (curso C# de Héctor de León)
+' Fuente: D:\Archivos\HdeLeon\CsharpCourse\CsharpCourse\For\Program.cs
+
+title For: recorrer el arreglo friends
+
+skinparam shadowing false
+skinparam noteBackgroundColor #FFFDE7
+skinparam noteBorderColor #C9B458
+skinparam activityBackgroundColor #F5F5F5
+skinparam activityBorderColor #555555
+skinparam partitionBorderColor #888888
+skinparam activityDiamondBackgroundColor #E3F2FD
+
+start
+
+:string[] friends = new string[6] { "Pancho", ... "Luis" }<U+003B>|
+
+partition "for (int i = 0; i < friends.Length; i++)" {
+  #E8EAF6:int i = 0<U+003B>|
+  note right
+    **① Inicialización**
+    Se ejecuta **una sola vez**, al entrar.
+    **i** solo existe dentro del for.
+  end note
+
+  while (i < friends.Length ?) is (true)
+    note right
+      **② Condición**
+      Se revisa **antes** de cada vuelta
+      (como en el while). friends.Length = 6.
+    end note
+    :Console.WriteLine(friends[i])<U+003B><
+    note right
+      **③ Cuerpo**
+      i sirve como **índice** del arreglo.
+    end note
+    #E8EAF6:i++<U+003B>|
+    note right
+      **④ Incremento**
+      Se ejecuta **al final** de cada vuelta,
+      y luego vuelve a la condición.
+    end note
+  endwhile (false)
+}
+
+stop
+
+legend right
+  **Partes del for**
+  <code>
+  for (int i = 0;  i < friends.Length;  i++)
+       ①           ②                  ④
+  {
+      Console.WriteLine(friends[i]);   ③
+  }
+  </code>
+  Orden: ① → ② → ③ → ④ → ② → ③ → ④ → ... → ② false → sale
+
+  **Vueltas**
+  | i | i < 6 | imprime |
+  | 0 | true | Pancho |
+  | 1 | true | Paco |
+  | 2 | true | Ana |
+  | 3 | true | Ruben |
+  | 4 | true | Karla |
+  | 5 | true | Luis |
+  | 6 | **false** | (sale del for) |
+
+  **for vs while**: hacen lo mismo que el ciclo 3 del tema
+  While, pero el for junta **inicialización, condición e**
+  **incremento en una línea**. Se usa cuando sabes cuántas
+  vueltas darás (como recorrer un arreglo).
+endlegend
+
+@enduml

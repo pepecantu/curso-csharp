@@ -1,0 +1,12 @@
+{
+  // PlantUML: generar los diagramas en esta PC (Java + Graphviz), sin enviar el código a internet
+  "plantuml.render": "Local",
+  "plantuml.dotpath": "C:\Program Files\Graphviz\bin\dot.exe",
+
+  // Exportar (Ctrl+Shift+P > "PlantUML: Export Current Diagram") a la carpeta out\
+  "plantuml.exportFormat": "png",
+  "plantuml.exportOutDir": "out",
+  "plantuml.exportSubFolder": false,
+
+  "files.encoding": "utf8"
+}

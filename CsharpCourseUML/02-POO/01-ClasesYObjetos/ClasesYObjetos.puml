@@ -1,0 +1,105 @@
+@startuml ClasesYObjetos
+' Diagrama de clases y objetos de ClasesYObjetos (curso C#)
+' Fuente: D:\Archivos\UML\02-POO\01-ClasesYObjetos\Program.cs
+' (copia de D:\Archivos\MetalCode\C#\MetalCode\Source\Repos\CsharpCourse\ClasesYObjetos\Program.cs)
+
+' Permite mezclar clases y objetos en el mismo diagrama
+allowmixing
+
+title Clases y objetos: Sale
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam noteBackgroundColor #FFFDE7
+skinparam noteBorderColor #C9B458
+hide empty members
+
+' ===== Programa principal =====
+class Program {
+    {static} + Main(args : string[]) : void
+}
+
+' ===== La clase (el molde) =====
+class Sale {
+    - total : int
+    - date : DateTime
+    __
+    + <<constructor>> Sale(total : int, date : DateTime)
+    + GetInfo() : string
+}
+
+' ===== Objetos (instancias creadas con new) =====
+object "sale1 : Sale" as sale1 {
+    total = 100
+    date = DateTime.Now
+}
+
+object "sale2 : Sale" as sale2 {
+    total = 200
+    date = DateTime.Now
+}
+
+Sale <.. sale1 : <<instanceOf>>
+Sale <.. sale2 : <<instanceOf>>
+
+Program ..> sale1 : <<crea>>
+Program ..> sale2 : <<crea>>
+
+' ---------- Notas de POO (con tu numeración del código) ----------
+
+note left of Program
+  **3. Creación de objetos (instancias)**
+  Con **new** se llama al constructor:
+  <code>
+  Sale sale1 = new Sale(100, DateTime.Now);
+  Sale sale2 = new Sale(200, DateTime.Now);
+  </code>
+  **sale1** y **sale2** son **objetos**: cada uno
+  guarda sus propios valores (100 y 200).
+
+  **6. Uso de los objetos**: llaman al **método**
+  <code>
+  Console.WriteLine(sale1.GetInfo());
+  Console.WriteLine(sale2.GetInfo());
+  </code>
+  La misma clase sirve para muchos objetos.
+end note
+
+note top of Sale
+  **1. Clase**
+  Es el **molde**: define qué datos (campos)
+  y qué acciones (métodos) tendrán los objetos.
+end note
+
+note right of Sale::total
+  **4. Campos / atributos**
+  Son variables que pertenecen a la clase.
+  Sin modificador, en C# son **private** (**-**):
+  solo se usan dentro de Sale.
+  Las **propiedades** (con get/set)
+  se ven en el tema 02-Propiedades.
+end note
+
+note right of Sale::Sale
+  **5. Constructor**
+  Se llama igual que la clase y no tiene
+  tipo de retorno. Se ejecuta al hacer **new**.
+  **this** distingue el campo del parámetro:
+  <code>
+  this.total = total;
+  this.date = date;
+  </code>
+end note
+
+note right of Sale::GetInfo
+  **2. Método**
+  Así se llaman las funciones en POO:
+  una función que pertenece a una clase.
+  **+** = public: se puede llamar desde fuera.
+  Usa los campos y regresa un texto:
+  <code>
+  return total + " " + date.ToLongDateString();
+  </code>
+end note
+
+@enduml

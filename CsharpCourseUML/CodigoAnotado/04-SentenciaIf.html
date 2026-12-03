@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>04 · Sentencia if / else if – código anotado</title>
+<link rel="stylesheet" href="_recursos/anotado.css">
+</head>
+<body>
+<script type="text/plain" id="codigo" data-fuente="SentenciaIfElseIf\Program.cs">using System;
+
+namespace SentenciaIfElseIf
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            bool areYouHungry = true;
+            bool youHavveMoney = true;
+
+            if (areYouHungry && youHavveMoney && IsOpenRestautant("Lonches pepe", 8))
+            {
+                Console.WriteLine("come");
+            }
+            else
+            {
+                Console.WriteLine("No comes");
+            }
+
+            static bool  IsOpenRestautant(string name, int hour = 0)
+            {
+                if (name == "Lonches pepe" && hour > 8 && hour < 23)
+                {
+                    return true;
+                }
+                else if (name == "Restaurant 24 horas")
+                {
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
+            }
+        }
+    }
+}
+</script>
+<script>
+window.PAGINA = {
+  archivo: "04-SentenciaIf",
+  proyecto: "SentenciaIfElseIf",
+  resumen: "Cómo decidir qué código se ejecuta según una condición: <code>if</code>, <code>else if</code> y <code>else</code>, y cómo combinar condiciones con <code>&&</code>.",
+  bloques: [
+    { de: 1, a: 4, color: "archivo", titulo: "El archivo y el namespace" },
+    { de: 5, a: 20, color: "main", titulo: "Program y Main: ¿comes o no comes?" },
+    { de: 21, a: 35, color: "funcion", titulo: "La función local IsOpenRestautant", intro: "Está escrita <b>dentro</b> de Main: es una <b>función local</b>, y solo Main la puede usar." },
+    { de: 36, a: 38, color: "main", titulo: "Cierres" },
+  ],
+  notas: {
+    1:  ["Directiva using", "Importa <code>System</code>, donde está <code>Console</code>."],
+    3:  ["Namespace", "Agrupa el código bajo el nombre <code>SentenciaIfElseIf</code>."],
+    5:  ["Declaración de clase", "Define <code>Program</code>, que contiene a <code>Main</code>."],
+    7:  ["Método Main (punto de entrada)", "Lo primero que ejecuta .NET."],
+    9:  ["Variable bool", "¿Tienes hambre? <code>true</code> = sí."],
+    10: ["Variable bool", "¿Tienes dinero? <code>true</code> = sí. (El nombre tiene un error de dedo, <i>Havve</i>, que no afecta.)"],
+    12: ["if con &&", "Entra al bloque solo si <b>las tres</b> condiciones son verdaderas: <code>&&</code> significa “y”. Se revisan de izquierda a derecha; la tercera llama a la función con “Lonches pepe” y la hora 8."],
+    14: ["Rama verdadera", "Se ejecutaría si las tres condiciones fueran <code>true</code>."],
+    16: ["else", "Rama que se ejecuta cuando la condición del <code>if</code> es <code>false</code>."],
+    18: ["Rama falsa", "<b>Esto es lo que se imprime</b>, porque la función devuelve <code>false</code> (ver línea 23)."],
+    21: ["Función local", "Devuelve <code>bool</code>. <code>int hour = 0</code> es un <b>parámetro opcional</b>: si no se manda la hora, vale 0."],
+    23: ["if con 3 condiciones", "¿Es “Lonches pepe” <b>y</b> la hora está entre 9 y 22? Con <code>hour = 8</code>, <code>hour > 8</code> es <code>false</code> (8 no es mayor que 8), así que no entra. <code>==</code> compara; <code>=</code> asigna."],
+    25: ["return true", "Saldría de la función devolviendo verdadero."],
+    27: ["else if", "Segunda condición; se revisa solo si la primera falló. El nombre no es “Restaurant 24 horas”, así que tampoco entra."],
+    29: ["return true", ""],
+    31: ["else", "Si ninguna condición anterior se cumplió."],
+    33: ["return false", "<b>Aquí termina en este caso</b>: devuelve <code>false</code> a la línea 12."],
+    35: ["Cierre de la función", ""],
+    36: ["Cierre de Main", "Termina el programa."],
+    37: ["Cierre de Program", ""],
+    38: ["Cierre del namespace", "Fin del archivo."],
+  },
+  flujo: [
+    ".NET entra a <b>Main</b> y crea las dos variables en <code>true</code>.",
+    "Línea 12: <code>areYouHungry</code> es true y <code>youHavveMoney</code> es true, así que se evalúa la tercera condición.",
+    "Salta a <code>IsOpenRestautant(\"Lonches pepe\", 8)</code>: el primer <code>if</code> falla por la hora, el <code>else if</code> falla por el nombre y entra al <code>else</code> → devuelve <code>false</code>.",
+    "De vuelta en la línea 12: true && true && false = <b>false</b>, así que salta al <code>else</code>.",
+    "Imprime “No comes” y Main termina.",
+  ],
+  salida: "No comes",
+  salidaNota: "Si cambias la hora de 8 a 9 en la línea 12, la función devuelve true y se imprime “come”.",
+  clave: "<code>if</code> ejecuta su bloque cuando la condición es true; <code>else if</code> prueba otra condición solo si la anterior falló; <code>else</code> atrapa todo lo demás. Con <code>&&</code> <b>todas</b> las condiciones deben ser true.",
+};
+</script>
+<script src="_recursos/anotado.js"></script>
+</body>
+</html>

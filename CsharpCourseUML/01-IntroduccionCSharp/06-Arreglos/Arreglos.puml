@@ -1,0 +1,117 @@
+@startuml Arreglos
+' Diagrama de objetos del proyecto Arreglos (curso C# de Héctor de León)
+' Fuente: D:\Archivos\HdeLeon\CsharpCourse\CsharpCourse\Arreglos\Program.cs
+' Muestra el arreglo friends en sus tres momentos: al crearlo y tras cada cambio.
+
+title Arreglos: string[] friends y sus índices
+
+skinparam shadowing false
+skinparam noteBackgroundColor #FFFDE7
+skinparam noteBorderColor #C9B458
+skinparam mapBackgroundColor #F5F5F5
+left to right direction
+
+map "1. Al crearlo\nfriends : string[7]" as paso1 {
+  [0] => "Pancho"
+  [1] => "Paco"
+  [2] => "Ana"
+  [3] => "Ruben"
+  [4] => "Karla"
+  [5] => "Luis"
+  [6] => null
+}
+
+map "2. Cambia friends[0]\na José" as paso2 {
+  [0] => <back:#C8E6C9>"José"</back>
+  [1] => "Paco"
+  [2] => "Ana"
+  [3] => "Ruben"
+  [4] => "Karla"
+  [5] => "Luis"
+  [6] => null
+}
+
+map "3. Llena friends[6]\ncon Angel" as paso3 {
+  [0] => "José"
+  [1] => "Paco"
+  [2] => "Ana"
+  [3] => "Ruben"
+  [4] => "Karla"
+  [5] => "Luis"
+  [6] => <back:#C8E6C9>"Angel"</back>
+}
+
+paso1 --> paso2 : reemplaza\nel índice 0
+paso2 --> paso3 : llena\nel índice 6
+
+note top of paso1
+  **Declarar y crear el arreglo**
+  <code>
+  string[] friends = new string[7]
+  {
+      "Pancho", "Paco", "Ana",
+      "Ruben", "Karla", "Luis", null
+  };
+  </code>
+  **string[]** = arreglo de strings.
+  **new string[7]** = reserva **7** lugares.
+  El tamaño es **fijo**: no puede crecer después.
+  Deben ir exactamente 7 valores entre las llaves.
+end note
+
+note bottom of paso1
+  **Índices**: empiezan en **0**.
+  7 elementos → índices de **0 a 6**.
+  <font:monospaced>friends[7]</font> → error
+  **IndexOutOfRangeException**.
+
+  **null** = "sin valor": el lugar
+  existe pero está vacío.
+end note
+
+note top of paso2
+  **Cambiar un elemento**
+  <code>
+  friends[0] = "José";
+  </code>
+  Se accede con el **índice** entre corchetes.
+  "Pancho" se **reemplaza** por "José".
+end note
+
+note bottom of paso2
+  **Leer elementos**
+  <code>
+  Console.WriteLine(friends[0]); // José
+  ...
+  Console.WriteLine(friends[6]); // (línea vacía)
+  </code>
+  Imprimir **null** no da error:
+  solo deja una línea en blanco.
+end note
+
+note top of paso3
+  **Llenar el lugar vacío**
+  <code>
+  friends[6] = "Angel";
+  Console.WriteLine(friends[6]); // Angel
+  </code>
+  El lugar [6] ya existía (con null);
+  solo se le pone un valor.
+end note
+
+legend right
+  **Verde** = el elemento que cambió en ese paso.
+  **Salida completa:**
+  <code>
+  José
+  Paco
+  Ana
+  Ruben
+  Karla
+  Luis
+
+  Angel
+  </code>
+endlegend
+
+@enduml

@@ -1,0 +1,102 @@
+@startuml Propiedades
+' Diagrama de clases y objetos del proyecto Propiedades (curso C# de Héctor de León)
+' Fuente: D:\Archivos\HdeLeon\CsharpCourse\CsharpCourse\Propiedades\Program.cs
+
+' Permite mezclar clases y objetos en el mismo diagrama
+allowmixing
+
+title Propiedades: Sale con get y set
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam noteBackgroundColor #FFFDE7
+skinparam noteBorderColor #C9B458
+hide empty members
+
+' ===== Programa principal =====
+class Program {
+    {static} + Main(args : string[]) : void
+}
+
+' ===== Clase con propiedades =====
+class Sale {
+    - total : int
+    - date : DateTime
+    __
+    + <<property>> Date : string {get}
+    + <<property>> Total : int {get; set}
+    __
+    + <<constructor>> Sale(total : int, date : DateTime)
+}
+
+Program ..> Sale : crea con new
+
+' ===== Objeto (instancia creada con new) =====
+object "mySale : Sale" as mySale {
+    total = 100
+    date = DateTime.Now
+}
+
+Sale <.. mySale : <<instanceOf>>
+
+' ---------- Notas de POO ----------
+
+note right of Program
+  **Creación del objeto (instancia)**
+  Con **new** se llama al constructor:
+  <code>
+  Sale mySale = new Sale(100, DateTime.Now);
+  Console.WriteLine(mySale.Date);
+  </code>
+  **mySale** es el **objeto**; **Sale** es la **clase** (el molde).
+  **mySale.Date** se lee como un campo,
+  pero en realidad ejecuta el **get** de la propiedad.
+end note
+
+note left of Sale::total
+  **Campos / atributos**
+  **-** = private: nadie de fuera los toca
+  directo (**encapsulamiento**).
+  Se accede a ellos solo a través
+  de las **propiedades** Date y Total.
+end note
+
+note right of Sale::"Date : string {get}"
+  **Propiedad de solo lectura** (solo **get**)
+  Devuelve el campo date ya formateado:
+  <code>
+  get { return date.ToLongDateString(); }
+  </code>
+  Al no tener **set**, desde fuera no se puede cambiar:
+  <code>
+  mySale.Date = "..."; // error de compilación
+  </code>
+end note
+
+note right of Sale::"Total : int {get; set}"
+  **Propiedad de lectura y escritura** (**get** y **set**)
+  El **set** valida antes de guardar en el campo:
+  <code>
+  set {
+      if (value < 0)
+          value = 0;
+      total = value;
+  }
+  </code>
+  **value** = lo que se asigna, ej. mySale.Total = -5;
+  guarda 0. Esa es la ventaja de una propiedad
+  sobre un campo public: **controla** lo que entra.
+end note
+
+note right of Sale::"Sale(total : int, date : DateTime)"
+  **Constructor**
+  Mismo nombre que la clase y sin tipo de retorno.
+  Se ejecuta al hacer **new** e inicializa los campos:
+  <code>
+  this.total = total;
+  this.date = date;
+  </code>
+  **this.total** = el campo; **total** = el parámetro.
+end note
+
+@enduml

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>05 · Sentencia switch – código anotado</title>
+<link rel="stylesheet" href="_recursos/anotado.css">
+</head>
+<body>
+<script type="text/plain" id="codigo" data-fuente="SetenciaSwitch\Program.cs">using System;
+
+namespace SetenciaSwitch
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            int op = 7;
+
+            switch (op)
+            {
+                case 1:
+                    Console.WriteLine("Seleccionaste el 1");
+                    break;
+                case 2:
+                    Console.WriteLine("Seleccionaste el 2");
+                    break;
+                default:
+                    Console.WriteLine("Invalido");
+                    break;
+                case 3:
+                case 4:
+                    Console.WriteLine("Seleccionaste la opción 3 o 4");
+                    break;
+                case < 0:
+                case > 100:
+                    Console.WriteLine("Fuera de rango");
+                    break;
+                case > 4 and < 10:
+                    Console.WriteLine("Seleccionaste una opción entre 4 y 10");
+                    break;
+            }
+        }
+    }
+}
+</script>
+<script>
+window.PAGINA = {
+  archivo: "05-SentenciaSwitch",
+  proyecto: "SetenciaSwitch",
+  resumen: "Cómo elegir entre muchas opciones según el valor de una variable: <code>switch</code>, <code>case</code>, <code>break</code>, <code>default</code>, casos agrupados y rangos.",
+  bloques: [
+    { de: 1, a: 4, color: "archivo", titulo: "El archivo y el namespace" },
+    { de: 5, a: 10, color: "main", titulo: "Program, Main y la variable a evaluar" },
+    { de: 11, a: 33, color: "main", titulo: "El switch", intro: "C# compara <code>op</code> con cada <code>case</code> y ejecuta el que coincide. Con <code>op = 7</code>, el que coincide es el de la línea 30." },
+    { de: 34, a: 36, color: "main", titulo: "Cierres" },
+  ],
+  notas: {
+    1:  ["Directiva using", "Importa <code>System</code>, donde está <code>Console</code>."],
+    3:  ["Namespace", "Agrupa el código bajo el nombre <code>SetenciaSwitch</code>."],
+    5:  ["Declaración de clase", "<code>internal</code>: solo se usa dentro de este proyecto (valor por defecto)."],
+    7:  ["Método Main (punto de entrada)", "Lo primero que ejecuta .NET."],
+    9:  ["Variable a evaluar", "El valor que el switch va a comparar: 7."],
+    11: ["switch", "Toma el valor de <code>op</code> y busca el <code>case</code> que coincida."],
+    13: ["case", "¿<code>op</code> es 1?"],
+    14: ["Impresión", ""],
+    15: ["break", "Sale del switch. En C#, cada <code>case</code> que tiene código debe terminar con <code>break</code> (o <code>return</code>)."],
+    16: ["case", "¿<code>op</code> es 2?"],
+    17: ["Impresión", ""],
+    18: ["break", ""],
+    19: ["default", "Se ejecuta si <b>ningún</b> case coincide. Aunque esté a la mitad, C# lo deja para el final: su posición no importa."],
+    20: ["Impresión", ""],
+    21: ["break", ""],
+    22: ["case agrupado", "Un <code>case</code> sin código “cae” al siguiente: el 3 y el 4 comparten las líneas 24–25."],
+    23: ["case", "¿<code>op</code> es 4?"],
+    24: ["Impresión", "Se ejecuta con 3 o con 4."],
+    25: ["break", ""],
+    26: ["Patrón relacional", "<code>case < 0</code>: cualquier número negativo (C# 9 en adelante)."],
+    27: ["Patrón relacional", "Mayor que 100. Junto con la línea 26 forma el caso “fuera de rango”."],
+    28: ["Impresión", ""],
+    29: ["break", ""],
+    30: ["Patrón combinado", "<code>and</code> une dos condiciones: mayor que 4 <b>y</b> menor que 10, es decir, del 5 al 9. <b>Con op = 7 entra aquí.</b>"],
+    31: ["Impresión", "<b>Esto es lo que se imprime.</b>"],
+    32: ["break", "Sale del switch."],
+    33: ["Cierre del switch", ""],
+    34: ["Cierre de Main", "Termina el programa."],
+    35: ["Cierre de Program", ""],
+    36: ["Cierre del namespace", "Fin del archivo."],
+  },
+  flujo: [
+    ".NET entra a <b>Main</b> y guarda 7 en <code>op</code>.",
+    "El switch compara 7: no es 1, ni 2, ni 3 o 4, ni menor que 0 ni mayor que 100.",
+    "Coincide con <code>case > 4 and < 10</code> (línea 30): imprime el mensaje.",
+    "<code>break</code> lo saca del switch y Main termina.",
+  ],
+  salida: "Seleccionaste una opción entre 4 y 10",
+  salidaNota: "Prueba cambiando op: con 3 se imprime “Seleccionaste la opción 3 o 4”; con 50 cae en default y se imprime “Invalido”.",
+  clave: "<code>switch</code> reemplaza una cadena larga de <code>if / else if</code> cuando comparas <b>una sola variable</b> contra varios valores. Cada caso termina con <code>break</code>, y <code>default</code> atrapa los valores que no coinciden con ningún caso.",
+};
+</script>
+<script src="_recursos/anotado.js"></script>
+</body>
+</html>

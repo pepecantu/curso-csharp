@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Código anotado – Curso de C#</title>
+<link rel="stylesheet" href="_recursos/anotado.css">
+</head>
+<body>
+<div class="page">
+  <header style="margin-top:28px">
+    <div class="kicker">Curso de C# · Héctor de León</div>
+    <h1>Código anotado</h1>
+    <p>Una página por tema, con el código real de cada proyecto del curso. En cada página, a la izquierda va el nombre de cada parte, en el cuadro el código con su número de línea y a la derecha qué hace y para qué sirve. Al final de cada una vienen el orden de ejecución, lo que imprime la consola y la idea clave.</p>
+    <div class="legend" id="leyenda"></div>
+  </header>
+  <div id="lista"></div>
+  <footer class="pie" id="pie"></footer>
+</div>
+<script src="_recursos/anotado.js"></script>
+<script>
+  const grupos = {};
+  TEMAS.forEach(t => (grupos[t.c] = grupos[t.c] || []).push(t));
+  document.getElementById("lista").innerHTML = Object.entries(grupos).map(([cap, temas]) =>
+    `<section><h2>${cap}</h2><div class="temas">${temas.map(t =>
+      `<a class="tema" href="${t.f}.html"><span class="n">${t.f.slice(0, 2)}</span><span class="t">${t.t}</span></a>`).join("")}</div></section>`).join("");
+  document.querySelector("h1").insertAdjacentHTML("afterend", FUENTE);
+  document.getElementById("pie").innerHTML = FUENTE;
+  document.getElementById("leyenda").innerHTML = Object.values(COLORES).map(([c, n]) =>
+    `<span><i class="dot" style="background:${c}"></i>${n}</span>`).join("");
+</script>
+</body>
+</html>

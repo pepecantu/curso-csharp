@@ -1,0 +1,91 @@
+@startuml Variables
+' Diagrama de actividad del proyecto Variables (curso C# de Héctor de León)
+' Fuente: D:\Archivos\HdeLeon\CsharpCourse\CsharpCourse\Variables\Program.cs
+
+title Variables: declarar, asignar y reasignar
+
+skinparam shadowing false
+skinparam noteBackgroundColor #FFFDE7
+skinparam noteBorderColor #C9B458
+skinparam activityBackgroundColor #F5F5F5
+skinparam activityBorderColor #555555
+skinparam partitionBorderColor #888888
+
+start
+
+partition "1. Declarar e inicializar" {
+  :int number1 = 1<U+003B>|
+  :int number2 = 2<U+003B>|
+  note right
+    **Declaración + inicialización**
+    <code>
+    tipo  nombre  =  valor;
+    int   number1 =  1;
+    </code>
+    **int** = tipo (número entero).
+    Una variable es una "caja" con nombre
+    que guarda un valor en memoria.
+    ----
+    **Memoria:** number1 = 1 · number2 = 2
+  end note
+
+  :Console.WriteLine(number1)<U+003B><
+  :Console.WriteLine(number2)<U+003B><
+  note right
+    **Salida en consola:**
+    <code>
+    1
+    2
+    </code>
+  end note
+}
+
+partition "2. Reasignar" {
+  :number1 = 3<U+003B>|
+  note right
+    **Reasignación**
+    Ya existe, así que **no** se repite el tipo:
+    <code>
+    number1 = 3;      // bien
+    int number1 = 3;  // error: ya está declarada
+    </code>
+    El valor anterior (1) se **reemplaza**.
+    ----
+    **Memoria:** number1 = **3** · number2 = 2
+  end note
+
+  :Console.WriteLine(number1)<U+003B><
+  note right
+    **Salida:** <font:monospaced>3</font>
+  end note
+}
+
+partition "3. Usar variables en una expresión" {
+  :int number3 = number1 + number2<U+003B>|
+  note right
+    **Expresión**
+    Primero se evalúa lo de la derecha
+    con los valores **actuales**: 3 + 2 = 5,
+    y luego se guarda en number3.
+    ----
+    **Memoria:** number1 = 3 · number2 = 2 · number3 = **5**
+  end note
+
+  :Console.WriteLine(number3)<U+003B><
+  note right
+    **Salida:** <font:monospaced>5</font>
+  end note
+}
+
+stop
+
+legend right
+  **Formas**
+  |  forma  | significado |
+  | caja con barra | asignación a una variable |
+  | caja con flecha | salida en consola (WriteLine) |
+  ----
+  **Salida completa:** 1, 2, 3, 5
+endlegend
+
+@enduml

@@ -1,0 +1,150 @@
+@startuml Herencia
+' Diagrama de clases y objetos del proyecto Herencia (curso C# de Héctor de León)
+' Fuente: D:\Archivos\UML\02-POO\04-Herencia\Program.cs
+' (copia de D:\Archivos\HdeLeon\CsharpCourse\CsharpCourse\Herencia\Program.cs)
+
+' Permite mezclar clases y objetos en el mismo diagrama
+allowmixing
+
+title Herencia: People, Doctor, Dev y Student
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam noteBackgroundColor #FFFDE7
+skinparam noteBorderColor #C9B458
+hide empty members
+
+' ===== Programa principal =====
+class Program {
+    {static} + Main(args : string[]) : void
+}
+
+' ===== Clase base (padre) =====
+class People {
+    - _name : string
+    - _age : int
+    __
+    + <<constructor>> People(name : string, age : int)
+    + GetInfo() : string
+}
+
+' ===== Clases derivadas (hijas) =====
+class Doctor {
+    - _speciality : string
+    __
+    + <<constructor>> Doctor(name : string, age : int, speciality : string)
+    + GetData() : string
+}
+
+class Dev {
+    - _language : string
+    __
+    + <<constructor>> Dev(name : string, age : int, language : string)
+    + GetData() : string
+}
+
+class Student {
+    - _carrera : string
+    __
+    + <<constructor>> Student(name : string, age : int, carrera : string)
+    + GetData() : string
+}
+
+' ===== Herencia (hija : padre) =====
+People <|-- Doctor : hereda de
+People <|-- Dev : hereda de
+People <|-- Student : hereda de
+
+' ===== Objetos (instancias creadas con new) =====
+object "doctor1 : Doctor" as doctor1 {
+    _name = "Juan"
+    _age = 40
+    _speciality = "cardiologo"
+}
+
+object "dev1 : Dev" as dev1 {
+    _name = "José"
+    _age = 70
+    _language = "c#"
+}
+
+object "student1 : Student" as student1 {
+    _name = "santiago"
+    _age = 13
+    _carrera = "Ingenieria"
+}
+
+Doctor <.. doctor1 : <<instanceOf>>
+Dev <.. dev1 : <<instanceOf>>
+Student <.. student1 : <<instanceOf>>
+
+' ---------- Notas de POO ----------
+
+note right of Program
+  **Creación de objetos (instancias)**
+  Con **new** se llama al constructor:
+  <code>
+  Doctor doctor1 = new Doctor("Juan", 40, "cardiologo");
+  Dev dev1 = new Dev("José", 70, "c#");
+  Student student1 = new Student("santiago", 13, "Ingenieria");
+  </code>
+  **doctor1**, **dev1** y **student1** son **objetos** (abajo, con
+  sus valores); **Doctor**, **Dev** y **Student** son **clases** (el molde).
+  Cada objeto usa el **método heredado** y el **suyo**:
+  <code>
+  doctor1.GetInfo();   // de People
+  doctor1.GetData();   // de Doctor
+  </code>
+end note
+
+note top of People
+  **Clase base** (padre)
+  Sus campos y métodos los heredan
+  Doctor, Dev y Student.
+end note
+
+note right of People::_name
+  **Campos / atributos**
+  **-** = private: solo se usan
+  dentro de People (**encapsulamiento**).
+  Las hijas no los ven directo;
+  los usan a través de GetInfo().
+end note
+
+note right of People::People
+  **Constructor**
+  Mismo nombre que la clase y sin tipo
+  de retorno. Se ejecuta al hacer **new**
+  e inicializa los campos.
+end note
+
+note right of People::GetInfo
+  **Método**
+  Así se llaman las funciones en POO:
+  una función que pertenece a una clase.
+  **+** = public: se puede llamar desde fuera
+  y las hijas lo **heredan**.
+end note
+
+note left of Doctor
+  **Clase derivada** (hija)
+  **: People** = hereda de People.
+  **Constructor** que llama al de la base:
+  <code>
+  : base(name, age)
+  </code>
+  **Método** propio que usa el heredado:
+  <code>
+  GetInfo() + " " + _speciality
+  </code>
+end note
+
+note bottom of student1
+  **Student** la agregaste tú:
+  sigue el mismo patrón que Doctor y Dev
+  (**: People**, **: base(name, age)** y GetData()).
+  Agregar una hija nueva sin tocar People
+  es la ventaja de la **herencia**: reutilizas código.
+end note
+
+@enduml
