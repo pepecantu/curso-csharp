@@ -111,10 +111,12 @@
         else if (t.startsWith("}")) { name = name || "Llave de cierre"; desc = desc || `Cierra el bloque que se abrió en la línea ${abre[ln]}.`; }
         if (t && !name) faltan.push(ln);
         const first = ln === b.de ? " first" : "", last = ln === b.a ? " last" : "";
+        // El cuerpo va dentro de <span class="txt">: .code es flex y, sin ese envoltorio, el navegador
+        // descarta los espacios sueltos entre palabras coloreadas ("class Program" salía "classProgram").
         const cuerpo = sinUso.has(ln) ? `<span class="gr">${esc(code)}</span>` : hl(code, tipos);
         h += `<div class="row">
           <div class="name">${name ? `<b style="background:${color}">${name}</b>` : ""}</div>
-          <div class="code${first}${last}"><span class="ln">${ln}</span>${cuerpo}</div>
+          <div class="code${first}${last}"><span class="ln">${ln}</span><span class="txt">${cuerpo}</span></div>
           <div class="desc${desc ? "" : " empty"}">${desc || ""}</div></div>`;
       }
       h += `</div></div></section>`;
