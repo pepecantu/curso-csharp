@@ -29,13 +29,13 @@
 
   function pintarBoton(boton) {
     const oscuro = temaActual() === 'oscuro';
-    const texto = oscuro ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro';
-    boton.textContent = oscuro ? '☀️' : '🌙';
-    boton.setAttribute('aria-label', texto);
+    // El botón dice lo que va a hacer: en claro ofrece oscuro y al revés.
+    const texto = oscuro ? 'Pasar a modo claro' : 'Pasar a modo oscuro';
+    boton.textContent = (oscuro ? '☀️ ' : '🌙 ') + texto;
     boton.title = texto;
   }
 
-  // El botón flota arriba a la derecha; se crea aquí para no repetirlo en cada página.
+  // El botón va en una barra arriba a la derecha de la página; se crea aquí para no repetirlo en cada HTML.
   document.addEventListener('DOMContentLoaded', function () {
     const boton = document.createElement('button');
     boton.type = 'button';
@@ -48,6 +48,20 @@
       pintarBoton(boton);
     });
     sistemaOscuro.addEventListener('change', function () { pintarBoton(boton); });
-    document.body.append(boton);
+    const barra = document.createElement('div');
+    barra.className = 'barra-tema';
+    barra.append(boton);
+    const pagina = document.querySelector('.page') || document.body;
+    pagina.prepend(barra);
+
+    // Los enlaces "Inicio" llevan a pepecantu.com con el tema actual (?tema=claro|oscuro),
+    // porque ese sitio es otro dominio y no puede leer lo que se guardó aquí.
+    document.querySelectorAll('a.ir-inicio').forEach(function (enlace) {
+      enlace.addEventListener('click', function () {
+        const destino = new URL(enlace.getAttribute('href'), location.href);
+        destino.searchParams.set('tema', temaActual());
+        enlace.href = destino.href;
+      });
+    });
   });
 })();

@@ -20,19 +20,23 @@
   --chip:#2a333d; --desc:#cfd6dd; --clave-bg:#2e2817; color-scheme:dark;
 }
 
-.boton-tema{position:fixed;top:14px;right:14px;z-index:10;width:38px;height:38px;border-radius:50%;
-  border:1px solid var(--line);background:var(--surface);font-size:18px;line-height:1;cursor:pointer}
+/* Barra con el botón de tema, arriba a la derecha de la página (la crea tema.js). */
+.barra-tema{display:flex;justify-content:flex-end;padding-top:14px}
+.barra-tema + .nav{margin-top:10px}
+.boton-tema{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:999px;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:13.5px;line-height:1;cursor:pointer}
 .boton-tema:hover{border-color:var(--link)}
 .boton-tema:focus-visible{outline:2px solid var(--link);outline-offset:2px}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",system-ui,sans-serif}
 a{color:var(--link)}
-.page{max-width:1280px;margin:0 auto;padding:0 64px 0 20px}
+.page{max-width:1280px;margin:0 auto;padding:0 20px}
 
 .nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0;font-size:14px}
 .nav a{text-decoration:none;background:var(--surface);border:1px solid var(--line);padding:6px 12px;border-radius:6px}
 .nav a:hover{background:var(--hover)}
 .nav span{flex:1}
+.nav .centro{display:flex;gap:8px}
 
 header{margin:10px 0 6px}
 .kicker{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}

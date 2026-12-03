@@ -68,7 +68,10 @@
     const prev = TEMAS[i - 1], next = TEMAS[i + 1];
     return `<nav class="nav">
       ${prev ? `<a href="${prev.f}.html">← ${prev.f.slice(0, 2)} · ${prev.t}</a>` : "<span></span>"}
-      <a href="index.html">Índice</a>
+      <div class="centro">
+        <a class="ir-inicio" href="https://pepecantu.com/" title="Volver a pepecantu.com">🏠 Inicio</a>
+        <a href="index.html">Índice</a>
+      </div>
       ${next ? `<a href="${next.f}.html">${next.f.slice(0, 2)} · ${next.t} →</a>` : "<span></span>"}
     </nav>`;
   }
