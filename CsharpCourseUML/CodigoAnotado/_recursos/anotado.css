@@ -27,8 +27,15 @@
   border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:13.5px;line-height:1;cursor:pointer}
 .boton-tema:hover{border-color:var(--link)}
 .boton-tema:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+/* Flecha "Volver arriba" (la crea tema.js): fija abajo a la derecha, solo cuando ya se bajó. */
+.subir{position:fixed;right:20px;bottom:20px;width:44px;height:44px;display:grid;place-items:center;font:inherit;font-size:20px;font-weight:700;line-height:1;
+  color:var(--bg);background:var(--link);border:none;border-radius:50%;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer;transition:opacity .3s,visibility .3s;z-index:10}
+.subir:hover{filter:brightness(1.1)}
+.subir:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.subir.oculta{opacity:0;visibility:hidden}
+@media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",system-ui,sans-serif;padding-bottom:76px}
 a{color:var(--link)}
 .page{max-width:1280px;margin:0 auto;padding:0 20px}
 

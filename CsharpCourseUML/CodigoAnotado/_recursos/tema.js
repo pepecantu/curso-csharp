@@ -63,5 +63,21 @@
         enlace.href = destino.href;
       });
     });
+
+    // Flecha "Volver arriba": fija abajo a la derecha, aparece al bajar en las páginas largas.
+    const subir = document.createElement('button');
+    subir.type = 'button';
+    subir.className = 'subir oculta';
+    subir.textContent = '↑';
+    subir.setAttribute('aria-label', 'Volver arriba');
+    subir.title = 'Volver arriba';
+    subir.addEventListener('click', function () {
+      window.scrollTo({ top: 0 }); // suave si el CSS lo permite (scroll-behavior)
+      boton.focus({ preventScroll: true });
+    });
+    document.body.append(subir);
+    const revisar = function () { subir.classList.toggle('oculta', window.scrollY < 500); };
+    window.addEventListener('scroll', revisar, { passive: true });
+    revisar();
   });
 })();
