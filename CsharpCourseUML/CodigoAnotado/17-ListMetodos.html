@@ -32,11 +32,11 @@ namespace LISTCommonMethods
             else
                 Console.WriteLine("no existe");
 
-            // IndexOf indica la posoción del número deseado si es que existe si no existe regresa un -1
+            // IndexOf indica la posición del número deseado si es que existe si no existe regresa un -1
             int pos = numbers.IndexOf(19);
             Console.WriteLine(pos);
 
-            // sort organiza u ordena una lista la 
+            // Sort organiza u ordena la lista de menor a mayor
             numbers.Sort();
             Show(numbers);
 
@@ -44,8 +44,8 @@ namespace LISTCommonMethods
             string name = "José";
             name.ToUpper(); // Forma equivocada para modificar el string
             Console.WriteLine(name);  // regresa José no hace el cambio
-            name = name.ToUpper();   // forma CORRECTA para modificar el sring ya que es inmable
-            Console.WriteLine(name); // regresa JOSË correctamente con el cambío a mayúsculas
+            name = name.ToUpper();   // forma CORRECTA para modificar el string ya que es inmutable
+            Console.WriteLine(name); // regresa JOSÉ correctamente con el cambio a mayúsculas
 
             // Add Range agrega una nueva Lista
 
@@ -64,13 +64,13 @@ namespace LISTCommonMethods
 
             Show(numbers); // Se debe mostrar numbers no numbers2 para que quede dentro de la lista
 
-            // agregando una nueva lista indepandiente no queda ordenada
+            // agregando otra lista independiente, tampoco queda ordenada
             var numbers3 = new List<int>()
             {
                 700, 600, 500
             };
             numbers.AddRange(numbers3);
-            Show(numbers3); // Se debe mostrar numbers2 no numbers para que quede independiente
+            Show(numbers3); // Solo muestra numbers3; el 700, 600 y 500 también quedaron dentro de numbers
         }
 
         public static void Show(List<int> numbers)
@@ -151,7 +151,7 @@ window.PAGINA = {
     61: ["Valores", ""],
     62: ["Fin del inicializador", ""],
     63: ["AddRange", "Los 700, 600 y 500 <b>sí entran a numbers</b> (ahora tiene 14 elementos)."],
-    64: ["Show(numbers3)", "Imprime solo numbers3: 700, 600, 500. numbers3 queda igual porque AddRange <b>copia</b> sus valores a numbers, no la mueve."],
+    64: ["Show(numbers3)", "Imprime solo numbers3: 700, 600, 500. Como dice tu comentario, esos valores también quedaron en numbers: AddRange los <b>copia</b>, no mueve la lista."],
     65: ["Cierre de Main", ""],
     67: ["Método static", "Recibe una <code>List&lt;int&gt;</code> y la imprime."],
     69: ["Encabezado", "<code>--- Numeros ---</code>"],
