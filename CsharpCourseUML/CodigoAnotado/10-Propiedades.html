@@ -26,29 +26,34 @@ namespace Propiedades
         private int total;
         private DateTime date;
 
+        // Propiedades pueden ser públicas, Privadas, Las propiedades como Date, Total inician con una mayúscula
         public string Date
         {
-            get
+            get // Accesor En esta propiedad sólo se puede obtener el date ya que no tiene el accesor que permite editar que es set.
             {
+                // Método que regresa algo con return
                 return date.ToLongDateString();
             }
         }
 
+        // Propiedad Total con los 2 Accesors get y set
         public int Total
         {
-            get
+            get // Permite obtener la propiedad total
             {
                 return total;
             }
-            set
+            set // Accesor que permite editar
             {
+                // Sentencia if para asignar valores y protegier que si el valor asignado es menor a 0 ponga 0 si no ponga la canidad propuesta
                 if (value < 0)
                     value = 0;
                 total = value;
             }
         }
 
-    public Sale (int total, DateTime date)
+        // Constructor
+        public Sale (int total, DateTime date)
         {
             this.total = total;
             this.date = date;
@@ -60,16 +65,16 @@ namespace Propiedades
 window.PAGINA = {
   archivo: "10-Propiedades",
   proyecto: "Propiedades",
-  resumen: "Cómo dar acceso controlado a un campo privado con una <b>propiedad</b>: <code>get</code> decide cómo se lee y <code>set</code> cómo se escribe.",
+  resumen: "Cómo dar acceso controlado a un campo privado con una <b>propiedad</b>: <code>get</code> decide cómo se lee y <code>set</code> cómo se escribe. El código trae tus comentarios de estudio.",
   tipos: ["Sale"],
   sinUso: [2],
   bloques: [
     { de: 1, a: 5, color: "archivo", titulo: "El archivo y el namespace", intro: "La línea en gris no se usa: Visual Studio la agregó sola." },
     { de: 6, a: 14, color: "main", titulo: "Program y Main: leer una propiedad" },
     { de: 15, a: 19, color: "clase", titulo: "La clase Sale: campos privados" },
-    { de: 20, a: 27, color: "clase", titulo: "Propiedad Date (solo lectura)" },
-    { de: 28, a: 41, color: "clase", titulo: "Propiedad Total (lectura y escritura, con validación)" },
-    { de: 42, a: 48, color: "clase", titulo: "Constructor y cierres" },
+    { de: 20, a: 29, color: "clase", titulo: "Propiedad Date (solo lectura)" },
+    { de: 30, a: 45, color: "clase", titulo: "Propiedad Total (lectura y escritura, con validación)" },
+    { de: 46, a: 53, color: "clase", titulo: "Constructor y cierres" },
   ],
   notas: {
     1:  ["Directiva using", "Importa <code>System</code>, donde están <code>Console</code> y <code>DateTime</code>."],
@@ -78,38 +83,43 @@ window.PAGINA = {
     6:  ["Declaración de clase", "Define <code>Program</code>, que contiene a <code>Main</code>."],
     8:  ["Método Main (punto de entrada)", "Lo primero que ejecuta .NET."],
     10: ["Instanciación", "Crea una venta con total 100 y la fecha actual."],
-    11: ["Lectura de propiedad", "<code>mySale.Date</code> se escribe como si fuera un campo (sin paréntesis), pero en realidad ejecuta el <code>get</code> de la línea 22."],
+    11: ["Lectura de propiedad", "<code>mySale.Date</code> se escribe como si fuera un campo (sin paréntesis), pero en realidad ejecuta el <code>get</code> de la línea 23."],
     12: ["Cierre de Main", "Termina el programa."],
     13: ["Cierre de Program", ""],
     15: ["Declaración de clase", "El molde <code>Sale</code>."],
     17: ["Campo privado", "Guarda el total. Por convención va en minúscula; nadie fuera de Sale puede tocarlo."],
     18: ["Campo privado", "Guarda la fecha."],
-    20: ["Propiedad de solo lectura", "<code>Date</code> (con mayúscula) es pública. Como solo tiene <code>get</code>, desde fuera se puede leer pero no cambiar. Devuelve <code>string</code>, aunque el campo es <code>DateTime</code>."],
-    22: ["get", "Se ejecuta cada vez que alguien lee <code>Date</code>."],
-    24: ["return", "Convierte la fecha a texto largo y la devuelve."],
-    25: ["Cierre del get", ""],
-    26: ["Cierre de Date", ""],
-    28: ["Propiedad lectura/escritura", "<code>Total</code> tiene <code>get</code> y <code>set</code>. No se usa en Main, pero muestra cómo validar un valor."],
-    30: ["get", "Se ejecuta al leer, p. ej. <code>mySale.Total</code>."],
-    32: ["return", "Devuelve el campo tal cual."],
-    33: ["Cierre del get", ""],
-    34: ["set", "Se ejecuta al asignar, p. ej. <code>mySale.Total = -5;</code>."],
-    36: ["value", "<code>value</code> es una palabra reservada: trae el valor que se está asignando. ¿Es negativo?"],
-    37: ["Validación", "Si lo es, lo cambia a 0. Es un <code>if</code> sin llaves, así que solo afecta esta línea."],
-    38: ["Asignación al campo", "Guarda el valor ya validado en el campo privado."],
-    39: ["Cierre del set", ""],
-    40: ["Cierre de Total", ""],
-    42: ["Constructor", "Asigna directo a los campos con <code>this</code>, así que <b>no pasa por la validación del set</b>: <code>new Sale(-5, ...)</code> sí guardaría −5. (La sangría está corrida; no afecta.)"],
-    44: ["this", "Campo <code>total</code> ← parámetro <code>total</code>."],
-    45: ["this", "Campo <code>date</code> ← parámetro <code>date</code>."],
-    46: ["Cierre del constructor", ""],
-    47: ["Cierre de Sale", ""],
-    48: ["Cierre del namespace", "Fin del archivo."],
+    20: ["Tu comentario", "Por convención las propiedades van con <b>mayúscula</b> (<code>Date</code>, <code>Total</code>) y los campos con minúscula (<code>date</code>, <code>total</code>)."],
+    21: ["Propiedad de solo lectura", "<code>Date</code> es pública. Como solo tiene <code>get</code>, desde fuera se puede leer pero no cambiar. Devuelve <code>string</code>, aunque el campo es <code>DateTime</code>."],
+    23: ["get", "Se ejecuta cada vez que alguien lee <code>Date</code>. Como tu comentario dice, sin <code>set</code> no se puede editar."],
+    25: ["Tu comentario", "El <code>get</code> funciona como un método: siempre termina con <code>return</code>."],
+    26: ["return", "Convierte la fecha a texto largo y la devuelve."],
+    27: ["Cierre del get", ""],
+    28: ["Cierre de Date", ""],
+    30: ["Tu comentario", ""],
+    31: ["Propiedad lectura/escritura", "<code>Total</code> tiene <code>get</code> y <code>set</code>. No se usa en Main, pero muestra cómo validar un valor."],
+    33: ["get", "Se ejecuta al leer, p. ej. <code>mySale.Total</code>."],
+    35: ["return", "Devuelve el campo tal cual."],
+    36: ["Cierre del get", ""],
+    37: ["set", "Se ejecuta al asignar, p. ej. <code>mySale.Total = -5;</code>."],
+    39: ["Tu comentario", "La validación: protege el campo de valores negativos."],
+    40: ["value", "<code>value</code> es una palabra reservada: trae el valor que se está asignando. ¿Es negativo?"],
+    41: ["Validación", "Si lo es, lo cambia a 0. Es un <code>if</code> sin llaves, así que solo afecta esta línea."],
+    42: ["Asignación al campo", "Guarda el valor ya validado en el campo privado."],
+    43: ["Cierre del set", ""],
+    44: ["Cierre de Total", ""],
+    46: ["Tu comentario", ""],
+    47: ["Constructor", "Asigna directo a los campos con <code>this</code>, así que <b>no pasa por la validación del set</b>: <code>new Sale(-5, ...)</code> sí guardaría −5."],
+    49: ["this", "Campo <code>total</code> ← parámetro <code>total</code>."],
+    50: ["this", "Campo <code>date</code> ← parámetro <code>date</code>."],
+    51: ["Cierre del constructor", ""],
+    52: ["Cierre de Sale", ""],
+    53: ["Cierre del namespace", "Fin del archivo."],
   },
   flujo: [
     ".NET entra a <b>Main</b>.",
-    "Línea 10: <code>new Sale(100, DateTime.Now)</code> ejecuta el constructor (línea 42), que guarda 100 y la fecha.",
-    "Línea 11: leer <code>mySale.Date</code> salta al <code>get</code> (línea 22), que devuelve la fecha como texto largo, y <code>WriteLine</code> la imprime.",
+    "Línea 10: <code>new Sale(100, DateTime.Now)</code> ejecuta el constructor (línea 47), que guarda 100 y la fecha.",
+    "Línea 11: leer <code>mySale.Date</code> salta al <code>get</code> (línea 23), que devuelve la fecha como texto largo, y <code>WriteLine</code> la imprime.",
     "Main termina. El <code>set</code> de <code>Total</code> nunca se ejecuta en este ejercicio.",
   ],
   salida: "jueves, 3 de diciembre de 2026",
@@ -117,6 +127,6 @@ window.PAGINA = {
   clave: "Una propiedad es la <b>puerta pública</b> de un campo privado. Se usa como si fuera un campo, pero por dentro ejecuta código: <code>get</code> al leer y <code>set</code> al escribir. Así puedes dejar solo leer, transformar el valor o validarlo.",
 };
 </script>
-<script src="_recursos/anotado.js?v=3"></script>
+<script src="_recursos/anotado.js?v=4"></script>
 </body>
 </html>

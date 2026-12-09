@@ -59,10 +59,26 @@
     return out + esc(src.slice(last));
   }
 
-  function emparejarLlaves(lines) {
+  // Líneas dentro de un comentario de bloque /* ... */ (hl() trabaja línea por línea y no los reconoce).
+  function lineasDeBloque(lines) {
+    const set = new Set();
+    let dentro = false;
+    lines.forEach((l, i) => {
+      const t = l.trim();
+      if (dentro || t.startsWith("/*")) {
+        set.add(i + 1);
+        if (!dentro && !t.includes("*/")) dentro = true;
+        else if (dentro && t.includes("*/")) dentro = false;
+      }
+    });
+    return set;
+  }
+
+  function emparejarLlaves(lines, bloque) {
     const sinTexto = l => l.replace(/\$?"(?:[^"\\]|\\.)*"/g, '""').replace(/'(?:[^'\\]|\\.)'/g, "''").replace(/\/\/.*$/, "");
     const pila = [], cierra = {}, abre = {};
     lines.forEach((l, i) => {
+      if (bloque.has(i + 1)) return;
       for (const ch of sinTexto(l)) {
         if (ch === "{") pila.push(i + 1);
         else if (ch === "}") { const o = pila.pop(); if (o !== undefined) { cierra[o] = i + 1; abre[i + 1] = o; } }
@@ -89,7 +105,8 @@
     const lines = raw.split("\n");
     if (lines.length && lines[lines.length - 1].trim() === "") lines.pop();
     const tipos = TIPOS_BASE.concat(P.tipos || []);
-    const { cierra, abre } = emparejarLlaves(lines);
+    const bloque = lineasDeBloque(lines);
+    const { cierra, abre } = emparejarLlaves(lines, bloque);
     const sinUso = new Set(P.sinUso || []);
     const idx = TEMAS.findIndex(t => t.f === P.archivo);
     const tema = TEMAS[idx];
@@ -117,13 +134,15 @@
         const code = lines[ln - 1] ?? "";
         const t = code.trim();
         let [name, desc] = (P.notas && P.notas[ln]) || ["", ""];
-        if (t.startsWith("{")) { name = name || "Llave de apertura"; desc = desc || `Abre el bloque de lo declarado arriba; se cierra en la línea ${cierra[ln]}.`; }
+        if (bloque.has(ln)) { /* comentario de bloque: no es una llave real */ }
+        else if (t.startsWith("{")) { name = name || "Llave de apertura"; desc = desc || `Abre el bloque de lo declarado arriba; se cierra en la línea ${cierra[ln]}.`; }
         else if (t.startsWith("}")) { name = name || "Llave de cierre"; desc = desc || `Cierra el bloque que se abrió en la línea ${abre[ln]}.`; }
         if (t && !name) faltan.push(ln);
         const first = ln === b.de ? " first" : "", last = ln === b.a ? " last" : "";
         // El cuerpo va dentro de <span class="txt">: .code es flex y, sin ese envoltorio, el navegador
         // descarta los espacios sueltos entre palabras coloreadas ("class Program" salía "classProgram").
-        const cuerpo = sinUso.has(ln) ? `<span class="gr">${esc(code)}</span>` : hl(code, tipos);
+        const cuerpo = sinUso.has(ln) ? `<span class="gr">${esc(code)}</span>`
+          : bloque.has(ln) ? `<span class="cm">${esc(code)}</span>` : hl(code, tipos);
         h += `<div class="row">
           <div class="name">${name ? `<b style="background:${color}">${name}</b>` : ""}</div>
           <div class="code${first}${last}"><span class="ln">${ln}</span><span class="txt">${cuerpo}</span></div>
