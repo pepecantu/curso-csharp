@@ -17,29 +17,34 @@ namespace Propiedades
         private int total;
         private DateTime date;
 
+        // Propiedades pueden ser públicas, Privadas, Las propiedades como Date, Total inician con una mayúscula
         public string Date
         {
-            get
+            get // Accesor En esta propiedad sólo se puede obtener el date ya que no tiene el accesor que permite editar que es set.
             {
+                // Método que regresa algo con return
                 return date.ToLongDateString();
             }
         }
 
+        // Propiedad Total con los 2 Accesors get y set
         public int Total
         {
-            get
+            get // Permite obtener la propiedad total
             {
                 return total;
             }
-            set
+            set // Accesor que permite editar
             {
+                // Sentencia if para asignar valores y protegier que si el valor asignado es menor a 0 ponga 0 si no ponga la canidad propuesta
                 if (value < 0)
                     value = 0;
                 total = value;
             }
         }
 
-    public Sale (int total, DateTime date)
+        // Constructor
+        public Sale (int total, DateTime date)
         {
             this.total = total;
             this.date = date;

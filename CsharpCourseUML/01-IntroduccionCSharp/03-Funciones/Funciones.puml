@@ -1,6 +1,6 @@
 @startuml Funciones
 ' Diagrama de clases del proyecto Funciones (curso C# de Héctor de León)
-' Fuente: D:\Archivos\HdeLeon\CsharpCourse\CsharpCourse\Funciones\Program.cs
+' Fuente: D:\Archivos\HdeLeon\CsharpCourse\Funciones\Program.cs
 
 title Funciones: Show, Sum y Mul
 

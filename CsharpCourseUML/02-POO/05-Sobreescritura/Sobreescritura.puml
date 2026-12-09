@@ -1,7 +1,7 @@
 @startuml Sobreescritura
 ' Diagrama de clases y objetos del proyecto Sobreescritura (curso C# de Héctor de León)
 ' Fuente: D:\Archivos\UML\02-POO\05-Sobreescritura\Program.cs
-' (copia de D:\Archivos\HdeLeon\CsharpCourse\CsharpCourse\Sobreescritura\Program.cs)
+' (copia de D:\Archivos\HdeLeon\CsharpCourse\Sobreescritura\Program.cs)
 
 ' Permite mezclar clases y objetos en el mismo diagrama
 allowmixing

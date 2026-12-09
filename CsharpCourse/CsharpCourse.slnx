@@ -2,14 +2,20 @@
   <Project Path="Arreglos/Arreglos.csproj" Id="ed633973-618d-41de-922f-6e2e83ba4cfe" />
   <Project Path="ClasesYObjetos/ClasesYObjetos.csproj" Id="c403a61a-e67d-4eba-8408-a26c898ce3f4" />
   <Project Path="For/For.csproj" Id="39fefa9c-2e43-42f5-969d-c60f35d83e35" />
+  <Project Path="Foreach/Foreach.csproj" />
   <Project Path="Funciones/Funciones.csproj" Id="c95ad525-84ef-4712-b42d-b0ebe92fe4ec" />
   <Project Path="Herencia/Herencia.csproj" Id="1082b248-a5f7-4c98-8e70-9271640077ce" />
+  <Project Path="Json/Json.csproj" Id="972c978f-1d55-45c9-89ca-c9c295425fc8" />
+  <Project Path="LISTCommonMethods/LISTCommonMethods.csproj" />
+  <Project Path="Lists/Lists.csproj" />
   <Project Path="Propiedades/Propiedades.csproj" Id="1c7a22a5-a45a-4d14-adcd-f6a7980277d9" />
   <Project Path="SentenciaIfElseIf/SentenciaIfElseIf.csproj" Id="21e4b4b2-74ec-4237-ab40-8009bc1fdade" />
   <Project Path="SetenciaSwitch/SetenciaSwitch.csproj" Id="b3157250-f7be-472d-abf7-d4ce3284a77e" />
   <Project Path="Sobrecarga/Sobrecarga.csproj" Id="131e3644-adff-474d-859d-dcfca61034bb" />
   <Project Path="Sobreescritura/Sobreescritura.csproj" Id="5d319086-245c-4146-80cd-fb72bd049109" />
   <Project Path="TipoDeDatos/TipoDeDatos.csproj" />
+  <Project Path="TiposAnonimos/TiposAnonimos.csproj" Id="846b278e-a5c2-45b3-8f54-d742e72125b7" />
+  <Project Path="Tuplas/Tuplas.csproj" Id="a4581cc3-15d4-404e-90ef-c740b8191685" />
   <Project Path="Variables/Variables.csproj" />
   <Project Path="While/While.csproj" Id="087b9296-9560-48a6-b036-e37ef0f22303" />
 </Solution>

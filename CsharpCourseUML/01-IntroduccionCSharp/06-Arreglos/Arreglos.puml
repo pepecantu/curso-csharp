@@ -1,6 +1,6 @@
 @startuml Arreglos
 ' Diagrama de objetos del proyecto Arreglos (curso C# de Héctor de León)
-' Fuente: D:\Archivos\HdeLeon\CsharpCourse\CsharpCourse\Arreglos\Program.cs
+' Fuente: D:\Archivos\HdeLeon\CsharpCourse\Arreglos\Program.cs
 ' Muestra el arreglo friends en sus tres momentos: al crearlo y tras cada cambio.
 
 title Arreglos: string[] friends y sus índices

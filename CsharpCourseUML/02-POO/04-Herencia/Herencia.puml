@@ -1,7 +1,7 @@
 @startuml Herencia
 ' Diagrama de clases y objetos del proyecto Herencia (curso C# de Héctor de León)
 ' Fuente: D:\Archivos\UML\02-POO\04-Herencia\Program.cs
-' (copia de D:\Archivos\HdeLeon\CsharpCourse\CsharpCourse\Herencia\Program.cs)
+' (copia de D:\Archivos\HdeLeon\CsharpCourse\Herencia\Program.cs)
 
 ' Permite mezclar clases y objetos en el mismo diagrama
 allowmixing

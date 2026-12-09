@@ -1,6 +1,6 @@
 @startuml TiposDeDatos
 ' Diagrama de actividad del proyecto TipoDeDatos (curso C# de Héctor de León)
-' Fuente: D:\Archivos\HdeLeon\CsharpCourse\CsharpCourse\TipoDeDatos\Program.cs
+' Fuente: D:\Archivos\HdeLeon\CsharpCourse\TipoDeDatos\Program.cs
 
 title Tipos de datos: int, double, char, string y bool
 

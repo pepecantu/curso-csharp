@@ -1,6 +1,6 @@
 @startuml For
 ' Diagrama de actividad del proyecto For (curso C# de Héctor de León)
-' Fuente: D:\Archivos\HdeLeon\CsharpCourse\CsharpCourse\For\Program.cs
+' Fuente: D:\Archivos\HdeLeon\CsharpCourse\For\Program.cs
 
 title For: recorrer el arreglo friends
 

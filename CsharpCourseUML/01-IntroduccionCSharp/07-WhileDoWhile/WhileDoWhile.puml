@@ -1,6 +1,6 @@
 @startuml WhileDoWhile
 ' Diagrama de actividad del proyecto While (curso C# de Héctor de León)
-' Fuente: D:\Archivos\HdeLeon\CsharpCourse\CsharpCourse\While\Program.cs
+' Fuente: D:\Archivos\HdeLeon\CsharpCourse\While\Program.cs
 
 title While y Do While: cuatro ciclos
 

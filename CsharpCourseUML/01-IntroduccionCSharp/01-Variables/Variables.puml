@@ -1,6 +1,6 @@
 @startuml Variables
 ' Diagrama de actividad del proyecto Variables (curso C# de Héctor de León)
-' Fuente: D:\Archivos\HdeLeon\CsharpCourse\CsharpCourse\Variables\Program.cs
+' Fuente: D:\Archivos\HdeLeon\CsharpCourse\Variables\Program.cs
 
 title Variables: declarar, asignar y reasignar
 

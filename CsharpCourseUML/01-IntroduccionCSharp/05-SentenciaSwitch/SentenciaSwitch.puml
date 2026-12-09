@@ -1,6 +1,6 @@
 @startuml SentenciaSwitch
 ' Diagrama de actividad del proyecto SetenciaSwitch (curso C# de Héctor de León)
-' Fuente: D:\Archivos\HdeLeon\CsharpCourse\CsharpCourse\SetenciaSwitch\Program.cs
+' Fuente: D:\Archivos\HdeLeon\CsharpCourse\SetenciaSwitch\Program.cs
 
 title Sentencia switch: ¿qué opción elegiste?
 

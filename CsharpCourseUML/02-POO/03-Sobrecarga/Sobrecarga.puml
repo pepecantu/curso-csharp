@@ -1,6 +1,6 @@
 @startuml Sobrecarga
 ' Diagrama de clases y objetos del proyecto Sobrecarga (curso C# de Héctor de León)
-' Fuente: D:\Archivos\HdeLeon\CsharpCourse\CsharpCourse\Sobrecarga\Program.cs
+' Fuente: D:\Archivos\HdeLeon\CsharpCourse\Sobrecarga\Program.cs
 
 ' Permite mezclar clases y objetos en el mismo diagrama
 allowmixing

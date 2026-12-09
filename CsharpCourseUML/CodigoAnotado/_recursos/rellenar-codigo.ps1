@@ -1,6 +1,6 @@
 param(
   [string]$Paginas = 'D:\Archivos\HdeLeon\CsharpCourseUML\CodigoAnotado',
-  [string]$Fuentes = 'D:\Archivos\HdeLeon\CsharpCourse\CsharpCourse'
+  [string]$Fuentes = 'D:\Archivos\HdeLeon\CsharpCourse'
 )
 # Copia el Program.cs real de cada proyecto dentro de su página anotada (marcador @@CODIGO@@).
 Get-ChildItem $Paginas -Filter '*.html' | ForEach-Object {

@@ -1,6 +1,6 @@
 @startuml Propiedades
 ' Diagrama de clases y objetos del proyecto Propiedades (curso C# de Héctor de León)
-' Fuente: D:\Archivos\HdeLeon\CsharpCourse\CsharpCourse\Propiedades\Program.cs
+' Fuente: D:\Archivos\HdeLeon\CsharpCourse\Propiedades\Program.cs
 
 ' Permite mezclar clases y objetos en el mismo diagrama
 allowmixing

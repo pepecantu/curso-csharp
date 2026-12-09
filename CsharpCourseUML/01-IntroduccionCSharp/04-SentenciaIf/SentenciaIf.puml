@@ -1,6 +1,6 @@
 @startuml SentenciaIf
 ' Diagrama de actividad del proyecto SentenciaIfElseIf (curso C# de Héctor de León)
-' Fuente: D:\Archivos\HdeLeon\CsharpCourse\CsharpCourse\SentenciaIfElseIf\Program.cs
+' Fuente: D:\Archivos\HdeLeon\CsharpCourse\SentenciaIfElseIf\Program.cs
 
 title Sentencia if / else if / else: ¿comes o no comes?
 

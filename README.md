@@ -77,14 +77,14 @@ Cada tema tiene **tres formas de verlo**:
 
 | # | Tema | 💻 Código | 📐 UML | 🖼️ Diagrama | 📝 Anotado |
 |:-:|---|:-:|:-:|:-:|:-:|
-| 01 | 🔤 Variables | [`.cs`](CsharpCourse/CsharpCourse/Variables/Program.cs) | [`.puml`](CsharpCourseUML/01-IntroduccionCSharp/01-Variables/Variables.puml) | [`.png`](CsharpCourseUML/out/Variables.png) | [🌐 Ver](https://pepecantu.github.io/curso-csharp/CsharpCourseUML/CodigoAnotado/01-Variables.html) |
-| 02 | 🔢 Tipos de datos | [`.cs`](CsharpCourse/CsharpCourse/TipoDeDatos/Program.cs) | [`.puml`](CsharpCourseUML/01-IntroduccionCSharp/02-TiposDeDatos/TiposDeDatos.puml) | [`.png`](CsharpCourseUML/out/TiposDeDatos.png) | [🌐 Ver](https://pepecantu.github.io/curso-csharp/CsharpCourseUML/CodigoAnotado/02-TiposDeDatos.html) |
-| 03 | ⚙️ Funciones | [`.cs`](CsharpCourse/CsharpCourse/Funciones/Program.cs) | [`.puml`](CsharpCourseUML/01-IntroduccionCSharp/03-Funciones/Funciones.puml) | [`.png`](CsharpCourseUML/out/Funciones.png) | [🌐 Ver](https://pepecantu.github.io/curso-csharp/CsharpCourseUML/CodigoAnotado/03-Funciones.html) |
-| 04 | 🔀 Sentencia if / else if | [`.cs`](CsharpCourse/CsharpCourse/SentenciaIfElseIf/Program.cs) | [`.puml`](CsharpCourseUML/01-IntroduccionCSharp/04-SentenciaIf/SentenciaIf.puml) | [`.png`](CsharpCourseUML/out/SentenciaIf.png) | [🌐 Ver](https://pepecantu.github.io/curso-csharp/CsharpCourseUML/CodigoAnotado/04-SentenciaIf.html) |
-| 05 | 🎛️ Sentencia switch | [`.cs`](CsharpCourse/CsharpCourse/SetenciaSwitch/Program.cs) | [`.puml`](CsharpCourseUML/01-IntroduccionCSharp/05-SentenciaSwitch/SentenciaSwitch.puml) | [`.png`](CsharpCourseUML/out/SentenciaSwitch.png) | [🌐 Ver](https://pepecantu.github.io/curso-csharp/CsharpCourseUML/CodigoAnotado/05-SentenciaSwitch.html) |
-| 06 | 📦 Arreglos | [`.cs`](CsharpCourse/CsharpCourse/Arreglos/Program.cs) | [`.puml`](CsharpCourseUML/01-IntroduccionCSharp/06-Arreglos/Arreglos.puml) | [`.png`](CsharpCourseUML/out/Arreglos.png) | [🌐 Ver](https://pepecantu.github.io/curso-csharp/CsharpCourseUML/CodigoAnotado/06-Arreglos.html) |
-| 07 | 🔁 while y do while | [`.cs`](CsharpCourse/CsharpCourse/While/Program.cs) | [`.puml`](CsharpCourseUML/01-IntroduccionCSharp/07-WhileDoWhile/WhileDoWhile.puml) | [`.png`](CsharpCourseUML/out/WhileDoWhile.png) | [🌐 Ver](https://pepecantu.github.io/curso-csharp/CsharpCourseUML/CodigoAnotado/07-WhileDoWhile.html) |
-| 08 | 🔂 Ciclo for | [`.cs`](CsharpCourse/CsharpCourse/For/Program.cs) | [`.puml`](CsharpCourseUML/01-IntroduccionCSharp/08-For/For.puml) | [`.png`](CsharpCourseUML/out/For.png) | [🌐 Ver](https://pepecantu.github.io/curso-csharp/CsharpCourseUML/CodigoAnotado/08-For.html) |
+| 01 | 🔤 Variables | [`.cs`](CsharpCourse/Variables/Program.cs) | [`.puml`](CsharpCourseUML/01-IntroduccionCSharp/01-Variables/Variables.puml) | [`.png`](CsharpCourseUML/out/Variables.png) | [🌐 Ver](https://pepecantu.github.io/curso-csharp/CsharpCourseUML/CodigoAnotado/01-Variables.html) |
+| 02 | 🔢 Tipos de datos | [`.cs`](CsharpCourse/TipoDeDatos/Program.cs) | [`.puml`](CsharpCourseUML/01-IntroduccionCSharp/02-TiposDeDatos/TiposDeDatos.puml) | [`.png`](CsharpCourseUML/out/TiposDeDatos.png) | [🌐 Ver](https://pepecantu.github.io/curso-csharp/CsharpCourseUML/CodigoAnotado/02-TiposDeDatos.html) |
+| 03 | ⚙️ Funciones | [`.cs`](CsharpCourse/Funciones/Program.cs) | [`.puml`](CsharpCourseUML/01-IntroduccionCSharp/03-Funciones/Funciones.puml) | [`.png`](CsharpCourseUML/out/Funciones.png) | [🌐 Ver](https://pepecantu.github.io/curso-csharp/CsharpCourseUML/CodigoAnotado/03-Funciones.html) |
+| 04 | 🔀 Sentencia if / else if | [`.cs`](CsharpCourse/SentenciaIfElseIf/Program.cs) | [`.puml`](CsharpCourseUML/01-IntroduccionCSharp/04-SentenciaIf/SentenciaIf.puml) | [`.png`](CsharpCourseUML/out/SentenciaIf.png) | [🌐 Ver](https://pepecantu.github.io/curso-csharp/CsharpCourseUML/CodigoAnotado/04-SentenciaIf.html) |
+| 05 | 🎛️ Sentencia switch | [`.cs`](CsharpCourse/SetenciaSwitch/Program.cs) | [`.puml`](CsharpCourseUML/01-IntroduccionCSharp/05-SentenciaSwitch/SentenciaSwitch.puml) | [`.png`](CsharpCourseUML/out/SentenciaSwitch.png) | [🌐 Ver](https://pepecantu.github.io/curso-csharp/CsharpCourseUML/CodigoAnotado/05-SentenciaSwitch.html) |
+| 06 | 📦 Arreglos | [`.cs`](CsharpCourse/Arreglos/Program.cs) | [`.puml`](CsharpCourseUML/01-IntroduccionCSharp/06-Arreglos/Arreglos.puml) | [`.png`](CsharpCourseUML/out/Arreglos.png) | [🌐 Ver](https://pepecantu.github.io/curso-csharp/CsharpCourseUML/CodigoAnotado/06-Arreglos.html) |
+| 07 | 🔁 while y do while | [`.cs`](CsharpCourse/While/Program.cs) | [`.puml`](CsharpCourseUML/01-IntroduccionCSharp/07-WhileDoWhile/WhileDoWhile.puml) | [`.png`](CsharpCourseUML/out/WhileDoWhile.png) | [🌐 Ver](https://pepecantu.github.io/curso-csharp/CsharpCourseUML/CodigoAnotado/07-WhileDoWhile.html) |
+| 08 | 🔂 Ciclo for | [`.cs`](CsharpCourse/For/Program.cs) | [`.puml`](CsharpCourseUML/01-IntroduccionCSharp/08-For/For.puml) | [`.png`](CsharpCourseUML/out/For.png) | [🌐 Ver](https://pepecantu.github.io/curso-csharp/CsharpCourseUML/CodigoAnotado/08-For.html) |
 
 ---
 
@@ -92,11 +92,11 @@ Cada tema tiene **tres formas de verlo**:
 
 | # | Tema | 💻 Código | 📐 UML | 🖼️ Diagrama | 📝 Anotado |
 |:-:|---|:-:|:-:|:-:|:-:|
-| 09 | 🏗️ Clases y objetos | [`.cs`](CsharpCourse/CsharpCourse/ClasesYObjetos/Program.cs) | [`.puml`](CsharpCourseUML/02-POO/01-ClasesYObjetos/ClasesYObjetos.puml) | [`.png`](CsharpCourseUML/out/ClasesYObjetos.png) | [🌐 Ver](https://pepecantu.github.io/curso-csharp/CsharpCourseUML/CodigoAnotado/09-ClasesYObjetos.html) |
-| 10 | 🔐 Propiedades | [`.cs`](CsharpCourse/CsharpCourse/Propiedades/Program.cs) | [`.puml`](CsharpCourseUML/02-POO/02-Propiedades/Propiedades.puml) | [`.png`](CsharpCourseUML/out/Propiedades.png) | [🌐 Ver](https://pepecantu.github.io/curso-csharp/CsharpCourseUML/CodigoAnotado/10-Propiedades.html) |
-| 11 | ➕ Sobrecarga de métodos | [`.cs`](CsharpCourse/CsharpCourse/Sobrecarga/Program.cs) | [`.puml`](CsharpCourseUML/02-POO/03-Sobrecarga/Sobrecarga.puml) | [`.png`](CsharpCourseUML/out/Sobrecarga.png) | [🌐 Ver](https://pepecantu.github.io/curso-csharp/CsharpCourseUML/CodigoAnotado/11-Sobrecarga.html) |
-| 12 | 🧬 Herencia | [`.cs`](CsharpCourse/CsharpCourse/Herencia/Program.cs) | [`.puml`](CsharpCourseUML/02-POO/04-Herencia/Herencia.puml) | [`.png`](CsharpCourseUML/out/Herencia.png) | [🌐 Ver](https://pepecantu.github.io/curso-csharp/CsharpCourseUML/CodigoAnotado/12-Herencia.html) |
-| 13 | ♻️ Sobreescritura (virtual / override) | [`.cs`](CsharpCourse/CsharpCourse/Sobreescritura/Program.cs) | [`.puml`](CsharpCourseUML/02-POO/05-Sobreescritura/Sobreescritura.puml) | [`.png`](CsharpCourseUML/out/Sobreescritura.png) | [🌐 Ver](https://pepecantu.github.io/curso-csharp/CsharpCourseUML/CodigoAnotado/13-Sobreescritura.html) |
+| 09 | 🏗️ Clases y objetos | [`.cs`](CsharpCourse/ClasesYObjetos/Program.cs) | [`.puml`](CsharpCourseUML/02-POO/01-ClasesYObjetos/ClasesYObjetos.puml) | [`.png`](CsharpCourseUML/out/ClasesYObjetos.png) | [🌐 Ver](https://pepecantu.github.io/curso-csharp/CsharpCourseUML/CodigoAnotado/09-ClasesYObjetos.html) |
+| 10 | 🔐 Propiedades | [`.cs`](CsharpCourse/Propiedades/Program.cs) | [`.puml`](CsharpCourseUML/02-POO/02-Propiedades/Propiedades.puml) | [`.png`](CsharpCourseUML/out/Propiedades.png) | [🌐 Ver](https://pepecantu.github.io/curso-csharp/CsharpCourseUML/CodigoAnotado/10-Propiedades.html) |
+| 11 | ➕ Sobrecarga de métodos | [`.cs`](CsharpCourse/Sobrecarga/Program.cs) | [`.puml`](CsharpCourseUML/02-POO/03-Sobrecarga/Sobrecarga.puml) | [`.png`](CsharpCourseUML/out/Sobrecarga.png) | [🌐 Ver](https://pepecantu.github.io/curso-csharp/CsharpCourseUML/CodigoAnotado/11-Sobrecarga.html) |
+| 12 | 🧬 Herencia | [`.cs`](CsharpCourse/Herencia/Program.cs) | [`.puml`](CsharpCourseUML/02-POO/04-Herencia/Herencia.puml) | [`.png`](CsharpCourseUML/out/Herencia.png) | [🌐 Ver](https://pepecantu.github.io/curso-csharp/CsharpCourseUML/CodigoAnotado/12-Herencia.html) |
+| 13 | ♻️ Sobreescritura (virtual / override) | [`.cs`](CsharpCourse/Sobreescritura/Program.cs) | [`.puml`](CsharpCourseUML/02-POO/05-Sobreescritura/Sobreescritura.puml) | [`.png`](CsharpCourseUML/out/Sobreescritura.png) | [🌐 Ver](https://pepecantu.github.io/curso-csharp/CsharpCourseUML/CodigoAnotado/13-Sobreescritura.html) |
 
 ---
 
@@ -181,14 +181,14 @@ Haz clic en un tema para ver su diagrama UML.
 
 **Con Visual Studio**
 
-1. Abre `CsharpCourse/CsharpCourse/CsharpCourse.slnx`.
+1. Abre `CsharpCourse/CsharpCourse.slnx`.
 2. Haz clic derecho sobre el proyecto del tema → **Establecer como proyecto de inicio**.
 3. Presiona <kbd>F5</kbd> o <kbd>Ctrl</kbd> + <kbd>F5</kbd>.
 
 **Desde la terminal**
 
 ```powershell
-dotnet run --project CsharpCourse/CsharpCourse/Herencia
+dotnet run --project CsharpCourse/Herencia
 ```
 
 > [!NOTE]
