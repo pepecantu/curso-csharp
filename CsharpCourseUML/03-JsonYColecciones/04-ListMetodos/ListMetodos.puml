@@ -1,0 +1,82 @@
+@startuml ListMetodos
+' Diagrama de objetos del proyecto LISTCommonMethods (curso C# de Héctor de León)
+' Fuente: D:\Archivos\HdeLeon\CsharpCourse\LISTCommonMethods\Program.cs
+' Muestra la lista numbers después de cada método.
+
+title Métodos comunes de List<int>: Insert, Contains, IndexOf, Sort y AddRange
+
+skinparam shadowing false
+skinparam noteBackgroundColor #FFFDE7
+skinparam noteBorderColor #C9B458
+skinparam mapBackgroundColor #F5F5F5
+top to bottom direction
+
+map "1. Al crearla" as p1 {
+  valores => 4, 3, 5, 19
+}
+map "2. Insert(1, 6)" as p2 {
+  valores => 4, <back:#C8E6C9>6</back>, 3, 5, 19
+}
+map "3. Sort()" as p3 {
+  valores => 3, 4, 5, 6, 19
+}
+map "4. AddRange({200, 300, 400})" as p4 {
+  valores => 3, 4, 5, 6, 19, <back:#C8E6C9>200, 300, 400</back>
+}
+map "5. AddRange(numbers2)" as p5 {
+  valores => 3, 4, 5, 6, 19, 200, 300, 400, <back:#C8E6C9>300, 200, 400</back>
+}
+map "6. AddRange(numbers3)" as p6 {
+  valores => ..., 300, 200, 400, <back:#C8E6C9>700, 600, 500</back>
+}
+
+p1 --> p2
+p2 --> p3 : Contains(19) → true\nIndexOf(19) → 4
+p3 --> p4
+p4 --> p5
+p5 --> p6
+
+note right of p2
+  **Insert(posición, valor)**
+  Mete el 6 en el índice **1**;
+  los demás se recorren a la derecha.
+  (**Add** siempre agrega al final.)
+end note
+
+note left of p3
+  **Contains(19)** → true/false: ¿existe?
+  **IndexOf(19)** → 4: en qué índice está.
+  Si no existe regresa **-1**.
+  Se revisan **antes** de Sort, cuando
+  el 19 estaba en la posición 4.
+  **Sort()** ordena de menor a mayor
+  y **cambia** la lista original.
+end note
+
+note right of p4
+  **AddRange** agrega **varios** elementos
+  de otra colección, al final y en el
+  orden en que vienen (no los ordena).
+end note
+
+note right of p6
+  Los 700, 600 y 500 **sí** entran a numbers,
+  pero el código imprime **Show(numbers3)**,
+  que solo muestra la lista numbers3.
+  numbers3 no cambia: AddRange **copia**
+  sus valores a numbers.
+end note
+
+note as N1
+  **string es inmutable**
+  <code>
+  string name = "José";
+  name.ToUpper();        // no cambia name
+  name = name.ToUpper(); // ahora sí: "JOSÉ"
+  </code>
+  Los métodos de string **regresan un string nuevo**;
+  hay que guardarlo. List es al revés: Sort, Insert
+  y AddRange **modifican** la misma lista.
+end note
+
+@enduml

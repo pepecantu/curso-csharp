@@ -14,8 +14,8 @@
 
 [![Ver el código anotado en línea](https://img.shields.io/badge/📝_Ver_el_código_anotado_en_línea-1565C0?style=for-the-badge)](https://pepecantu.github.io/curso-csharp/CsharpCourseUML/CodigoAnotado/)
 
-![Temas](https://img.shields.io/badge/temas-13-blue?style=flat-square)
-![Capítulos](https://img.shields.io/badge/capítulos-2-blueviolet?style=flat-square)
+![Temas](https://img.shields.io/badge/temas-19-blue?style=flat-square)
+![Capítulos](https://img.shields.io/badge/capítulos-3-blueviolet?style=flat-square)
 ![Estado](https://img.shields.io/badge/estado-en_curso-orange?style=flat-square)
 
 </div>
@@ -28,6 +28,7 @@
 - [🧭 Cómo estudiar cada tema](#-cómo-estudiar-cada-tema)
 - [📘 Capítulo 1 · Introducción a C#](#-capítulo-1--introducción-a-c)
 - [🧱 Capítulo 2 · Programación orientada a objetos](#-capítulo-2--programación-orientada-a-objetos)
+- [🗃️ Capítulo 3 · JSON y colecciones](#️-capítulo-3--json-y-colecciones)
 - [🖼️ Galería de diagramas](#️-galería-de-diagramas)
 - [▶️ Cómo ejecutarlo](#️-cómo-ejecutarlo)
 - [🛠️ Herramientas](#️-herramientas)
@@ -40,12 +41,12 @@
 ```text
 📁 curso-csharp
 ├── 💻 CsharpCourse/            → Solución de Visual Studio, un proyecto por tema
-│   └── CsharpCourse/
-│       ├── Variables/  ·  Funciones/  ·  Herencia/  …
-│       └── CsharpCourse.slnx
+│   ├── Variables/  ·  Funciones/  ·  Herencia/  ·  Tuplas/  …
+│   └── CsharpCourse.slnx
 └── 📐 CsharpCourseUML/         → Material de estudio
     ├── 01-IntroduccionCSharp/  → Diagramas UML (.puml) de cada tema
     ├── 02-POO/                 → Diagramas UML (.puml) de cada tema
+    ├── 03-JsonYColecciones/    → Diagramas UML (.puml) de cada tema
     ├── 📝 CodigoAnotado/       → Una página HTML por tema, explicada línea por línea
     └── 🖼️ out/                 → Imágenes PNG de los diagramas
 ```
@@ -97,6 +98,19 @@ Cada tema tiene **tres formas de verlo**:
 | 11 | ➕ Sobrecarga de métodos | [`.cs`](CsharpCourse/Sobrecarga/Program.cs) | [`.puml`](CsharpCourseUML/02-POO/03-Sobrecarga/Sobrecarga.puml) | [`.png`](CsharpCourseUML/out/Sobrecarga.png) | [🌐 Ver](https://pepecantu.github.io/curso-csharp/CsharpCourseUML/CodigoAnotado/11-Sobrecarga.html) |
 | 12 | 🧬 Herencia | [`.cs`](CsharpCourse/Herencia/Program.cs) | [`.puml`](CsharpCourseUML/02-POO/04-Herencia/Herencia.puml) | [`.png`](CsharpCourseUML/out/Herencia.png) | [🌐 Ver](https://pepecantu.github.io/curso-csharp/CsharpCourseUML/CodigoAnotado/12-Herencia.html) |
 | 13 | ♻️ Sobreescritura (virtual / override) | [`.cs`](CsharpCourse/Sobreescritura/Program.cs) | [`.puml`](CsharpCourseUML/02-POO/05-Sobreescritura/Sobreescritura.puml) | [`.png`](CsharpCourseUML/out/Sobreescritura.png) | [🌐 Ver](https://pepecantu.github.io/curso-csharp/CsharpCourseUML/CodigoAnotado/13-Sobreescritura.html) |
+
+---
+
+## 🗃️ Capítulo 3 · JSON y colecciones
+
+| # | Tema | 💻 Código | 📐 UML | 🖼️ Diagrama | 📝 Anotado |
+|:-:|---|:-:|:-:|:-:|:-:|
+| 14 | 🧾 JSON: serializar y deserializar | [`.cs`](CsharpCourse/Json/Program.cs) | [`.puml`](CsharpCourseUML/03-JsonYColecciones/01-Json/Json.puml) | [`.png`](CsharpCourseUML/out/Json.png) | [🌐 Ver](https://pepecantu.github.io/curso-csharp/CsharpCourseUML/CodigoAnotado/14-Json.html) |
+| 15 | 📋 Listas (`List<T>`) | [`.cs`](CsharpCourse/Lists/Program.cs) | [`.puml`](CsharpCourseUML/03-JsonYColecciones/02-Lists/Lists.puml) | [`.png`](CsharpCourseUML/out/Lists.png) | [🌐 Ver](https://pepecantu.github.io/curso-csharp/CsharpCourseUML/CodigoAnotado/15-Lists.html) |
+| 16 | 🔄 Ciclo foreach | [`.cs`](CsharpCourse/Foreach/Program.cs) | [`.puml`](CsharpCourseUML/03-JsonYColecciones/03-Foreach/Foreach.puml) | [`.png`](CsharpCourseUML/out/Foreach.png) | [🌐 Ver](https://pepecantu.github.io/curso-csharp/CsharpCourseUML/CodigoAnotado/16-Foreach.html) |
+| 17 | 🧰 Métodos comunes de List | [`.cs`](CsharpCourse/LISTCommonMethods/Program.cs) | [`.puml`](CsharpCourseUML/03-JsonYColecciones/04-ListMetodos/ListMetodos.puml) | [`.png`](CsharpCourseUML/out/ListMetodos.png) | [🌐 Ver](https://pepecantu.github.io/curso-csharp/CsharpCourseUML/CodigoAnotado/17-ListMetodos.html) |
+| 18 | 👻 Tipos anónimos | [`.cs`](CsharpCourse/TiposAnonimos/Program.cs) | [`.puml`](CsharpCourseUML/03-JsonYColecciones/05-TiposAnonimos/TiposAnonimos.puml) | [`.png`](CsharpCourseUML/out/TiposAnonimos.png) | [🌐 Ver](https://pepecantu.github.io/curso-csharp/CsharpCourseUML/CodigoAnotado/18-TiposAnonimos.html) |
+| 19 | 🧩 Tuplas | [`.cs`](CsharpCourse/Tuplas/Program.cs) | [`.puml`](CsharpCourseUML/03-JsonYColecciones/06-Tuplas/Tuplas.puml) | [`.png`](CsharpCourseUML/out/Tuplas.png) | [🌐 Ver](https://pepecantu.github.io/curso-csharp/CsharpCourseUML/CodigoAnotado/19-Tuplas.html) |
 
 ---
 
@@ -173,6 +187,39 @@ Haz clic en un tema para ver su diagrama UML.
 <summary>♻️ <b>13 · Sobreescritura (virtual / override)</b></summary>
 <br>
 <p align="center"><img src="CsharpCourseUML/out/Sobreescritura.png" alt="Diagrama UML: Sobreescritura (virtual / override)" width="760"></p>
+</details>
+
+**🗃️ Capítulo 3 · JSON y colecciones**
+
+<details>
+<summary>🧾 <b>14 · JSON: serializar y deserializar</b></summary>
+<br>
+<p align="center"><img src="CsharpCourseUML/out/Json.png" alt="Diagrama UML: JSON: serializar y deserializar" width="760"></p>
+</details>
+<details>
+<summary>📋 <b>15 · Listas (List&lt;T&gt;)</b></summary>
+<br>
+<p align="center"><img src="CsharpCourseUML/out/Lists.png" alt="Diagrama UML: Listas" width="760"></p>
+</details>
+<details>
+<summary>🔄 <b>16 · Ciclo foreach</b></summary>
+<br>
+<p align="center"><img src="CsharpCourseUML/out/Foreach.png" alt="Diagrama UML: Ciclo foreach" width="760"></p>
+</details>
+<details>
+<summary>🧰 <b>17 · Métodos comunes de List</b></summary>
+<br>
+<p align="center"><img src="CsharpCourseUML/out/ListMetodos.png" alt="Diagrama UML: Métodos comunes de List" width="760"></p>
+</details>
+<details>
+<summary>👻 <b>18 · Tipos anónimos</b></summary>
+<br>
+<p align="center"><img src="CsharpCourseUML/out/TiposAnonimos.png" alt="Diagrama UML: Tipos anónimos" width="760"></p>
+</details>
+<details>
+<summary>🧩 <b>19 · Tuplas</b></summary>
+<br>
+<p align="center"><img src="CsharpCourseUML/out/Tuplas.png" alt="Diagrama UML: Tuplas" width="760"></p>
 </details>
 
 ---

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>14 · JSON – código anotado</title>
+<link rel="stylesheet" href="_recursos/anotado.css?v=3">
+<script src="_recursos/tema.js?v=3"></script>
+</head>
+<body>
+<script type="text/plain" id="codigo" data-fuente="Json\Program.cs">using System;
+using System.Text.Json;
+
+namespace Json
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Beer myBeer = new Beer()
+            {
+                Name = "Pikantus",
+                Brand = "Erdinger"
+            };
+
+            // string json = "{\"Name\": \"Pikcantus\", \"Brand\": \"Erdinger\"}";
+            string json = JsonSerializer.Serialize(myBeer);
+            Beer beer = JsonSerializer.Deserialize<Beer>(json);
+
+
+            Beer[] beers = new Beer[]
+            {
+                new Beer()
+                {
+                    Name = "Pikantus",
+                    Brand = "Erdinger"
+                },
+
+                new Beer()
+                {
+                    Name = "Corono,",
+                    Brand = "Modelo"
+                }
+            };
+
+            /*string json2 =
+                "[" +
+                "{\"Name\": \"Pikantus\", \"Brand\": \"Erdnger\"}," +
+                "{\"Name\": \"Corono\", \"Brand\": \"Modelo\"}," +
+                "]"; */
+
+            string json2 = JsonSerializer.Serialize(beers);
+            Beer[] beer2 = JsonSerializer.Deserialize<Beer[]> (json2);
+        }
+    }
+
+    public class Beer
+    {
+        public string Name { get; set; }
+        public string Brand { get; set; }
+    }    
+}
+</script>
+<script>
+window.PAGINA = {
+  archivo: "14-Json",
+  proyecto: "Json",
+  resumen: "Convertir un objeto en texto JSON (<b>serializar</b>) y regresar de ese texto a un objeto (<b>deserializar</b>), primero con una sola cerveza y luego con un arreglo.",
+  tipos: ["Beer", "JsonSerializer"],
+  sinUso: [36, 37, 38, 39, 40],
+  bloques: [
+    { de: 1, a: 5, color: "archivo", titulo: "El archivo y el namespace" },
+    { de: 6, a: 9, color: "main", titulo: "Program y Main" },
+    { de: 10, a: 14, color: "main", titulo: "Un objeto Beer", intro: "Se crea con un <b>inicializador de objeto</b>: las propiedades se llenan entre llaves, sin constructor con parámetros." },
+    { de: 15, a: 18, color: "main", titulo: "Serializar y deserializar un objeto" },
+    { de: 19, a: 34, color: "main", titulo: "Un arreglo de Beer" },
+    { de: 35, a: 43, color: "main", titulo: "Serializar y deserializar el arreglo", intro: "Las líneas en gris están comentadas con <code>/* */</code>: no se ejecutan, solo muestran cómo se ve el JSON escrito a mano." },
+    { de: 44, a: 46, color: "main", titulo: "Cierres" },
+    { de: 47, a: 52, color: "clase", titulo: "La clase Beer", intro: "El molde que JsonSerializer usa para leer y llenar los datos." },
+  ],
+  notas: {
+    1:  ["Directiva using", "Importa <code>System</code>."],
+    2:  ["Directiva using", "Importa <code>System.Text.Json</code>, donde está <code>JsonSerializer</code>. Viene incluido en .NET; no hay que instalar nada."],
+    4:  ["Namespace", "Agrupa el código bajo el nombre <code>Json</code>."],
+    6:  ["Declaración de clase", "Define <code>Program</code>, que contiene a <code>Main</code>."],
+    8:  ["Método Main (punto de entrada)", "Lo primero que ejecuta .NET."],
+    10: ["Objeto con inicializador", "<code>new Beer()</code> crea el objeto y las llaves que siguen llenan sus propiedades."],
+    11: ["Inicio del inicializador", "Se cierra en la línea 14."],
+    12: ["Propiedad Name", "Se asigna con <code>=</code> y se separa con coma."],
+    13: ["Propiedad Brand", "La última no lleva coma."],
+    14: ["Fin del inicializador", "El <code>;</code> termina la instrucción de la línea 10."],
+    16: ["Comentario", "El mismo JSON escrito a mano. Las comillas de adentro se escriben <code>\\\"</code> para no cerrar el string."],
+    17: ["Serializar", "<code>JsonSerializer.Serialize(myBeer)</code> convierte el objeto en texto: <code>{\"Name\":\"Pikantus\",\"Brand\":\"Erdinger\"}</code>."],
+    18: ["Deserializar", "<code>Deserialize&lt;Beer&gt;(json)</code> lee el texto y crea un <b>objeto nuevo</b> de tipo Beer con los mismos datos. Entre <code>&lt; &gt;</code> va el tipo al que se convierte."],
+    21: ["Arreglo de objetos", "Un arreglo de <code>Beer</code> con dos elementos."],
+    22: ["Inicio del arreglo", "Se cierra en la línea 34."],
+    23: ["Elemento [0]", "Primer objeto Beer."],
+    24: ["Inicializador", ""],
+    25: ["Propiedad Name", "Pikantus"],
+    26: ["Propiedad Brand", "Erdinger"],
+    27: ["Fin del elemento [0]", "La coma separa este objeto del siguiente."],
+    29: ["Elemento [1]", "Segundo objeto Beer."],
+    30: ["Inicializador", ""],
+    31: ["Propiedad Name", "<code>\"Corono,\"</code>: la coma quedó <b>dentro</b> del texto, así que forma parte del nombre."],
+    32: ["Propiedad Brand", "Modelo"],
+    33: ["Fin del elemento [1]", ""],
+    34: ["Fin del arreglo", "El <code>;</code> termina la instrucción de la línea 21."],
+    36: ["Comentario de bloque", "Todo lo que está entre <code>/*</code> y <code>*/</code> se ignora."],
+    37: ["(comentado)", "Un arreglo JSON empieza con <code>[</code>…"],
+    38: ["(comentado)", "…cada objeto va entre <code>{ }</code>…"],
+    39: ["(comentado)", "…separado por comas…"],
+    40: ["(comentado)", "…y termina con <code>]</code>."],
+    42: ["Serializar el arreglo", "Produce un texto que empieza con <code>[</code> y trae los dos objetos."],
+    43: ["Deserializar el arreglo", "Con <code>&lt;Beer[]&gt;</code> se pide un <b>arreglo</b> de Beer en lugar de uno solo."],
+    44: ["Cierre de Main", "El programa termina sin imprimir nada."],
+    45: ["Cierre de Program", ""],
+    47: ["Clase pública", "<code>public</code> para que JsonSerializer pueda usarla."],
+    49: ["Propiedad automática", "<code>{ get; set; }</code>: se puede leer y escribir. Su nombre es la clave en el JSON."],
+    50: ["Propiedad automática", "La otra clave: <code>Brand</code>."],
+    51: ["Cierre de Beer", ""],
+    52: ["Cierre del namespace", "Fin del archivo."],
+  },
+  flujo: [
+    ".NET entra a <b>Main</b> y crea <code>myBeer</code> con Name y Brand.",
+    "<code>Serialize</code> convierte <code>myBeer</code> en el texto <code>json</code>.",
+    "<code>Deserialize&lt;Beer&gt;</code> lee ese texto y crea el objeto <code>beer</code>, idéntico a myBeer.",
+    "Se crea el arreglo <code>beers</code> con dos cervezas.",
+    "<code>Serialize</code> lo convierte en <code>json2</code> (un texto con <code>[ ]</code>) y <code>Deserialize&lt;Beer[]&gt;</code> lo regresa a un arreglo nuevo, <code>beer2</code>.",
+    "Main termina.",
+  ],
+  salida: "(no imprime nada)",
+  salidaNota: "Para ver el texto JSON, agrega <code>Console.WriteLine(json);</code> después de la línea 17. Imprime <code>{\"Name\":\"Pikantus\",\"Brand\":\"Erdinger\"}</code>.",
+  clave: "<b>Serializar</b> es pasar de objeto a texto (para guardarlo o mandarlo por internet) y <b>deserializar</b> es el regreso. <code>JsonSerializer</code> usa las <b>propiedades públicas</b> de la clase: sus nombres se vuelven las claves del JSON.",
+};
+</script>
+<script src="_recursos/anotado.js?v=3"></script>
+</body>
+</html>

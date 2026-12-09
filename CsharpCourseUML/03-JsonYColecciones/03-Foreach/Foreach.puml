@@ -1,0 +1,77 @@
+@startuml Foreach
+' Diagrama de actividad del proyecto Foreach (curso C# de Héctor de León)
+' Fuente: D:\Archivos\HdeLeon\CsharpCourse\Foreach\Program.cs
+
+title foreach: recorrer una lista elemento por elemento
+
+skinparam shadowing false
+skinparam noteBackgroundColor #FFFDE7
+skinparam noteBorderColor #C9B458
+skinparam activityBackgroundColor #F5F5F5
+skinparam activityBorderColor #555555
+skinparam partitionBorderColor #888888
+
+start
+
+partition "Main" {
+  :numbers = List<int> { 23, 3, 5, 10, 22, 12 };
+  while (¿Queda otro number en numbers?) is (sí)
+    :Console.WriteLine(number);
+  endwhile (no)
+  note right
+    **foreach (var number in numbers)**
+    En cada vuelta **number** toma el siguiente
+    elemento. No hay índice ni contador:
+    no se puede salir del rango.
+    **var**: el compilador deduce que es int.
+  end note
+
+  :students = List<People> con José, Roberto y Ana;
+  note right
+    **Inicializador de objeto**
+    <code>
+    new People() { Name = "José", Country = "México" }
+    </code>
+    Crea el objeto y llena sus propiedades
+    sin necesidad de un constructor con parámetros.
+  end note
+
+  :Show(students);
+  :students.RemoveAt(0);
+  note right
+    **RemoveAt(índice)** quita el elemento
+    de esa posición: se va José y los
+    demás se recorren un lugar.
+  end note
+  :Show(students);
+}
+
+partition "Show(List<People> students)" {
+  :Console.WriteLine("<U+002D><U+002D> Personas <U+002D><U+002D>");
+  while (¿Queda otra people en students?) is (sí)
+    :Console.WriteLine($"Nombre: {people.Name}, País: {people.Country}");
+  endwhile (no)
+}
+
+stop
+
+legend right
+  **Salida**
+  <code>
+  23
+  3
+  5
+  10
+  22
+  12
+  -- Personas --
+  Nombre: José, País: México
+  Nombre: Roberto, País: Argentina
+  Nombre: Ana, País: Estados Unidos
+  -- Personas --
+  Nombre: Roberto, País: Argentina
+  Nombre: Ana, País: Estados Unidos
+  </code>
+endlegend
+
+@enduml

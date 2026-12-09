@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>16 · Ciclo foreach – código anotado</title>
+<link rel="stylesheet" href="_recursos/anotado.css?v=3">
+<script src="_recursos/tema.js?v=3"></script>
+</head>
+<body>
+<script type="text/plain" id="codigo" data-fuente="Foreach\Program.cs">using System;
+using System.Collections.Generic;
+
+namespace ForEach
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            var numbers = new List<int>()
+            {
+                23, 3, 5, 10, 22, 12
+            };
+
+            foreach (var number in numbers)
+            {
+                Console.WriteLine(number);
+            }
+
+            var students = new List<People>()
+            {
+                new People() { Name = "José", Country = "México" },
+                new People() { Name = "Roberto", Country = "Argentina" },
+                new People() { Name = "Ana", Country = "Estados Unidos" },
+            };
+
+            Show(students);
+
+            students.RemoveAt(0);
+
+            Show(students);
+        }
+
+        static void Show(List<People> students)
+        {
+            Console.WriteLine("-- Personas --");
+            foreach (var people in students)
+            {
+                Console.WriteLine($"Nombre: {people.Name}, País: {people.Country}");
+            }
+        }
+    }
+
+    class People
+    {
+        public string Name { get; set; }
+        public string Country { get; set; }
+    }
+}
+
+</script>
+<script>
+window.PAGINA = {
+  archivo: "16-Foreach",
+  proyecto: "Foreach",
+  resumen: "El ciclo <code>foreach</code> recorre una colección elemento por elemento, sin índice ni contador. Se usa con una lista de números y con una lista de objetos <code>People</code>.",
+  tipos: ["People"],
+  bloques: [
+    { de: 1, a: 5, color: "archivo", titulo: "El archivo y el namespace" },
+    { de: 6, a: 9, color: "main", titulo: "Program y Main" },
+    { de: 10, a: 18, color: "main", titulo: "Una lista de números y su foreach" },
+    { de: 19, a: 25, color: "main", titulo: "Una lista de objetos People" },
+    { de: 26, a: 32, color: "main", titulo: "Mostrar, quitar y volver a mostrar" },
+    { de: 33, a: 42, color: "funcion", titulo: "El método Show", intro: "Recibe la lista y la imprime con otro foreach. Así no se repite el mismo ciclo dos veces en Main." },
+    { de: 43, a: 50, color: "clase", titulo: "La clase People" },
+  ],
+  notas: {
+    1:  ["Directiva using", "Importa <code>System</code>."],
+    2:  ["Directiva using", "Importa <code>System.Collections.Generic</code>, donde está <code>List</code>."],
+    4:  ["Namespace", "Agrupa el código bajo el nombre <code>ForEach</code>."],
+    6:  ["Declaración de clase", "Define <code>Program</code>."],
+    8:  ["Método Main (punto de entrada)", "Lo primero que ejecuta .NET."],
+    10: ["var + List", "<code>var</code>: el compilador deduce el tipo por lo que está a la derecha (<code>List&lt;int&gt;</code>), así no se escribe dos veces."],
+    11: ["Inicio del inicializador", ""],
+    12: ["Valores", "Seis enteros."],
+    13: ["Fin del inicializador", ""],
+    15: ["foreach", "Se lee “<b>para cada</b> number <b>en</b> numbers”. En cada vuelta <code>number</code> toma el siguiente elemento, del primero al último."],
+    17: ["Usa el elemento", "Imprime el número de esta vuelta."],
+    18: ["Fin de la vuelta", "Si quedan elementos, regresa a la línea 15; si no, sale."],
+    20: ["Lista de objetos", "Una lista que guarda objetos <code>People</code>."],
+    21: ["Inicio del inicializador", ""],
+    22: ["Inicializador de objeto", "<code>new People() { Name = ..., Country = ... }</code> crea el objeto y llena sus propiedades."],
+    23: ["Elemento [1]", "Roberto, Argentina."],
+    24: ["Elemento [2]", "Ana, Estados Unidos. La coma final está permitida."],
+    25: ["Fin del inicializador", ""],
+    27: ["Llamada a Show", "Imprime las tres personas."],
+    29: ["RemoveAt", "Quita el elemento del índice 0 (José). Roberto y Ana se recorren a [0] y [1]."],
+    31: ["Llamada a Show", "Ahora imprime solo dos personas."],
+    32: ["Cierre de Main", ""],
+    34: ["Método static", "<code>static</code> para poder llamarlo desde <code>Main</code> sin crear un objeto. Recibe una <code>List&lt;People&gt;</code>."],
+    36: ["Encabezado", "Imprime <code>-- Personas --</code>."],
+    37: ["foreach", "<code>people</code> es una persona de la lista en cada vuelta."],
+    39: ["Interpolación", "Lee las propiedades del objeto de esta vuelta."],
+    40: ["Fin de la vuelta", ""],
+    41: ["Cierre de Show", ""],
+    42: ["Cierre de Program", ""],
+    44: ["Clase People", "El molde de cada persona."],
+    46: ["Propiedad automática", "El nombre."],
+    47: ["Propiedad automática", "El país."],
+    48: ["Cierre de People", ""],
+    49: ["Cierre del namespace", "Fin del archivo."],
+  },
+  flujo: [
+    "Crea <code>numbers</code> y el primer foreach imprime sus 6 números.",
+    "Crea la lista <code>students</code> con 3 personas.",
+    "<code>Show</code> imprime el encabezado y las 3 personas.",
+    "<code>RemoveAt(0)</code> quita a José.",
+    "<code>Show</code> vuelve a imprimir: ahora solo Roberto y Ana.",
+  ],
+  salida: "23\n3\n5\n10\n22\n12\n-- Personas --\nNombre: José, País: México\nNombre: Roberto, País: Argentina\nNombre: Ana, País: Estados Unidos\n-- Personas --\nNombre: Roberto, País: Argentina\nNombre: Ana, País: Estados Unidos",
+  clave: "<code>foreach</code> es la forma más sencilla de recorrer una colección completa: no necesitas índice, condición ni incremento, y no te puedes salir del rango. Usa <code>for</code> solo cuando necesites el índice.",
+};
+</script>
+<script src="_recursos/anotado.js?v=3"></script>
+</body>
+</html>

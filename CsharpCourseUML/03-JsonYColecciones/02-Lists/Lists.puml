@@ -1,0 +1,89 @@
+@startuml Lists
+' Diagrama de objetos del proyecto Lists (curso C# de Héctor de León)
+' Fuente: D:\Archivos\HdeLeon\CsharpCourse\Lists\Program.cs
+' Muestra cómo cambia Count en cada lista paso a paso.
+
+title Listas: List<T> crece y se vacía (Count)
+
+skinparam shadowing false
+skinparam noteBackgroundColor #FFFDE7
+skinparam noteBorderColor #C9B458
+skinparam mapBackgroundColor #F5F5F5
+
+map "numbers : List<int>\nCount = 2" as n1 {
+  [0] => 5
+  [1] => 2
+}
+
+map "numbers2 al crearla\nCount = 5" as a {
+  [0] => 1
+  [1] => 6
+  [2] => 7
+  [3] => 10
+  [4] => 14
+}
+
+map "numbers2.Add(55)\nCount = 6" as b {
+  [0] => 1
+  [1] => 6
+  [2] => 7
+  [3] => 10
+  [4] => 14
+  [5] => <back:#C8E6C9>55</back>
+}
+
+map "numbers2.Clear()\nCount = 0" as c {
+  (vacía) =>
+}
+
+map "countries : List<string>\nCount = 3" as d {
+  [0] => "México"
+  [1] => "Argentina"
+  [2] => "España"
+}
+
+n1 -[hidden]down-> a
+a -right-> b : Add
+b -right-> c : Clear
+a -[hidden]down-> d
+
+note right of n1
+  **Crear una lista vacía y agregar**
+  <code>
+  List<int> numbers = new List<int>();
+  numbers.Add(5);
+  numbers.Add(2);
+  </code>
+  **<int>** = el tipo de lo que guarda (genérico **T**).
+  Empieza vacía y **crece** con cada **Add**.
+end note
+
+note left of a
+  **Crear con valores iniciales**
+  <code>
+  List<int> numbers2 = new List<int>()
+  {
+      1,6,7,10,14
+  };
+  </code>
+end note
+
+note bottom of c
+  **Clear** borra todos los elementos:
+  la lista sigue existiendo pero queda vacía.
+end note
+
+note bottom of d
+  **Lista de otro tipo**: List<string>.
+  Solo acepta strings: <font:monospaced>countries.Add(5)</font>
+  daría error de compilación.
+end note
+
+legend right
+  **Arreglo vs. List**
+  Arreglo: tamaño **fijo**, se mide con **Length**.
+  List: tamaño **variable**, se mide con **Count**.
+  **Salida:** 2, 5, 6, 0, 3
+endlegend
+
+@enduml

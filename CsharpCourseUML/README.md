@@ -4,7 +4,7 @@ Diagramas en PlantUML (`.puml`) hechos a partir del código del curso, con notas
 
 ## Organización
 
-- Una carpeta por capítulo del curso (`01-IntroduccionCSharp`, `02-POO`), y dentro una carpeta por tema, numerada en el orden del capítulo.
+- Una carpeta por capítulo del curso (`01-IntroduccionCSharp`, `02-POO`, `03-JsonYColecciones`), y dentro una carpeta por tema, numerada en el orden del capítulo.
 - El código ya no se copia aquí: cada tema enlaza a su `Program.cs` original en `CsharpCourse` y a su página de código anotado en `CodigoAnotado`.
 - Excepción: `02-POO\01-ClasesYObjetos\Program.cs` se conserva porque tiene comentarios de estudio propios.
 - Todas las imágenes exportadas van a `out\` en la raíz.
@@ -35,6 +35,17 @@ Temas: Creación de un proyecto, Variables, Tipos de datos, Funciones, Sentencia
 | 03 Sobrecarga | [Sobrecarga.puml](02-POO/03-Sobrecarga/Sobrecarga.puml) | [Program.cs](../CsharpCourse/Sobrecarga/Program.cs) | [11-Sobrecarga.html](CodigoAnotado/11-Sobrecarga.html) |
 | 04 Herencia | [Herencia.puml](02-POO/04-Herencia/Herencia.puml) | [Program.cs](../CsharpCourse/Herencia/Program.cs) | [12-Herencia.html](CodigoAnotado/12-Herencia.html) |
 | 05 Sobreescritura | [Sobreescritura.puml](02-POO/05-Sobreescritura/Sobreescritura.puml) | [Program.cs](../CsharpCourse/Sobreescritura/Program.cs) | [13-Sobreescritura.html](CodigoAnotado/13-Sobreescritura.html) |
+
+### Capítulo 3: JSON y colecciones
+
+| Tema | Diagrama | Código | Código anotado |
+|---|---|---|---|
+| 01 JSON: serializar y deserializar | [Json.puml](03-JsonYColecciones/01-Json/Json.puml) | [Program.cs](../CsharpCourse/Json/Program.cs) | [14-Json.html](CodigoAnotado/14-Json.html) |
+| 02 Listas (`List<T>`) | [Lists.puml](03-JsonYColecciones/02-Lists/Lists.puml) | [Program.cs](../CsharpCourse/Lists/Program.cs) | [15-Lists.html](CodigoAnotado/15-Lists.html) |
+| 03 Ciclo foreach | [Foreach.puml](03-JsonYColecciones/03-Foreach/Foreach.puml) | [Program.cs](../CsharpCourse/Foreach/Program.cs) | [16-Foreach.html](CodigoAnotado/16-Foreach.html) |
+| 04 Métodos comunes de List | [ListMetodos.puml](03-JsonYColecciones/04-ListMetodos/ListMetodos.puml) | [Program.cs](../CsharpCourse/LISTCommonMethods/Program.cs) | [17-ListMetodos.html](CodigoAnotado/17-ListMetodos.html) |
+| 05 Tipos anónimos | [TiposAnonimos.puml](03-JsonYColecciones/05-TiposAnonimos/TiposAnonimos.puml) | [Program.cs](../CsharpCourse/TiposAnonimos/Program.cs) | [18-TiposAnonimos.html](CodigoAnotado/18-TiposAnonimos.html) |
+| 06 Tuplas | [Tuplas.puml](03-JsonYColecciones/06-Tuplas/Tuplas.puml) | [Program.cs](../CsharpCourse/Tuplas/Program.cs) | [19-Tuplas.html](CodigoAnotado/19-Tuplas.html) |
 
 ## Cómo verlos en VS Code
 

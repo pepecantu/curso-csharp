@@ -1,0 +1,96 @@
+@startuml Tuplas
+' Diagrama de clases y objetos del proyecto Tuplas (curso C# de Héctor de León)
+' Fuente: D:\Archivos\HdeLeon\CsharpCourse\Tuplas\Program.cs
+
+allowmixing
+
+title Tuplas: varios valores juntos, editables y sin clase
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam noteBackgroundColor #FFFDE7
+skinparam noteBorderColor #C9B458
+hide empty members
+
+class Program {
+    {static} + Main(args : string[]) : void
+    {static} + getLocationCDMX() : (float lat, float lng, string name)
+}
+
+object "product : (int id, string name)" as product {
+    id = 1
+    name = "cerveza stout" → "Cereza porter"
+}
+
+object "person : (int, string, int)" as person {
+    Item1 = 1
+    Item2 = "José"
+    Item3 = 70
+}
+
+map "people : (int, string)[]" as people {
+  [0] => (1, "José")
+  [1] => (2, "Pedro")
+  [2] => (3, "Juan")
+}
+
+map "people2 : (int id, string name)[]" as people2 {
+  [0] => (4, "Neyzme")
+  [1] => (5, "Sandra")
+  [2] => (6, "Changel")
+}
+
+object "cityInfo" as city {
+    lat = 19.12121
+    lng = -99.191216
+    name = "CDMX"
+}
+
+Program ..> city : regresa
+
+product -[hidden]down-> person
+person -[hidden]down-> people
+people -[hidden]right-> people2
+people -[hidden]down-> Program
+
+note right of product
+  **Tupla con nombres**
+  <code>
+  (int id, string name) product = (1, "cerveza stout");
+  product.name = "Cereza porter";
+  </code>
+  A diferencia de los **tipos anónimos**,
+  una tupla **sí se puede modificar**.
+end note
+
+note right of person
+  **Sin nombres**: <font:monospaced>var person = (1, "José", 70);</font>
+  Se accede con **Item1**, **Item2**, **Item3**.
+end note
+
+note right of people2
+  **Arreglos de tuplas**: en people se usa
+  p.Item1 / p.Item2; en people2, como se
+  declararon nombres, se usa p.id / p.name.
+end note
+
+note right of Program::getLocationCDMX
+  **Regresar varios valores**
+  <code>
+  return (lat, lng, name);
+  </code>
+  Sin crear una clase ni usar parámetros out.
+end note
+
+note bottom of city
+  **Descartar con _**
+  <code>
+  var (_, lng, _) = getLocationCDMX();
+  </code>
+  Se queda solo con lng; los **_** se ignoran.
+
+  **float** guarda ~7 dígitos: -99.191212f
+  se imprime como **-99.191216**.
+end note
+
+@enduml

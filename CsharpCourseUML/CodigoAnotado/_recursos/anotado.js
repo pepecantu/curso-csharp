@@ -15,6 +15,12 @@
     { f: "11-Sobrecarga",      t: "Sobrecarga de métodos",              c: "Programación orientada a objetos" },
     { f: "12-Herencia",        t: "Herencia",                           c: "Programación orientada a objetos" },
     { f: "13-Sobreescritura",  t: "Sobreescritura (virtual / override)", c: "Programación orientada a objetos" },
+    { f: "14-Json",            t: "JSON: serializar y deserializar",    c: "JSON y colecciones" },
+    { f: "15-Lists",           t: "Listas (List&lt;T&gt;)",              c: "JSON y colecciones" },
+    { f: "16-Foreach",         t: "Ciclo foreach",                      c: "JSON y colecciones" },
+    { f: "17-ListMetodos",     t: "Métodos comunes de List",            c: "JSON y colecciones" },
+    { f: "18-TiposAnonimos",   t: "Tipos anónimos",                     c: "JSON y colecciones" },
+    { f: "19-Tuplas",          t: "Tuplas",                             c: "JSON y colecciones" },
   ];
   window.TEMAS = TEMAS;
 
@@ -33,8 +39,9 @@
 
   const KW = ["using","namespace","class","internal","static","void","string","int","double","char","bool","decimal",
     "private","public","new","return","base","this","if","else","switch","case","default","break","while","do","for",
-    "true","false","null","get","set","value","virtual","override","and","or","not"];
-  const TIPOS_BASE = ["Console","DateTime","Program"];
+    "true","false","null","get","set","value","virtual","override","and","or","not",
+    "foreach","in","var","float"];
+  const TIPOS_BASE = ["Console","DateTime","Program","List"];
 
   const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 

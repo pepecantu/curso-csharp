@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>17 · Métodos comunes de List – código anotado</title>
+<link rel="stylesheet" href="_recursos/anotado.css?v=3">
+<script src="_recursos/tema.js?v=3"></script>
+</head>
+<body>
+<script type="text/plain" id="codigo" data-fuente="LISTCommonMethods\Program.cs">using System;
+
+namespace LISTCommonMethods
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            List<int> numbers = new List<int>()
+            {
+                4, 3, 5, 19
+            };
+            Show(numbers);
+
+            // Insert Inserta un nuevo número en la lista
+            numbers.Insert(1, 6);
+
+            Show(numbers);
+
+            // Contains indica si existe el número deseado en la lista
+            if (numbers.Contains(19))
+                Console.WriteLine("existe");
+            else
+                Console.WriteLine("no existe");
+
+            // IndexOf indica la posoción del número deseado si es que existe si no existe regresa un -1
+            int pos = numbers.IndexOf(19);
+            Console.WriteLine(pos);
+
+            // sort organiza u ordena una lista la 
+            numbers.Sort();
+            Show(numbers);
+
+            // El tipo de dato string es inmutable en sus métodos
+            string name = "José";
+            name.ToUpper(); // Forma equivocada para modificar el string
+            Console.WriteLine(name);  // regresa José no hace el cambio
+            name = name.ToUpper();   // forma CORRECTA para modificar el sring ya que es inmable
+            Console.WriteLine(name); // regresa JOSË correctamente con el cambío a mayúsculas
+
+            // Add Range agrega una nueva Lista
+
+            numbers.AddRange(new List<int>()
+            {
+                200, 300, 400
+            });
+            Show(numbers);
+
+            // Agregando una nueva lista de otra utilizando una variable var numbers2, no queda ordenada
+            var numbers2 = new List<int>()
+            {
+                300, 200, 400
+            };
+            numbers.AddRange(numbers2);
+
+            Show(numbers); // Se debe mostrar numbers no numbers2 para que quede dentro de la lista
+
+            // agregando una nueva lista indepandiente no queda ordenada
+            var numbers3 = new List<int>()
+            {
+                700, 600, 500
+            };
+            numbers.AddRange(numbers3);
+            Show(numbers3); // Se debe mostrar numbers2 no numbers para que quede independiente
+        }
+
+        public static void Show(List<int> numbers)
+        {
+            Console.WriteLine("--- Numeros ---");
+            foreach (var n in numbers)
+            {
+                Console.WriteLine(n);
+            }
+        }
+    }
+}</script>
+<script>
+window.PAGINA = {
+  archivo: "17-ListMetodos",
+  proyecto: "LISTCommonMethods",
+  resumen: "Los métodos de <code>List</code> que más se usan: <code>Insert</code>, <code>Contains</code>, <code>IndexOf</code>, <code>Sort</code> y <code>AddRange</code>. En medio, un paréntesis: por qué un <code>string</code> no cambia con <code>ToUpper()</code>.",
+  bloques: [
+    { de: 1, a: 4, color: "archivo", titulo: "El archivo y el namespace", intro: "No hay <code>using System.Collections.Generic</code> y aun así <code>List</code> funciona: el proyecto tiene <b>ImplicitUsings</b> activado, que agrega esos using solo." },
+    { de: 5, a: 8, color: "main", titulo: "Program y Main" },
+    { de: 9, a: 13, color: "main", titulo: "La lista inicial" },
+    { de: 14, a: 18, color: "main", titulo: "Insert" },
+    { de: 19, a: 28, color: "main", titulo: "Contains e IndexOf" },
+    { de: 29, a: 32, color: "main", titulo: "Sort" },
+    { de: 33, a: 39, color: "main", titulo: "Paréntesis: string es inmutable" },
+    { de: 40, a: 47, color: "main", titulo: "AddRange con una lista nueva" },
+    { de: 48, a: 56, color: "main", titulo: "AddRange con otra variable" },
+    { de: 57, a: 65, color: "main", titulo: "AddRange con numbers3" },
+    { de: 66, a: 74, color: "funcion", titulo: "El método Show" },
+    { de: 75, a: 76, color: "main", titulo: "Cierres" },
+  ],
+  notas: {
+    1:  ["Directiva using", "Importa <code>System</code>."],
+    3:  ["Namespace", "Agrupa el código bajo el nombre <code>LISTCommonMethods</code>."],
+    5:  ["Declaración de clase", "Define <code>Program</code>."],
+    7:  ["Método Main (punto de entrada)", "Lo primero que ejecuta .NET."],
+    9:  ["Lista inicial", "Una lista de enteros con inicializador."],
+    10: ["Inicio del inicializador", ""],
+    11: ["Valores", "<code>[4, 3, 5, 19]</code>"],
+    12: ["Fin del inicializador", ""],
+    13: ["Show", "Imprime 4, 3, 5, 19."],
+    15: ["Comentario", "Tu nota sobre Insert."],
+    16: ["Insert(índice, valor)", "Mete el 6 en la posición <b>1</b>; los demás se recorren: <code>[4, 6, 3, 5, 19]</code>. (<code>Add</code> siempre agrega al final.)"],
+    18: ["Show", "Imprime 4, 6, 3, 5, 19."],
+    20: ["Comentario", "Tu nota sobre Contains."],
+    21: ["Contains", "Regresa <code>true</code> si el 19 está en la lista. Un <code>if</code> sin llaves solo controla la línea siguiente."],
+    22: ["Si existe", "Imprime <b>existe</b>."],
+    23: ["else", ""],
+    24: ["Si no existe", "No se ejecuta."],
+    26: ["Comentario", "Tu nota sobre IndexOf."],
+    27: ["IndexOf", "La posición del 19: <b>4</b>. Si no estuviera, regresaría <b>-1</b>."],
+    28: ["Imprime la posición", "4"],
+    30: ["Comentario", "Tu nota sobre Sort."],
+    31: ["Sort", "Ordena de menor a mayor y <b>cambia la misma lista</b>: <code>[3, 4, 5, 6, 19]</code>."],
+    32: ["Show", "Imprime la lista ya ordenada."],
+    34: ["Comentario", "Inmutable = no se puede cambiar."],
+    35: ["Variable string", "<code>name</code> vale \"José\"."],
+    36: ["Forma equivocada", "<code>ToUpper()</code> <b>regresa un string nuevo</b> en mayúsculas, pero aquí nadie lo guarda: se pierde."],
+    37: ["Imprime", "<b>José</b>: name no cambió."],
+    38: ["Forma correcta", "Se guarda el string nuevo en la misma variable."],
+    39: ["Imprime", "<b>JOSÉ</b>."],
+    41: ["Comentario", "Tu nota sobre AddRange."],
+    43: ["AddRange", "Agrega <b>varios</b> elementos de otra colección al final. Aquí la lista se crea dentro de los paréntesis."],
+    44: ["Inicio del inicializador", ""],
+    45: ["Valores", "200, 300, 400"],
+    46: ["Fin de AddRange", "Cierra el inicializador <code>}</code>, el paréntesis de AddRange <code>)</code> y la instrucción <code>;</code>."],
+    47: ["Show", "3, 4, 5, 6, 19, 200, 300, 400."],
+    49: ["Comentario", "Correcto: AddRange no ordena."],
+    50: ["Otra lista", "<code>numbers2</code> con 300, 200, 400."],
+    51: ["Inicio del inicializador", ""],
+    52: ["Valores", ""],
+    53: ["Fin del inicializador", ""],
+    54: ["AddRange", "Copia los valores de numbers2 al final de numbers, en el mismo orden."],
+    56: ["Show(numbers)", "Imprime los 11 números de numbers."],
+    58: ["Comentario", "Tu nota sobre numbers3."],
+    59: ["Otra lista", "<code>numbers3</code> con 700, 600, 500."],
+    60: ["Inicio del inicializador", ""],
+    61: ["Valores", ""],
+    62: ["Fin del inicializador", ""],
+    63: ["AddRange", "Los 700, 600 y 500 <b>sí entran a numbers</b> (ahora tiene 14 elementos)."],
+    64: ["Show(numbers3)", "Imprime solo numbers3: 700, 600, 500. numbers3 queda igual porque AddRange <b>copia</b> sus valores a numbers, no la mueve."],
+    65: ["Cierre de Main", ""],
+    67: ["Método static", "Recibe una <code>List&lt;int&gt;</code> y la imprime."],
+    69: ["Encabezado", "<code>--- Numeros ---</code>"],
+    70: ["foreach", "Recorre cada número."],
+    72: ["Imprime", ""],
+    73: ["Fin de la vuelta", ""],
+    74: ["Cierre de Show", ""],
+    75: ["Cierre de Program", ""],
+    76: ["Cierre del namespace", "Fin del archivo."],
+  },
+  flujo: [
+    "Crea <code>[4, 3, 5, 19]</code> y la imprime.",
+    "<code>Insert(1, 6)</code> → <code>[4, 6, 3, 5, 19]</code> y la imprime.",
+    "<code>Contains(19)</code> → existe; <code>IndexOf(19)</code> → 4.",
+    "<code>Sort()</code> → <code>[3, 4, 5, 6, 19]</code> y la imprime.",
+    "Prueba de <code>ToUpper()</code>: José, luego JOSÉ.",
+    "Tres <code>AddRange</code>: agrega 200/300/400, luego 300/200/400 (imprime numbers) y luego 700/600/500 (imprime solo numbers3).",
+  ],
+  salida: "--- Numeros ---\n4\n3\n5\n19\n--- Numeros ---\n4\n6\n3\n5\n19\nexiste\n4\n--- Numeros ---\n3\n4\n5\n6\n19\nJosé\nJOSÉ\n--- Numeros ---\n3\n4\n5\n6\n19\n200\n300\n400\n--- Numeros ---\n3\n4\n5\n6\n19\n200\n300\n400\n300\n200\n400\n--- Numeros ---\n700\n600\n500",
+  clave: "Los métodos de <code>List</code> (<code>Insert</code>, <code>Sort</code>, <code>AddRange</code>) <b>modifican la misma lista</b>. Los de <code>string</code> (<code>ToUpper</code>) <b>regresan uno nuevo</b> y hay que guardarlo: <code>name = name.ToUpper();</code>.",
+};
+</script>
+<script src="_recursos/anotado.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>18 · Tipos anónimos – código anotado</title>
+<link rel="stylesheet" href="_recursos/anotado.css?v=3">
+<script src="_recursos/tema.js?v=3"></script>
+</head>
+<body>
+<script type="text/plain" id="codigo" data-fuente="TiposAnonimos\Program.cs">using System;
+using System.Net.WebSockets;
+
+
+// Desventaja de los tipos anónimos es que son sólo lectura no podemos modificar sus valores
+namespace TiposAnonimos
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            var Jose = new
+            {
+                Name = "Jose",
+                Country = "México"
+            };
+
+            Console.WriteLine($"{Jose.Name}{Jose.Country}");
+
+            var beers = new[]
+            {
+                new {Name = "Red", Brand = "Delirium"},
+                new {Name = "London ¨Porter", Brand = "Fullers"}
+            };
+
+            foreach (var b in beers)
+            {
+                Console.WriteLine($"cerveza {b.Name} {b.Brand}");
+            }
+        }
+    }
+}
+</script>
+<script>
+window.PAGINA = {
+  archivo: "18-TiposAnonimos",
+  proyecto: "TiposAnonimos",
+  resumen: "Un <b>tipo anónimo</b> es un objeto creado con <code>new { }</code> sin escribir su clase. Sirve para agrupar datos rápido, pero sus propiedades son de <b>solo lectura</b>.",
+  sinUso: [2],
+  bloques: [
+    { de: 1, a: 7, color: "archivo", titulo: "El archivo y el namespace", intro: "La línea en gris no se usa: Visual Studio la agregó solo y se puede borrar." },
+    { de: 8, a: 11, color: "main", titulo: "Program y Main" },
+    { de: 12, a: 18, color: "main", titulo: "Un objeto anónimo" },
+    { de: 19, a: 29, color: "main", titulo: "Un arreglo de objetos anónimos" },
+    { de: 30, a: 32, color: "main", titulo: "Cierres" },
+  ],
+  notas: {
+    1:  ["Directiva using", "Importa <code>System</code>."],
+    2:  ["Directiva using (sin uso)", "Agregada automáticamente; no se usa."],
+    5:  ["Comentario", "Tu nota: la desventaja es que no se pueden modificar."],
+    6:  ["Namespace", "Agrupa el código bajo el nombre <code>TiposAnonimos</code>."],
+    8:  ["Declaración de clase", "Define <code>Program</code>."],
+    10: ["Método Main (punto de entrada)", "Lo primero que ejecuta .NET."],
+    12: ["Tipo anónimo", "<code>new</code> sin nombre de clase: el compilador inventa una clase con las propiedades que pongas. Como esa clase no tiene nombre, <b>hay que usar var</b>."],
+    13: ["Inicio del objeto", "Se cierra en la línea 16."],
+    14: ["Propiedad Name", "El tipo (string) lo deduce del valor."],
+    15: ["Propiedad Country", ""],
+    16: ["Fin del objeto", ""],
+    18: ["Lee las propiedades", "Imprime <b>JoseMéxico</b>: entre <code>{Jose.Name}</code> y <code>{Jose.Country}</code> no hay espacio. Escribir <code>Jose.Name = \"Pepe\";</code> daría error: es de solo lectura."],
+    20: ["Arreglo de anónimos", "<code>new[]</code> sin tipo: el compilador lo deduce de los elementos."],
+    21: ["Inicio del arreglo", ""],
+    22: ["Elemento [0]", "Para que todos sean del mismo tipo deben tener <b>las mismas propiedades</b> con el mismo nombre y tipo."],
+    23: ["Elemento [1]", "El <code>¨</code> de “London ¨Porter” es un carácter que se coló al escribir; se imprime tal cual."],
+    24: ["Fin del arreglo", ""],
+    26: ["foreach", "<code>b</code> es cada cerveza; también se declara con <code>var</code>."],
+    28: ["Imprime", "Lee Name y Brand de la cerveza de esta vuelta."],
+    29: ["Fin de la vuelta", ""],
+    30: ["Cierre de Main", ""],
+    31: ["Cierre de Program", ""],
+    32: ["Cierre del namespace", "Fin del archivo."],
+  },
+  flujo: [
+    "Crea el objeto anónimo <code>Jose</code> e imprime <b>JoseMéxico</b>.",
+    "Crea el arreglo <code>beers</code> con dos objetos anónimos.",
+    "El foreach imprime cada cerveza.",
+  ],
+  salida: "JoseMéxico\ncerveza Red Delirium\ncerveza London ¨Porter Fullers",
+  salidaNota: "Para que la primera línea salga separada, escribe <code>$\"{Jose.Name} {Jose.Country}\"</code>.",
+  clave: "Los tipos anónimos son útiles para agrupar datos dentro de un método sin escribir una clase. Se declaran con <code>var</code> y <b>no se pueden modificar</b>; si necesitas cambiar los valores, usa una <b>tupla</b> (tema 19) o una clase.",
+};
+</script>
+<script src="_recursos/anotado.js?v=3"></script>
+</body>
+</html>

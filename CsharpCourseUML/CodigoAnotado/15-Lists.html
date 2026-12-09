@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>15 · Listas – código anotado</title>
+<link rel="stylesheet" href="_recursos/anotado.css?v=3">
+<script src="_recursos/tema.js?v=3"></script>
+</head>
+<body>
+<script type="text/plain" id="codigo" data-fuente="Lists\Program.cs">using System;
+using System.Collections.Generic;
+
+namespace Lists
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            List<int> numbers = new List<int>();
+            numbers.Add(5);
+            numbers.Add(2);
+
+            Console.WriteLine(numbers.Count);
+
+            List<int> numbers2 = new List<int>()
+            {
+                1,6,7,10,14
+            };
+
+            Console.WriteLine(numbers2.Count);
+
+            numbers2.Add(55);
+            Console.WriteLine(numbers2.Count);
+
+            numbers2.Clear();
+            Console.WriteLine(numbers2.Count);
+
+            List<string> countries = new List<string>()
+            {
+                "México", "Argentina", "España"
+            };
+            Console.WriteLine(countries.Count);
+
+        }
+    }
+}
+</script>
+<script>
+window.PAGINA = {
+  archivo: "15-Lists",
+  proyecto: "Lists",
+  resumen: "<code>List&lt;T&gt;</code>: una colección que, a diferencia del arreglo, <b>crece y se achica</b>. Se agregan elementos con <code>Add</code>, se vacía con <code>Clear</code> y se cuenta con <code>Count</code>.",
+  bloques: [
+    { de: 1, a: 5, color: "archivo", titulo: "El archivo y el namespace" },
+    { de: 6, a: 9, color: "main", titulo: "Program y Main" },
+    { de: 10, a: 14, color: "main", titulo: "Una lista vacía que crece" },
+    { de: 15, a: 21, color: "main", titulo: "Una lista con valores iniciales" },
+    { de: 22, a: 27, color: "main", titulo: "Add y Clear" },
+    { de: 28, a: 33, color: "main", titulo: "Una lista de strings" },
+    { de: 34, a: 37, color: "main", titulo: "Cierres" },
+  ],
+  notas: {
+    1:  ["Directiva using", "Importa <code>System</code>, donde está <code>Console</code>."],
+    2:  ["Directiva using", "Importa <code>System.Collections.Generic</code>, donde está <code>List</code>."],
+    4:  ["Namespace", "Agrupa el código bajo el nombre <code>Lists</code>."],
+    6:  ["Declaración de clase", "Define <code>Program</code>."],
+    8:  ["Método Main (punto de entrada)", "Lo primero que ejecuta .NET."],
+    10: ["Lista vacía", "<code>List&lt;int&gt;</code> = lista de enteros. Entre <code>&lt; &gt;</code> va el tipo de lo que guarda (es un tipo <b>genérico</b>). Empieza con 0 elementos."],
+    11: ["Add", "Agrega el 5 al final. Ahora tiene 1 elemento."],
+    12: ["Add", "Agrega el 2. Ahora tiene 2."],
+    14: ["Count", "Cuántos elementos tiene: imprime <b>2</b>. (En un arreglo sería <code>Length</code>.)"],
+    16: ["Lista con inicializador", "Se crea y se llena en la misma instrucción."],
+    17: ["Inicio del inicializador", "Se cierra en la línea 19."],
+    18: ["Valores", "Cinco enteros separados por comas."],
+    19: ["Fin del inicializador", "El <code>;</code> termina la instrucción de la línea 16."],
+    21: ["Count", "Imprime <b>5</b>."],
+    23: ["Add", "La lista crece: el 55 queda en la posición [5]."],
+    24: ["Count", "Imprime <b>6</b>. Un arreglo no podría crecer así."],
+    26: ["Clear", "Borra <b>todos</b> los elementos. La lista sigue existiendo, pero vacía."],
+    27: ["Count", "Imprime <b>0</b>."],
+    29: ["Lista de string", "Mismo molde <code>List</code>, otro tipo: solo acepta textos."],
+    30: ["Inicio del inicializador", ""],
+    31: ["Valores", "Tres países."],
+    32: ["Fin del inicializador", ""],
+    33: ["Count", "Imprime <b>3</b>."],
+    35: ["Cierre de Main", "Termina el programa."],
+    36: ["Cierre de Program", ""],
+    37: ["Cierre del namespace", "Fin del archivo."],
+  },
+  flujo: [
+    "Crea <code>numbers</code> vacía, le agrega 5 y 2 → imprime <b>2</b>.",
+    "Crea <code>numbers2</code> con cinco valores → imprime <b>5</b>.",
+    "Agrega 55 → imprime <b>6</b>.",
+    "La vacía con Clear → imprime <b>0</b>.",
+    "Crea <code>countries</code> con tres países → imprime <b>3</b>.",
+  ],
+  salida: "2\n5\n6\n0\n3",
+  clave: "Usa un <b>arreglo</b> cuando sabes cuántos elementos habrá y una <b>List</b> cuando la cantidad cambia. La lista se mide con <code>Count</code> y crece con <code>Add</code>.",
+};
+</script>
+<script src="_recursos/anotado.js?v=3"></script>
+</body>
+</html>

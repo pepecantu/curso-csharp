@@ -1,0 +1,69 @@
+@startuml TiposAnonimos
+' Diagrama de objetos del proyecto TiposAnonimos (curso C# de Héctor de León)
+' Fuente: D:\Archivos\HdeLeon\CsharpCourse\TiposAnonimos\Program.cs
+
+title Tipos anónimos: objetos sin clase (solo lectura)
+
+skinparam shadowing false
+skinparam noteBackgroundColor #FFFDE7
+skinparam noteBorderColor #C9B458
+
+object "Jose : <anónimo>" as jose {
+    Name = "Jose"
+    Country = "México"
+}
+
+map "beers : <anónimo>[]" as beers {
+  [0] => Name = "Red", Brand = "Delirium"
+  [1] => Name = "London ¨Porter", Brand = "Fullers"
+}
+
+jose -[hidden]right-> beers
+
+note bottom of jose
+  **Crear un tipo anónimo**
+  <code>
+  var Jose = new
+  {
+      Name = "Jose",
+      Country = "México"
+  };
+  </code>
+  **new { }** sin nombre de clase: el compilador
+  inventa una clase con esas propiedades.
+  Como el tipo no tiene nombre, se **debe** usar **var**.
+end note
+
+note bottom of beers
+  **Arreglo de tipos anónimos**
+  <code>
+  var beers = new[]
+  {
+      new {Name = "Red", Brand = "Delirium"},
+      new {Name = "London ¨Porter", Brand = "Fullers"}
+  };
+  </code>
+  Todos deben tener las **mismas propiedades**
+  (mismo nombre y tipo) para ser del mismo tipo.
+  Se recorre con **foreach (var b in beers)**.
+end note
+
+note top of jose
+  **Solo lectura**
+  <font:monospaced>Jose.Name = "Pepe";</font> → error de compilación.
+  Sirven para agrupar datos rápido dentro de
+  un método, sin escribir una clase.
+end note
+
+legend right
+  **Salida**
+  <code>
+  JoseMéxico
+  cerveza Red Delirium
+  cerveza London ¨Porter Fullers
+  </code>
+  En la primera línea falta un espacio
+  entre {Jose.Name} y {Jose.Country}.
+endlegend
+
+@enduml

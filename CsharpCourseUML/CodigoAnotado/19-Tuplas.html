@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>19 · Tuplas – código anotado</title>
+<link rel="stylesheet" href="_recursos/anotado.css?v=3">
+<script src="_recursos/tema.js?v=3"></script>
+</head>
+<body>
+<script type="text/plain" id="codigo" data-fuente="Tuplas\Program.cs">using System;
+using System.Security.Cryptography.X509Certificates;
+
+
+// Tupla Lista de variables que regularmente pueden ser de distinto tipo
+namespace Tuplas
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            // No requiere tener una clase
+
+            (int id, string name) product = (1, "cerveza stout");
+            Console.WriteLine(($"{product.id} {product.name}"));
+
+            // A diferencia de los tipos anónimos las tuplas si se pueden editar
+            product.name = "Cereza porter";
+            Console.WriteLine($"{product.id} {product.name}");
+
+            // También se pueden crear tuplas con la palabra var y nombre de la variable sin especificar el tipo de dato
+            var person = (1, "José", 70);
+
+            // Para acceder a los elementos que no tienen un nombre se utiliza el (.) person. automáticamente aparecen los Item a elegir Item 1, Item2
+            Console.WriteLine($"persona {person.Item3}");
+
+            // se pueden crear arreglos de tuplas
+            var people = new[]
+            {
+                (1, "José"),
+                (2, "Pedro"),
+                (3, "Juan")
+            };
+            foreach (var p in people)
+            {
+                Console.WriteLine($"{p.Item1} {p.Item2}");
+            }
+
+            // También se pueden especificar el tipo y el nombre
+            (int id, string name)[] people2 = new[]
+
+            {
+                (4, "Neyzme"),
+                (5, "Sandra"),
+                (6, "Changel")
+            };
+            foreach (var p in people2)
+            {
+                Console.WriteLine($"{p.id} {p.name}");
+            }
+
+            var cityInfo = getLocationCDMX();
+            Console.WriteLine($"lat: {cityInfo.lat} long: {cityInfo.lng} nombre: {cityInfo.name}");
+
+            // para ignorar variables y obtener solamente una variable ejemplo lng, se ignoran con un (_)
+            var (_, lng, _) = getLocationCDMX();
+            Console.WriteLine(lng);
+        }
+            
+        public static (float lat, float lng, string name) getLocationCDMX()
+        {
+            float lat = 19.12121f;
+            float lng = -99.191212f;
+            string name = "CDMX";
+
+            return (lat, lng, name);
+        
+        }
+    }
+}
+
+</script>
+<script>
+window.PAGINA = {
+  archivo: "19-Tuplas",
+  proyecto: "Tuplas",
+  resumen: "Una <b>tupla</b> agrupa varios valores (pueden ser de distinto tipo) sin crear una clase. A diferencia de los tipos anónimos, <b>sí se puede modificar</b>, y sirve para que un método regrese varios valores.",
+  sinUso: [2],
+  bloques: [
+    { de: 1, a: 7, color: "archivo", titulo: "El archivo y el namespace", intro: "La línea en gris no se usa: Visual Studio la agregó solo y se puede borrar." },
+    { de: 8, a: 11, color: "main", titulo: "Program y Main" },
+    { de: 12, a: 19, color: "main", titulo: "Una tupla con nombres" },
+    { de: 20, a: 25, color: "main", titulo: "Una tupla sin nombres" },
+    { de: 26, a: 37, color: "main", titulo: "Un arreglo de tuplas sin nombres" },
+    { de: 38, a: 50, color: "main", titulo: "Un arreglo de tuplas con nombres" },
+    { de: 51, a: 58, color: "main", titulo: "Un método que regresa una tupla" },
+    { de: 59, a: 68, color: "funcion", titulo: "El método getLocationCDMX" },
+    { de: 69, a: 71, color: "main", titulo: "Cierres" },
+  ],
+  notas: {
+    1:  ["Directiva using", "Importa <code>System</code>."],
+    2:  ["Directiva using (sin uso)", "Agregada automáticamente; no se usa."],
+    5:  ["Comentario", "Tu definición de tupla."],
+    6:  ["Namespace", "Agrupa el código bajo el nombre <code>Tuplas</code>."],
+    8:  ["Declaración de clase", "Define <code>Program</code>."],
+    10: ["Método Main (punto de entrada)", "Lo primero que ejecuta .NET."],
+    12: ["Comentario", "No hace falta escribir una clase."],
+    14: ["Tupla con nombres", "<code>(int id, string name)</code> es el tipo: dos valores con nombre. Se asigna con <code>(1, \"cerveza stout\")</code>."],
+    15: ["Lee por nombre", "<code>product.id</code> y <code>product.name</code>. Imprime <b>1 cerveza stout</b>. (Los paréntesis extra no estorban.)"],
+    17: ["Comentario", "La diferencia clave con los tipos anónimos."],
+    18: ["Modificar", "Se cambia un valor de la tupla. Con un tipo anónimo esto daría error."],
+    19: ["Imprime", "<b>1 Cereza porter</b>."],
+    21: ["Comentario", "Tuplas con var."],
+    22: ["Tupla sin nombres", "<code>var</code> deduce el tipo <code>(int, string, int)</code>. Los valores no tienen nombre."],
+    24: ["Comentario", "Cómo se accede sin nombres."],
+    25: ["Item1, Item2, Item3", "Sin nombres se usa <code>ItemN</code>, empezando en 1. Imprime <b>persona 70</b>."],
+    27: ["Comentario", ""],
+    28: ["Arreglo de tuplas", "<code>new[]</code> deduce <code>(int, string)[]</code>."],
+    29: ["Inicio del arreglo", ""],
+    30: ["Elemento [0]", "(1, \"José\")"],
+    31: ["Elemento [1]", "(2, \"Pedro\")"],
+    32: ["Elemento [2]", "(3, \"Juan\")"],
+    33: ["Fin del arreglo", ""],
+    34: ["foreach", "<code>p</code> es cada tupla."],
+    36: ["Item1 / Item2", "Como no tienen nombre, se leen con Item1 e Item2."],
+    37: ["Fin de la vuelta", ""],
+    39: ["Comentario", ""],
+    40: ["Arreglo con nombres", "El tipo se escribe completo: <code>(int id, string name)[]</code>."],
+    42: ["Inicio del arreglo", "La línea en blanco de arriba no afecta."],
+    43: ["Elemento [0]", "(4, \"Neyzme\")"],
+    44: ["Elemento [1]", "(5, \"Sandra\")"],
+    45: ["Elemento [2]", "(6, \"Changel\")"],
+    46: ["Fin del arreglo", ""],
+    47: ["foreach", ""],
+    49: ["p.id / p.name", "Ahora sí se usan los nombres."],
+    50: ["Fin de la vuelta", ""],
+    52: ["Recibe una tupla", "<code>cityInfo</code> guarda los tres valores que regresa el método."],
+    53: ["Lee por nombre", "Usa los nombres que el método puso en su tipo de retorno: lat, lng y name."],
+    55: ["Comentario", "Descartar valores."],
+    56: ["Deconstrucción con _", "Separa la tupla en variables. <code>_</code> = “no me interesa”: solo se queda con <code>lng</code>."],
+    57: ["Imprime", "<b>-99.191216</b> (ver la nota de <code>float</code> abajo)."],
+    58: ["Cierre de Main", ""],
+    60: ["Método que regresa tupla", "El tipo de retorno es <code>(float lat, float lng, string name)</code>: regresa <b>tres valores</b> sin crear una clase."],
+    62: ["float", "La <code>f</code> indica que el número es <code>float</code>."],
+    63: ["float", "<code>float</code> guarda unos 7 dígitos: -99.191212 se guarda como el más cercano posible y se imprime <b>-99.191216</b>. Con <code>double</code> saldría exacto."],
+    64: ["string", ""],
+    66: ["return de tupla", "Junta los tres valores entre paréntesis."],
+    68: ["Cierre del método", ""],
+    69: ["Cierre de Program", ""],
+    70: ["Cierre del namespace", "Fin del archivo."],
+  },
+  flujo: [
+    "Crea <code>product</code>, lo imprime, le cambia el nombre y lo vuelve a imprimir.",
+    "Crea <code>person</code> sin nombres e imprime <code>Item3</code>.",
+    "Recorre <code>people</code> (con Item1/Item2) y <code>people2</code> (con id/name).",
+    "Llama a <code>getLocationCDMX()</code> e imprime sus tres valores.",
+    "La vuelve a llamar, descarta lat y name con <code>_</code> e imprime solo lng.",
+  ],
+  salida: "1 cerveza stout\n1 Cereza porter\npersona 70\n1 José\n2 Pedro\n3 Juan\n4 Neyzme\n5 Sandra\n6 Changel\nlat: 19.12121 long: -99.191216 nombre: CDMX\n-99.191216",
+  salidaNota: "El último dígito cambia (…212 → …216) por la precisión de <code>float</code>.",
+  clave: "Una tupla junta varios valores <b>sin clase</b> y, a diferencia de los tipos anónimos, <b>se puede modificar</b>. Su mejor uso: que un método regrese varios valores con <code>return (a, b, c);</code>.",
+};
+</script>
+<script src="_recursos/anotado.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+@startuml Json
+' Diagrama de clases y objetos del proyecto Json (curso C# de Héctor de León)
+' Fuente: D:\Archivos\HdeLeon\CsharpCourse\Json\Program.cs
+' Muestra el viaje de ida y vuelta: objeto -> texto JSON -> objeto.
+
+allowmixing
+
+title JSON: Serialize (objeto a texto) y Deserialize (texto a objeto)
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam noteBackgroundColor #FFFDE7
+skinparam noteBorderColor #C9B458
+hide empty members
+
+class Beer {
+    + <<property>> Name : string {get; set}
+    + <<property>> Brand : string {get; set}
+}
+
+class "JsonSerializer" as JS <<System.Text.Json>> {
+    {static} + Serialize(obj) : string
+    {static} + Deserialize<T>(json : string) : T
+}
+
+' ===== Un solo objeto =====
+object "myBeer : Beer" as myBeer {
+    Name = "Pikantus"
+    Brand = "Erdinger"
+}
+
+rectangle "json : string" as json1 #E3F2FD {
+    card "{\"Name\":\"Pikantus\",\"Brand\":\"Erdinger\"}" as j1
+}
+
+object "beer : Beer" as beer {
+    Name = "Pikantus"
+    Brand = "Erdinger"
+}
+
+myBeer -right-> json1 : Serialize(myBeer)
+json1 -right-> beer : Deserialize<Beer>(json)
+Beer <.. myBeer : <<instanceOf>>
+
+' ===== Un arreglo de objetos =====
+map "beers : Beer[]" as beers {
+  [0] => Pikantus / Erdinger
+  [1] => Corono, / Modelo
+}
+
+rectangle "json2 : string" as json2 #E3F2FD {
+    card "[ {\"Name\":\"Pikantus\",...}, {\"Name\":\"Corono,\",...} ]" as j2
+}
+
+map "beer2 : Beer[]" as beer2 {
+  [0] => Pikantus / Erdinger
+  [1] => Corono, / Modelo
+}
+
+beers -right-> json2 : Serialize(beers)
+json2 -right-> beer2 : Deserialize<Beer[]>(json2)
+
+myBeer -[hidden]down-> beers
+
+' ---------- Notas ----------
+
+note top of JS
+  **using System.Text.Json;**
+  JsonSerializer viene incluido en .NET:
+  no hay que instalar nada.
+  Sus métodos son **static**: se llaman con
+  el nombre de la clase, sin hacer **new**.
+end note
+
+note right of Beer
+  **La clase molde**
+  Solo **propiedades públicas** con get y set:
+  es lo que JsonSerializer lee al serializar
+  y llena al deserializar.
+  Los nombres de las propiedades son
+  los nombres de las claves en el JSON.
+end note
+
+note bottom of json1
+  **Serializar** = convertir el objeto en **texto**
+  para guardarlo en un archivo o mandarlo por internet.
+  **Deserializar** = el camino de regreso:
+  del texto a un objeto nuevo con los mismos datos.
+  <code>
+  string json = JsonSerializer.Serialize(myBeer);
+  Beer beer = JsonSerializer.Deserialize<Beer>(json);
+  </code>
+  En **<Beer>** se indica a qué tipo convertir.
+end note
+
+note bottom of json2
+  **Con un arreglo** el JSON empieza con **[** y
+  cada objeto va entre **{ }** separado por comas.
+  <code>
+  Beer[] beer2 = JsonSerializer.Deserialize<Beer[]>(json2);
+  </code>
+  En los comentarios del código se ve el mismo
+  texto escrito a mano, con **\"** para las comillas.
+end note
+
+legend right
+  **Salida:** este programa **no imprime nada**.
+  Para ver el texto JSON agrega
+  <code>
+  Console.WriteLine(json);
+  </code>
+endlegend
+
+@enduml
