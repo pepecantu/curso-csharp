@@ -1,6 +1,7 @@
 <Solution>
   <Project Path="Arreglos/Arreglos.csproj" Id="ed633973-618d-41de-922f-6e2e83ba4cfe" />
   <Project Path="ClasesYObjetos/ClasesYObjetos.csproj" Id="c403a61a-e67d-4eba-8408-a26c898ce3f4" />
+  <Project Path="ExcepcionesPersonalizadas/ExcepcionesPersonalizadas.csproj" Id="11989bed-a807-4889-bb72-bc67de998aea" />
   <Project Path="Excepciones/Excepciones.csproj" Id="fb9077db-00cc-4df1-a853-be5ecdba6e32" />
   <Project Path="For/For.csproj" Id="39fefa9c-2e43-42f5-969d-c60f35d83e35" />
   <Project Path="Foreach/Foreach.csproj" />
