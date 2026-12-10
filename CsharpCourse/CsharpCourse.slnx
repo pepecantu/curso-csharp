@@ -8,6 +8,7 @@
   <Project Path="Funciones/Funciones.csproj" Id="c95ad525-84ef-4712-b42d-b0ebe92fe4ec" />
   <Project Path="Herencia/Herencia.csproj" Id="1082b248-a5f7-4c98-8e70-9271640077ce" />
   <Project Path="Json/Json.csproj" Id="972c978f-1d55-45c9-89ca-c9c295425fc8" />
+  <Project Path="LINQ/LINQ.csproj" Id="3a036c45-4b9d-497a-8600-d15810183215" />
   <Project Path="LISTCommonMethods/LISTCommonMethods.csproj" />
   <Project Path="Lists/Lists.csproj" />
   <Project Path="Propiedades/Propiedades.csproj" Id="1c7a22a5-a45a-4d14-adcd-f6a7980277d9" />
