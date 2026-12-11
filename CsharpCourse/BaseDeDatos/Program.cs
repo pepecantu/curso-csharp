@@ -19,7 +19,12 @@ namespace BaseDeDatos
                 {
                     ShowMenu();
                     Console.WriteLine("Elige una opción: ");
-                    op = int.Parse(Console.ReadLine());
+                    // Corregido: TryParse evita que el programa se caiga si no se escribe un número
+                    if (!int.TryParse(Console.ReadLine(), out op))
+                    {
+                        Console.WriteLine("La opción debe ser un número.");
+                        continue;
+                    }
 
                     switch (op)
                     {
@@ -77,9 +82,16 @@ namespace BaseDeDatos
             Console.WriteLine("Escribe el nombre:");
             string name = Console.ReadLine();
             Console.WriteLine("Escribe el id de la marca:");
+            // Corregido: TryParse evita que el programa se caiga si no se escribe un número
             if (!int.TryParse(Console.ReadLine(), out int brandId))
             {
                 Console.WriteLine("El id de la marca debe ser un número.");
+                return;
+            }
+            // Corregido: se valida que la marca exista para evitar el error de llave foránea al guardar
+            if (!beerDB.BrandExists(brandId))
+            {
+                Console.WriteLine("La marca no existe");
                 return;
             }
             Beer beer = new Beer(name, brandId);
@@ -92,7 +104,12 @@ namespace BaseDeDatos
             Show(beerDB);
             Console.WriteLine("Editar Cerveza");
             Console.WriteLine("Escribe el id (número) de tu cerveza a editar: ");
-            int id = int.Parse(Console.ReadLine());
+            // Corregido: TryParse evita que el programa se caiga si no se escribe un número
+            if (!int.TryParse(Console.ReadLine(), out int id))
+            {
+                Console.WriteLine("El id debe ser un número.");
+                return;
+            }
 
             Beer beer = beerDB.Get(id);
             if (beer != null)
@@ -100,12 +117,19 @@ namespace BaseDeDatos
                 Console.WriteLine("Escribe el nombre: ");
                 string name = Console.ReadLine();
                 Console.WriteLine("Escribe el id de la marca");
+                // Corregido: TryParse evita que el programa se caiga si no se escribe un número
                 if (!int.TryParse(Console.ReadLine(), out int brandId))
                 {
                     Console.WriteLine("El id de la marca debe ser un número.");
                     return;
                 }
 
+                // Corregido: se valida que la marca exista para evitar el error de llave foránea al guardar
+                if (!beerDB.BrandExists(brandId))
+                {
+                    Console.WriteLine("La marca no existe");
+                    return;
+                }
                 beer.Name = name;
                 beer.BrandId = brandId;
                 beerDB.Edit(beer);
@@ -122,7 +146,12 @@ namespace BaseDeDatos
             Show(beerDB);
             Console.WriteLine("Eliminar Cerveza");
             Console.WriteLine("Escribe el id (número) de tu cerveza a eliminar: ");
-            int id = int.Parse(Console.ReadLine());
+            // Corregido: TryParse evita que el programa se caiga si no se escribe un número
+            if (!int.TryParse(Console.ReadLine(), out int id))
+            {
+                Console.WriteLine("El id debe ser un número.");
+                return;
+            }
 
             Beer beer = beerDB.Get(id);
             if (beer != null)

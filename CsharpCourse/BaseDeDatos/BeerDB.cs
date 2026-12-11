@@ -56,6 +56,18 @@ namespace BaseDeDatos
             return beer;
         }
 
+        // Corregido: se valida que la marca exista para evitar el error de llave foránea (nuevo método)
+        public bool BrandExists(int brandId)
+        {
+            Connect();
+            string query = "SELECT COUNT(*) FROM Brand WHERE ID = @id";
+            SqlCommand command = new SqlCommand(query, _connection);
+            command.Parameters.AddWithValue("@id", brandId);
+            int count = (int)command.ExecuteScalar();
+            Close();
+            return count > 0;
+        }
+
         public void Add(Beer beer)
         {
             Connect();

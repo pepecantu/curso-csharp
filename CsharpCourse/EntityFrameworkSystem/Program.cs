@@ -23,7 +23,12 @@ namespace EntityFrameworkSystem
             {
                 ShowMenu();
                 Console.WriteLine("Elige una opción:");
-                op = int.Parse(Console.ReadLine());
+                // Corregido: TryParse evita que el programa se caiga si no se escribe un número
+                if (!int.TryParse(Console.ReadLine(), out op))
+                {
+                    Console.WriteLine("La opción debe ser un número.");
+                    continue;
+                }
 
                 switch (op)
                 {
@@ -71,9 +76,20 @@ namespace EntityFrameworkSystem
             Console.WriteLine("Escribe el nombre:");
             string name = Console.ReadLine();
             Console.WriteLine("Escribe el id de la marca");
-            int brandId = int.Parse(Console.ReadLine());
+            // Corregido: TryParse evita que el programa se caiga si no se escribe un número
+            if (!int.TryParse(Console.ReadLine(), out int brandId))
+            {
+                Console.WriteLine("El id de la marca debe ser un número.");
+                return;
+            }
             using (var context = new CsharpDbContext(optionsBuilder.Options))
             {
+                // Corregido: se valida que la marca exista para evitar el error de llave foránea al guardar
+                if (context.Brands.Find(brandId) == null)
+                {
+                    Console.WriteLine("La marca no existe");
+                    return;
+                }
                 Beer beer = new Beer()
                 {
                     Name = name,
@@ -91,7 +107,12 @@ namespace EntityFrameworkSystem
             Show(optionsBuilder);
             Console.WriteLine("Editar ceveza");
             Console.WriteLine("Escribe el id de tu cerveza a editar");
-            int id = int.Parse(Console.ReadLine());
+            // Corregido: TryParse evita que el programa se caiga si no se escribe un número
+            if (!int.TryParse(Console.ReadLine(), out int id))
+            {
+                Console.WriteLine("El id debe ser un número.");
+                return;
+            }
             using (var context = new CsharpDbContext(optionsBuilder.Options))
             {
                 Beer beer = context.Beers.Find(id);
@@ -100,7 +121,18 @@ namespace EntityFrameworkSystem
                     Console.WriteLine("Escribe el nombre");
                     string name = Console.ReadLine();
                     Console.WriteLine("Escribe el id de la marca");
-                    int brandId = int.Parse(Console.ReadLine());
+                    // Corregido: TryParse evita que el programa se caiga si no se escribe un número
+                    if (!int.TryParse(Console.ReadLine(), out int brandId))
+                    {
+                        Console.WriteLine("El id de la marca debe ser un número.");
+                        return;
+                    }
+                    // Corregido: se valida que la marca exista para evitar el error de llave foránea al guardar
+                    if (context.Brands.Find(brandId) == null)
+                    {
+                        Console.WriteLine("La marca no existe");
+                        return;
+                    }
                     beer.Name = name;
                     beer.BrandId = brandId;
                     context.Entry(beer).State = EntityState.Modified;
@@ -119,7 +151,12 @@ namespace EntityFrameworkSystem
             Show(optionsBuilder);
             Console.WriteLine("Eliminar cerveza");
             Console.WriteLine("Escribe el id de la cerveza a eliminar:");
-            int id = int.Parse(Console.ReadLine());
+            // Corregido: TryParse evita que el programa se caiga si no se escribe un número
+            if (!int.TryParse(Console.ReadLine(), out int id))
+            {
+                Console.WriteLine("El id debe ser un número.");
+                return;
+            }
 
             using (var context = new CsharpDbContext(optionsBuilder.Options))
             {
