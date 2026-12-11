@@ -1,7 +1,10 @@
 <Solution>
   <Project Path="Arreglos/Arreglos.csproj" Id="ed633973-618d-41de-922f-6e2e83ba4cfe" />
+  <Project Path="BaseDeDatos/BaseDeDatos.csproj" Id="f0b619b5-6dbf-499f-a041-bce62539e2e6" />
+  <Project Path="BD/BD.csproj" Id="cb0fbe97-9dc8-4caf-ad8b-b58f693a09b4" />
   <Project Path="ClasesYObjetos/ClasesYObjetos.csproj" Id="c403a61a-e67d-4eba-8408-a26c898ce3f4" />
   <Project Path="ExcepcionesPersonalizadas/ExcepcionesPersonalizadas.csproj" Id="11989bed-a807-4889-bb72-bc67de998aea" />
+  <Project Path="EntityFrameworkSystem/EntityFrameworkSystem.csproj" Id="d9ff6f71-3d9d-4b46-a59f-7939339351df" />
   <Project Path="Excepciones/Excepciones.csproj" Id="fb9077db-00cc-4df1-a853-be5ecdba6e32" />
   <Project Path="For/For.csproj" Id="39fefa9c-2e43-42f5-969d-c60f35d83e35" />
   <Project Path="Foreach/Foreach.csproj" />
