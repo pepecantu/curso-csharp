@@ -14,6 +14,8 @@
 
 [![Ver el código anotado en línea](https://img.shields.io/badge/📝_Ver_el_código_anotado_en_línea-1565C0?style=for-the-badge)](https://pepecantu.github.io/curso-csharp/CsharpCourseUML/CodigoAnotado/)
 
+[![Ver mi certificado](https://img.shields.io/badge/🏆_Ver_mi_certificado-2E7D32?style=for-the-badge)](https://courses.metalcode.io/certificates/vszbjqjuej)
+
 ![Temas](https://img.shields.io/badge/temas-26-blue?style=flat-square)
 ![Capítulos](https://img.shields.io/badge/capítulos-6-blueviolet?style=flat-square)
 ![Estado](https://img.shields.io/badge/estado-terminado-brightgreen?style=flat-square)
@@ -33,6 +35,7 @@
 - [🗄️ Capítulo 5 · Base de datos y Entity Framework](#-capítulo-5--base-de-datos-y-entity-framework)
 - [λ Capítulo 6 · Programación funcional](#-capítulo-6--programación-funcional)
 - [🖼️ Galería de diagramas](#️-galería-de-diagramas)
+- [🏆 Certificado](#-certificado)
 - [▶️ Cómo ejecutarlo](#️-cómo-ejecutarlo)
 - [🛠️ Herramientas](#️-herramientas)
 - [🙌 Créditos](#-créditos)
@@ -299,6 +302,18 @@ Haz clic en un tema para ver su diagrama UML.
 <br>
 <p align="center"><img src="CsharpCourseUML/out/ProgramacionFuncional.png" alt="Diagrama UML: Delegados, Action, Func, Predicate y lambdas" width="760"></p>
 </details>
+
+---
+
+## 🏆 Certificado
+
+| | |
+|---|---|
+| 🎓 **Curso** | Curso de C# · Metal Code |
+| 👤 **Estudiante** | José A. Cantú M. |
+| 🆔 **Certificado de ID** | `vszbjqjuej` |
+| 📅 **Emitido** | 2026-12-12 · sin fecha de caducidad |
+| 🔗 **Verificar en línea** | [courses.metalcode.io/certificates/vszbjqjuej](https://courses.metalcode.io/certificates/vszbjqjuej) |
 
 ---
 
