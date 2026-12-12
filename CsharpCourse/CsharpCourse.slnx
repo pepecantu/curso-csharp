@@ -9,6 +9,7 @@
   <Project Path="For/For.csproj" Id="39fefa9c-2e43-42f5-969d-c60f35d83e35" />
   <Project Path="Foreach/Foreach.csproj" />
   <Project Path="Funciones/Funciones.csproj" Id="c95ad525-84ef-4712-b42d-b0ebe92fe4ec" />
+  <Project Path="FunctionalProgramming/FunctionalProgramming.csproj" Id="e33e74a5-9bee-4ab6-8d11-836fdd631918" />
   <Project Path="Herencia/Herencia.csproj" Id="1082b248-a5f7-4c98-8e70-9271640077ce" />
   <Project Path="Json/Json.csproj" Id="972c978f-1d55-45c9-89ca-c9c295425fc8" />
   <Project Path="LINQ/LINQ.csproj" Id="3a036c45-4b9d-497a-8600-d15810183215" />
