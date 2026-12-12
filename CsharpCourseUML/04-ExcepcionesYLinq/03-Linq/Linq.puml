@@ -1,0 +1,70 @@
+@startuml Linq
+' Diagrama de clases y objetos del proyecto LINQ (curso C# de Héctor de León)
+' Fuente: D:\Archivos\HdeLeon\CsharpCourse\LINQ\Program.cs
+
+allowmixing
+
+title LINQ: consultar colecciones como si fueran SQL
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam noteBackgroundColor #FFFDE7
+skinparam noteBorderColor #C9B458
+hide empty members
+
+class Beer {
+    + Name : string
+    + Country : string
+    + ToString() : string
+}
+
+class Program {
+    {static} + Main(args : string[]) : void
+}
+
+map "beers : List<Beer>" as beers {
+  [0] => Corona · México
+  [1] => Delirium · Bélgica
+  [2] => Erdinger · Alemania
+}
+
+object "select new { Name, Letters, Fixed }" as q1 {
+    Corona 6 1
+    Delirium 8 1
+    Erdinger 8 1
+}
+
+object "where México o Alemania" as q2 {
+    Corona · México
+    Erdinger · Alemania
+}
+
+object "orderby Country ascending" as q3 {
+    Erdinger · Alemania
+    Delirium · Bélgica
+    Corona · México
+}
+
+Program ..> beers : crea
+beers o-- Beer
+beers --> q1 : select
+beers --> q2 : where
+beers --> q3 : orderby
+
+note bottom of q1
+  **select** crea un tipo anónimo
+  con las propiedades que elijas.
+  <code>
+  from b in beers
+  select new { Name = b.Name, Letters = b.Name.Length }
+  </code>
+end note
+
+note bottom of q2
+  **where** filtra con condiciones (|| = o).
+end note
+
+note bottom of q3
+  **orderby** ordena; ascending es el default.
+end note
+@enduml

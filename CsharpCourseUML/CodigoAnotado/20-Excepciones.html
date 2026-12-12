@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>20 · Excepciones – código anotado</title>
+<link rel="stylesheet" href="_recursos/anotado.css?v=3">
+<script src="_recursos/tema.js?v=3"></script>
+</head>
+<body>
+<script type="text/plain" id="codigo" data-fuente="Excepciones\Program.cs">using System;
+using System.IO;
+
+namespace Excepciones
+{
+    class program
+    {
+               
+        //Leyendo un archivo .txt sin clase
+        static void Main(string[] args)
+        
+            // Ejecutando las excepciones con try y catch
+        {
+            try
+            {
+                string content = File.ReadAllText(@"D:\Archivos\HdeLeon\pato.txt");
+                Console.WriteLine(content);
+
+                string content2 = File.ReadAllText(@"D:\Archivos\HdeLeon\patito.txt");
+                Console.WriteLine(content2);
+
+                throw new Exception("Ocurrió algo raro");
+            }
+            catch (FileNotFoundException ex)
+            {
+                Console.WriteLine("El archivo no existe");
+            }
+            catch(Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+            finally
+            {
+                Console.WriteLine("Aquí se ejecuta el string pase lo que pase, exista o no la excepción porque esta dentro de finally");
+            }
+
+            Console.WriteLine("Y aquí se sigue ejecutando");            
+        }
+    }
+}
+
+</script>
+<script>
+window.PAGINA = {
+  "archivo": "20-Excepciones",
+  "proyecto": "Excepciones",
+  "resumen": "Una <b>excepción</b> es un error que ocurre mientras el programa corre. Con <code>try</code> / <code>catch</code> / <code>finally</code> se atrapan para que el programa no se caiga.",
+  "bloques": [
+    {
+      "de": 1,
+      "a": 9,
+      "color": "archivo",
+      "titulo": "El archivo y el namespace",
+      "intro": "Aquí solo se usan <code>System</code> y <code>System.IO</code> (para leer archivos)."
+    },
+    {
+      "de": 10,
+      "a": 13,
+      "color": "main",
+      "titulo": "Program y Main"
+    },
+    {
+      "de": 14,
+      "a": 23,
+      "color": "main",
+      "titulo": "El bloque try: código que puede fallar"
+    },
+    {
+      "de": 24,
+      "a": 31,
+      "color": "main",
+      "titulo": "Los bloques catch: qué hacer si falla",
+      "intro": "Va primero el catch más específico y al final el general."
+    },
+    {
+      "de": 32,
+      "a": 36,
+      "color": "funcion",
+      "titulo": "El bloque finally",
+      "intro": "Se ejecuta pase lo que pase."
+    },
+    {
+      "de": 37,
+      "a": 41,
+      "color": "main",
+      "titulo": "El programa continúa"
+    }
+  ],
+  "notas": {
+    1: [
+      "Directiva using",
+      "Importa <code>System</code> (Console, Exception)."
+    ],
+    2: [
+      "Directiva using",
+      "Importa <code>System.IO</code>: aquí vive <code>File</code>."
+    ],
+    4: [
+      "Namespace",
+      "Agrupa el código bajo el nombre <code>Excepciones</code>."
+    ],
+    6: [
+      "Declaración de clase",
+      "Define la clase <code>program</code> (con minúscula, por eso se resalta distinto)."
+    ],
+    9: [
+      "Comentario",
+      "Lee un archivo .txt sin crear una clase."
+    ],
+    10: [
+      "Método Main (punto de entrada)",
+      "Lo primero que ejecuta .NET."
+    ],
+    12: [
+      "Comentario",
+      "Se ejecuta el código dentro de try/catch."
+    ],
+    14: [
+      "try",
+      "Todo lo de adentro se vigila: si algo lanza una excepción, el programa salta al <code>catch</code> que corresponda."
+    ],
+    16: [
+      "Lee pato.txt",
+      "<code>File.ReadAllText</code> regresa todo el texto del archivo. <b>pato.txt existe</b>."
+    ],
+    17: [
+      "Imprime",
+      "Imprime <b>Hola Mundo</b> (el contenido del archivo)."
+    ],
+    19: [
+      "Lee patito.txt",
+      "Este archivo <b>no existe</b>: aquí se lanza <code>FileNotFoundException</code> y se salta al catch."
+    ],
+    20: [
+      "No se ejecuta",
+      "Nunca se llega a esta línea porque la anterior falló."
+    ],
+    22: [
+      "throw",
+      "Lanza una excepción a propósito. Tampoco se alcanza en este ejemplo."
+    ],
+    24: [
+      "catch específico",
+      "Atrapa solo <code>FileNotFoundException</code> (archivo no encontrado)."
+    ],
+    26: [
+      "Imprime",
+      "<b>El archivo no existe</b>."
+    ],
+    28: [
+      "catch general",
+      "Atrapa cualquier otra excepción. <code>ex.Message</code> trae el texto del error."
+    ],
+    30: [
+      "Imprime el mensaje",
+      "No se ejecuta aquí, porque el catch anterior ya atrapó la excepción."
+    ],
+    32: [
+      "finally",
+      "Corre <b>siempre</b>: haya o no excepción. Se usa para cerrar archivos o conexiones."
+    ],
+    34: [
+      "Imprime",
+      "Se imprime pase lo que pase."
+    ],
+    37: [
+      "Imprime",
+      "Como la excepción se atrapó, el programa no se cae y llega hasta aquí."
+    ]
+  },
+  "flujo": [
+    "Entra al <code>try</code> y lee <b>pato.txt</b>: imprime su contenido.",
+    "Intenta leer <b>patito.txt</b>: no existe, se lanza <code>FileNotFoundException</code> y se salta lo que queda del try.",
+    "Entra al <code>catch (FileNotFoundException)</code> e imprime que el archivo no existe.",
+    "Ejecuta el <code>finally</code>.",
+    "Sigue con el resto del programa."
+  ],
+  "salida": "Hola Mundo\nEl archivo no existe\nAquí se ejecuta el string pase lo que pase, exista o no la excepción porque esta dentro de finally\nY aquí se sigue ejecutando",
+  "salidaNota": "El contenido de <code>pato.txt</code> es “Hola Mundo”.",
+  "clave": "<code>try</code> prueba, <code>catch</code> atrapa el error (el más específico primero) y <code>finally</code> corre siempre. Así el programa <b>no se cae</b>."
+};
+</script>
+<script src="_recursos/anotado.js?v=5"></script>
+</body>
+</html>

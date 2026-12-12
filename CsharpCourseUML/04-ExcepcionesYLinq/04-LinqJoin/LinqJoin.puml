@@ -1,0 +1,60 @@
+@startuml LinqJoin
+' Diagrama de clases y objetos del proyecto LINQ_Join (curso C# de Héctor de León)
+' Fuente: D:\Archivos\HdeLeon\CsharpCourse\LINQ_Join\Program.cs
+
+allowmixing
+
+title LINQ Join: unir dos colecciones (como INNER JOIN)
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam noteBackgroundColor #FFFDE7
+skinparam noteBorderColor #C9B458
+hide empty members
+
+class Beer {
+    + Name : string
+    + Country : string
+}
+
+class Country {
+    + Name : string
+    + Continent : string
+}
+
+map "beers" as beers {
+  Corona => México
+  Delirium => Bélgica
+  Erdinger => Alemania
+  Minerva => México
+}
+
+map "countries" as countries {
+  México => América
+  Bélgica => Europa
+  Alemania => Europa
+}
+
+object "beersWithContinent" as result {
+    Corona México América
+    Delirium Bélgica Europa
+    Erdinger Alemania Europa
+    Minerva México América
+}
+
+Beer "*" -right- "1" Country : Beer.Country = Country.Name
+beers --> result : join
+countries --> result : join
+beers -[hidden]right-> countries
+
+note bottom of result
+  <code>
+  from beer in beers
+  join country in countries
+  on beer.Country equals country.Name
+  select new { beer.Name, beer.Country, country.Continent }
+  </code>
+  Se usa **equals** (no ==) en el join.
+  Es el equivalente del INNER JOIN de SQL.
+end note
+@enduml

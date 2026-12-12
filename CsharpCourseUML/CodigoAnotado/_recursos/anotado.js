@@ -21,6 +21,13 @@
     { f: "17-ListMetodos",     t: "Métodos comunes de List",            c: "JSON y colecciones" },
     { f: "18-TiposAnonimos",   t: "Tipos anónimos",                     c: "JSON y colecciones" },
     { f: "19-Tuplas",          t: "Tuplas",                             c: "JSON y colecciones" },
+    { f: "20-Excepciones",     t: "Excepciones: try, catch y finally",  c: "Excepciones y LINQ" },
+    { f: "21-ExcepcionesPersonalizadas", t: "Excepciones personalizadas", c: "Excepciones y LINQ" },
+    { f: "22-Linq",            t: "LINQ",                               c: "Excepciones y LINQ" },
+    { f: "23-LinqJoin",        t: "LINQ Join",                          c: "Excepciones y LINQ" },
+    { f: "24-BaseDeDatos",     t: "Base de datos con ADO.NET",          c: "Base de datos y Entity Framework" },
+    { f: "25-EntityFramework", t: "Entity Framework",                   c: "Base de datos y Entity Framework" },
+    { f: "26-ProgramacionFuncional", t: "Programación funcional",       c: "Programación funcional" },
   ];
   window.TEMAS = TEMAS;
 

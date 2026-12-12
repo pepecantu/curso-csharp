@@ -1,0 +1,43 @@
+@startuml Excepciones
+' Diagrama de actividad del proyecto Excepciones (curso C# de Héctor de León)
+' Fuente: D:\Archivos\HdeLeon\CsharpCourse\Excepciones\Program.cs
+
+title Excepciones: try, catch y finally
+
+skinparam shadowing false
+skinparam noteBackgroundColor #FFFDE7
+skinparam noteBorderColor #C9B458
+
+start
+:Main;
+partition "try" {
+  :File.ReadAllText("pato.txt")\nConsole.WriteLine(content);
+  :File.ReadAllText("patito.txt");
+  note right
+    **patito.txt no existe**
+    se lanza FileNotFoundException
+  end note
+  #FFE0E0:throw new Exception("Ocurrió algo raro");
+  note right: Nunca se llega aquí\nsi falla la línea anterior
+}
+if (¿Qué excepción salió?) then (FileNotFoundException)
+  :catch (FileNotFoundException)\n"El archivo no existe";
+else (Exception)
+  :catch (Exception)\nConsole.WriteLine(ex.Message);
+endif
+note right
+  **Orden de los catch**: primero el más específico
+  (FileNotFoundException), al final el general (Exception).
+end note
+:finally\n"Se ejecuta pase lo que pase";
+note right
+  **finally** corre haya o no excepción.
+  Sirve para cerrar archivos o conexiones.
+end note
+:"Y aquí se sigue ejecutando";
+note right
+  Como la excepción se **atrapó**,
+  el programa no se cae.
+end note
+stop
+@enduml

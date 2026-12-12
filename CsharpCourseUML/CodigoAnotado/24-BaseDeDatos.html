@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>24 · BaseDeDatos – código anotado</title>
+<link rel="stylesheet" href="_recursos/anotado.css?v=3">
+<script src="_recursos/tema.js?v=3"></script>
+</head>
+<body>
+<script type="text/plain" id="codigo" data-fuente="BaseDeDatos\Program.cs">using System;
+using System.Collections.Generic;
+using Microsoft.Data.SqlClient;
+using System.Globalization;
+
+namespace BaseDeDatos
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            try
+            {
+                BeerDB beerDB = new BeerDB(@"jac\SQLEXPRESS", "CsharpDB");
+                bool again = true;
+                int op = 0;
+
+                do
+                {
+                    ShowMenu();
+                    Console.WriteLine("Elige una opción: ");
+                    // Corregido: TryParse evita que el programa se caiga si no se escribe un número
+                    if (!int.TryParse(Console.ReadLine(), out op))
+                    {
+                        Console.WriteLine("La opción debe ser un número.");
+                        continue;
+                    }
+
+                    switch (op)
+                    {
+                        case 1:
+                            Show(beerDB);
+                            break;
+                        case 2:
+                            Add(beerDB);
+                            break;
+                        case 3:
+                            Edit(beerDB);
+                            break;
+                        case 4:
+                            Delete(beerDB);
+                            break;
+                        case 5:
+                            again = false;
+                            break;
+                    }
+
+                } while (again);                
+
+            }catch (SqlException ex)
+            {
+                Console.WriteLine("No pudimos conectarnos");
+            }            
+        }
+
+        public static void ShowMenu()
+        {
+            Console.WriteLine("\n-----------Menu----------");
+            Console.WriteLine("1.- Mostrar");
+            Console.WriteLine("2.- Agregar");
+            Console.WriteLine("3.- Editar");
+            Console.WriteLine("4.- Eliminar");
+            Console.WriteLine("5.- Salir");
+        }
+
+        public static void Show(BeerDB beerDB)
+        {
+            Console.Clear();
+            Console.WriteLine("Cervezas de la base de datos");
+            List<Beer> beers = beerDB.GetAll();
+
+            foreach (var beer in beers)
+            {
+                Console.WriteLine($"id: {beer.Id} Nombre: {beer.Name}");
+            }
+        }
+
+        public static void Add(BeerDB beerDB)
+        {
+            Console.Clear();
+            Console.WriteLine("Agregar nueva cerveza");
+            Console.WriteLine("Escribe el nombre:");
+            string name = Console.ReadLine();
+            Console.WriteLine("Escribe el id de la marca:");
+            // Corregido: TryParse evita que el programa se caiga si no se escribe un número
+            if (!int.TryParse(Console.ReadLine(), out int brandId))
+            {
+                Console.WriteLine("El id de la marca debe ser un número.");
+                return;
+            }
+            // Corregido: se valida que la marca exista para evitar el error de llave foránea al guardar
+            if (!beerDB.BrandExists(brandId))
+            {
+                Console.WriteLine("La marca no existe");
+                return;
+            }
+            Beer beer = new Beer(name, brandId);
+            beerDB.Add(beer);
+        }   
+
+        public static void Edit(BeerDB beerDB)
+        {
+            Console.Clear();
+            Show(beerDB);
+            Console.WriteLine("Editar Cerveza");
+            Console.WriteLine("Escribe el id (número) de tu cerveza a editar: ");
+            // Corregido: TryParse evita que el programa se caiga si no se escribe un número
+            if (!int.TryParse(Console.ReadLine(), out int id))
+            {
+                Console.WriteLine("El id debe ser un número.");
+                return;
+            }
+
+            Beer beer = beerDB.Get(id);
+            if (beer != null)
+            {
+                Console.WriteLine("Escribe el nombre: ");
+                string name = Console.ReadLine();
+                Console.WriteLine("Escribe el id de la marca");
+                // Corregido: TryParse evita que el programa se caiga si no se escribe un número
+                if (!int.TryParse(Console.ReadLine(), out int brandId))
+                {
+                    Console.WriteLine("El id de la marca debe ser un número.");
+                    return;
+                }
+
+                // Corregido: se valida que la marca exista para evitar el error de llave foránea al guardar
+                if (!beerDB.BrandExists(brandId))
+                {
+                    Console.WriteLine("La marca no existe");
+                    return;
+                }
+                beer.Name = name;
+                beer.BrandId = brandId;
+                beerDB.Edit(beer);
+            }
+            else
+            {
+                Console.WriteLine("La cerveza no existe");
+            }
+        }
+
+        public static void Delete(BeerDB beerDB)
+        {
+            Console.Clear();
+            Show(beerDB);
+            Console.WriteLine("Eliminar Cerveza");
+            Console.WriteLine("Escribe el id (número) de tu cerveza a eliminar: ");
+            // Corregido: TryParse evita que el programa se caiga si no se escribe un número
+            if (!int.TryParse(Console.ReadLine(), out int id))
+            {
+                Console.WriteLine("El id debe ser un número.");
+                return;
+            }
+
+            Beer beer = beerDB.Get(id);
+            if (beer != null)
+            {
+                beerDB.Delete(id);
+            }
+            else
+            {
+                Console.WriteLine("La cerveza no existe");
+            }
+        }
+    }
+}
+
+
+</script>
+<script>
+window.PAGINA = {
+  "archivo": "24-BaseDeDatos",
+  "proyecto": "BaseDeDatos",
+  "resumen": "Conexión a <b>SQL Server con ADO.NET</b>: un menú CRUD (mostrar, agregar, editar, eliminar) que usa la clase <code>BeerDB</code>. <code>BeerDB</code> hereda de <code>DB</code> (conexión) y manda consultas SQL con parámetros. Aquí se ve el <code>Program.cs</code>; <code>DB.cs</code>, <code>BeerDB.cs</code> y <code>Beer.cs</code> son sus clases de apoyo.",
+  "tipos": [
+    "BeerDB",
+    "Beer",
+    "SqlException"
+  ],
+  "bloques": [
+    {
+      "de": 1,
+      "a": 7,
+      "color": "archivo",
+      "titulo": "El archivo y el namespace"
+    },
+    {
+      "de": 8,
+      "a": 55,
+      "color": "main",
+      "titulo": "Program y Main: el menú",
+      "intro": "Ciclo do-while con un switch."
+    },
+    {
+      "de": 56,
+      "a": 65,
+      "color": "funcion",
+      "titulo": "ShowMenu"
+    },
+    {
+      "de": 66,
+      "a": 77,
+      "color": "funcion",
+      "titulo": "Show: mostrar"
+    },
+    {
+      "de": 78,
+      "a": 100,
+      "color": "funcion",
+      "titulo": "Add: agregar",
+      "intro": "Valida el número y que la marca exista."
+    },
+    {
+      "de": 101,
+      "a": 142,
+      "color": "funcion",
+      "titulo": "Edit: editar"
+    },
+    {
+      "de": 143,
+      "a": 169,
+      "color": "funcion",
+      "titulo": "Delete: eliminar"
+    }
+  ],
+  "notas": {
+    1: [
+      "Directiva using",
+      "Importa <code>System</code>."
+    ],
+    2: [
+      "Directiva using",
+      "Para <code>List&lt;T&gt;</code>."
+    ],
+    3: [
+      "Directiva using",
+      "Clases para SQL Server (<code>SqlException</code>)."
+    ],
+    4: [
+      "Directiva using (sin uso)",
+      "No se usa."
+    ],
+    6: [
+      "Namespace",
+      "Agrupa el código."
+    ],
+    8: [
+      "Declaración de clase",
+      "Define <code>Program</code>."
+    ],
+    10: [
+      "Método Main (punto de entrada)",
+      "Lo primero que ejecuta .NET."
+    ],
+    12: [
+      "try",
+      "Vigila la conexión a la base de datos."
+    ],
+    14: [
+      "Crea BeerDB",
+      "Recibe el servidor y la base de datos. Aún no abre la conexión."
+    ],
+    15: [
+      "again",
+      "Mientras sea <code>true</code>, el menú se repite."
+    ],
+    16: [
+      "op",
+      "Guarda la opción elegida."
+    ],
+    18: [
+      "do",
+      "Repite el menú hasta elegir Salir."
+    ],
+    20: [
+      "Muestra el menú",
+      "Llama a <code>ShowMenu</code>."
+    ],
+    21: [
+      "Pregunta",
+      "Pide la opción."
+    ],
+    22: [
+      "Comentario",
+      "Corrección: evita que el programa se caiga si no se escribe un número."
+    ],
+    23: [
+      "TryParse",
+      "Convierte el texto a número sin lanzar excepción. Si falla, avisa y <code>continue</code> repite el menú."
+    ],
+    25: [
+      "Imprime",
+      "Mensaje de error."
+    ],
+    26: [
+      "continue",
+      "Salta al inicio del ciclo."
+    ],
+    29: [
+      "switch",
+      "Elige qué hacer según la opción."
+    ],
+    31: [
+      "case 1",
+      "Llama a <code>Show</code>."
+    ],
+    32: [
+      "Show",
+      "Muestra las cervezas."
+    ],
+    34: [
+      "case 2",
+      "Llama a <code>Add</code>."
+    ],
+    35: [
+      "Add",
+      "Agrega una cerveza."
+    ],
+    37: [
+      "case 3",
+      "Llama a <code>Edit</code>."
+    ],
+    38: [
+      "Edit",
+      "Edita una cerveza."
+    ],
+    40: [
+      "case 4",
+      "Llama a <code>Delete</code>."
+    ],
+    41: [
+      "Delete",
+      "Elimina una cerveza."
+    ],
+    43: [
+      "case 5",
+      "Salir."
+    ],
+    44: [
+      "again = false",
+      "Termina el ciclo."
+    ],
+    48: [
+      "while",
+      "Repite mientras <code>again</code> sea true."
+    ],
+    50: [
+      "catch",
+      "Si no se puede conectar, atrapa el error de SQL Server."
+    ],
+    52: [
+      "Imprime",
+      "Mensaje de error de conexión."
+    ],
+    56: [
+      "Método ShowMenu",
+      "Imprime las opciones del menú."
+    ],
+    59: [
+      "Opción 1",
+      "Mostrar."
+    ],
+    60: [
+      "Opción 2",
+      "Agregar."
+    ],
+    61: [
+      "Opción 3",
+      "Editar."
+    ],
+    62: [
+      "Opción 4",
+      "Eliminar."
+    ],
+    63: [
+      "Opción 5",
+      "Salir: termina el ciclo."
+    ],
+    66: [
+      "Método Show",
+      "Recibe el <code>BeerDB</code> como parámetro."
+    ],
+    68: [
+      "Console.Clear",
+      "Limpia la pantalla."
+    ],
+    69: [
+      "Título",
+      "Encabezado de la lista."
+    ],
+    70: [
+      "GetAll",
+      "Ejecuta <code>SELECT</code> y regresa todas las cervezas."
+    ],
+    72: [
+      "foreach",
+      "Recorre las cervezas."
+    ],
+    74: [
+      "Imprime",
+      "Id y nombre."
+    ],
+    78: [
+      "Método Add",
+      "Agrega una cerveza."
+    ],
+    80: [
+      "Console.Clear",
+      "Limpia la pantalla."
+    ],
+    81: [
+      "Título",
+      "Encabezado."
+    ],
+    82: [
+      "Pide el nombre",
+      ""
+    ],
+    83: [
+      "name",
+      "Lee el nombre."
+    ],
+    84: [
+      "Pide la marca",
+      ""
+    ],
+    85: [
+      "Comentario",
+      "Evita caerse si no es número."
+    ],
+    86: [
+      "TryParse",
+      "Convierte el id de la marca; si no es número, sale del método."
+    ],
+    88: [
+      "Imprime",
+      "Mensaje de error."
+    ],
+    89: [
+      "return",
+      "Sale del método sin guardar."
+    ],
+    91: [
+      "Comentario",
+      "Evita el error de llave foránea."
+    ],
+    92: [
+      "BrandExists",
+      "Revisa en la BD que la marca exista (<code>SELECT COUNT(*)</code>)."
+    ],
+    94: [
+      "Imprime",
+      "Mensaje de error."
+    ],
+    95: [
+      "return",
+      "Sale sin guardar."
+    ],
+    97: [
+      "Crea la cerveza",
+      "Usa el constructor sin id (la BD lo genera)."
+    ],
+    98: [
+      "Add",
+      "Ejecuta el <code>INSERT</code>."
+    ],
+    101: [
+      "Método Edit",
+      "Edita una cerveza."
+    ],
+    103: [
+      "Console.Clear",
+      "Limpia la pantalla."
+    ],
+    104: [
+      "Show",
+      "Muestra la lista para elegir el id."
+    ],
+    105: [
+      "Título",
+      "Encabezado."
+    ],
+    106: [
+      "Pide el id",
+      ""
+    ],
+    107: [
+      "Comentario",
+      "Evita caerse si no es número."
+    ],
+    108: [
+      "TryParse",
+      "Convierte el id."
+    ],
+    110: [
+      "Imprime",
+      "Mensaje de error."
+    ],
+    111: [
+      "return",
+      "Sale."
+    ],
+    114: [
+      "Get",
+      "Busca la cerveza (<code>SELECT … WHERE id = @id</code>). Regresa null si no existe."
+    ],
+    115: [
+      "if",
+      "Solo edita si existe."
+    ],
+    117: [
+      "Pide el nombre",
+      ""
+    ],
+    118: [
+      "name",
+      "Lee el nombre."
+    ],
+    119: [
+      "Pide la marca",
+      ""
+    ],
+    120: [
+      "Comentario",
+      "Evita caerse si no es número."
+    ],
+    121: [
+      "TryParse",
+      "Convierte la marca."
+    ],
+    123: [
+      "Imprime",
+      "Mensaje de error."
+    ],
+    124: [
+      "return",
+      "Sale."
+    ],
+    127: [
+      "Comentario",
+      "Evita el error de llave foránea."
+    ],
+    128: [
+      "BrandExists",
+      "Valida la marca."
+    ],
+    130: [
+      "Imprime",
+      "Mensaje de error."
+    ],
+    131: [
+      "return",
+      "Sale."
+    ],
+    133: [
+      "Cambia el nombre",
+      "Actualiza el objeto."
+    ],
+    134: [
+      "Cambia la marca",
+      "Actualiza el objeto."
+    ],
+    135: [
+      "Edit",
+      "Ejecuta el <code>UPDATE</code>."
+    ],
+    137: [
+      "else",
+      "Si no existe."
+    ],
+    139: [
+      "Imprime",
+      "Mensaje de error."
+    ],
+    143: [
+      "Método Delete",
+      "Elimina una cerveza."
+    ],
+    145: [
+      "Console.Clear",
+      "Limpia la pantalla."
+    ],
+    146: [
+      "Show",
+      "Muestra la lista."
+    ],
+    147: [
+      "Título",
+      "Encabezado."
+    ],
+    148: [
+      "Pide el id",
+      ""
+    ],
+    149: [
+      "Comentario",
+      "Evita caerse si no es número."
+    ],
+    150: [
+      "TryParse",
+      "Convierte el id."
+    ],
+    152: [
+      "Imprime",
+      "Mensaje de error."
+    ],
+    153: [
+      "return",
+      "Sale."
+    ],
+    156: [
+      "Get",
+      "Revisa que exista."
+    ],
+    157: [
+      "if",
+      "Solo borra si existe."
+    ],
+    159: [
+      "Delete",
+      "Ejecuta el <code>DELETE</code>."
+    ],
+    161: [
+      "else",
+      "Si no existe."
+    ],
+    163: [
+      "Imprime",
+      "Mensaje de error."
+    ]
+  },
+  "flujo": [
+    "Crea <code>BeerDB</code> con el servidor y la base de datos.",
+    "Muestra el menú y lee la opción (si no es número, repite el menú).",
+    "El <code>switch</code> llama a Show, Add, Edit o Delete, y cada uno usa <code>BeerDB</code> para hablar con SQL Server.",
+    "Repite hasta elegir 5 (Salir). Si no hay conexión, el <code>catch</code> avisa."
+  ],
+  "salida": "-----------Menu----------\n1.- Mostrar\n2.- Agregar\n3.- Editar\n4.- Eliminar\n5.- Salir\nElige una opción:",
+  "salidaNota": "Después de cada opción se vuelve a mostrar el menú. Los datos dependen de lo que haya en la tabla Beer.",
+  "clave": "Una clase base (<code>DB</code>) maneja la conexión, <code>BeerDB</code> hace el CRUD con <b>consultas parametrizadas</b> (<code>@id</code>) y el <code>Program</code> solo muestra el menú y valida lo que escribe el usuario."
+};
+</script>
+<script src="_recursos/anotado.js?v=5"></script>
+</body>
+</html>

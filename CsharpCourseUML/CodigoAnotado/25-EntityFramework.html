@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>25 · EntityFramework – código anotado</title>
+<link rel="stylesheet" href="_recursos/anotado.css?v=3">
+<script src="_recursos/tema.js?v=3"></script>
+</head>
+<body>
+<script type="text/plain" id="codigo" data-fuente="EntityFrameworkSystem\Program.cs">using BD;
+using Microsoft.Data.SqlClient;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Migrations.Operations;
+using System;
+using System.ComponentModel.DataAnnotations;
+using System.Linq;
+
+namespace EntityFrameworkSystem
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            DbContextOptionsBuilder<CsharpDbContext> optionsBuilder =
+                new DbContextOptionsBuilder<CsharpDbContext>();
+            optionsBuilder.UseSqlServer("Server=jac\\SQLEXPRESS;Trusted_Connection=True;");
+
+            bool again = true;
+            int op = 0;
+
+            do
+            {
+                ShowMenu();
+                Console.WriteLine("Elige una opción:");
+                // Corregido: TryParse evita que el programa se caiga si no se escribe un número
+                if (!int.TryParse(Console.ReadLine(), out op))
+                {
+                    Console.WriteLine("La opción debe ser un número.");
+                    continue;
+                }
+
+                switch (op)
+                {
+                    case 1:
+                        Show(optionsBuilder);
+                        break;
+                    case 2:
+                        Add(optionsBuilder);
+                        break;
+                    case 3:
+                        Edit(optionsBuilder);
+                        break;
+                    case 4:
+                        Delete(optionsBuilder);
+                        break;
+                    case 5:
+                        again = false;
+                        break;
+
+                }
+            }while (again);
+        }
+
+        public static void Show(DbContextOptionsBuilder<CsharpDbContext> optionsBuilder)
+        {
+            Console.Clear();
+            Console.WriteLine("Cervezas de la base de datos");
+            using (var Context = new CsharpDbContext(optionsBuilder.Options))
+            {
+                List<Beer> beers = (from b in Context.Beers
+                                     //where b.BrandId == 2
+                                     orderby b.Name
+                                    select b).Include(b=>b.Brand).ToList();
+                foreach (var beer in beers)
+                {
+                    Console.WriteLine($"{beer.Id} {beer.Name} {beer.Brand.Name}");
+                }
+            }
+        }
+
+        public static void Add(DbContextOptionsBuilder<CsharpDbContext> optionsBuilder)
+        {
+            Console.Clear();
+            Console.WriteLine("Agregar nueva cerveza");
+            Console.WriteLine("Escribe el nombre:");
+            string name = Console.ReadLine();
+            Console.WriteLine("Escribe el id de la marca");
+            // Corregido: TryParse evita que el programa se caiga si no se escribe un número
+            if (!int.TryParse(Console.ReadLine(), out int brandId))
+            {
+                Console.WriteLine("El id de la marca debe ser un número.");
+                return;
+            }
+            using (var context = new CsharpDbContext(optionsBuilder.Options))
+            {
+                // Corregido: se valida que la marca exista para evitar el error de llave foránea al guardar
+                if (context.Brands.Find(brandId) == null)
+                {
+                    Console.WriteLine("La marca no existe");
+                    return;
+                }
+                Beer beer = new Beer()
+                {
+                    Name = name,
+                    BrandId = brandId
+                };
+                context.Add(beer);
+                context.SaveChanges();
+            }
+
+        }
+
+        public static void Edit(DbContextOptionsBuilder<CsharpDbContext> optionsBuilder)
+        {
+            Console.Clear();
+            Show(optionsBuilder);
+            Console.WriteLine("Editar ceveza");
+            Console.WriteLine("Escribe el id de tu cerveza a editar");
+            // Corregido: TryParse evita que el programa se caiga si no se escribe un número
+            if (!int.TryParse(Console.ReadLine(), out int id))
+            {
+                Console.WriteLine("El id debe ser un número.");
+                return;
+            }
+            using (var context = new CsharpDbContext(optionsBuilder.Options))
+            {
+                Beer beer = context.Beers.Find(id);
+                if(beer != null)
+                {
+                    Console.WriteLine("Escribe el nombre");
+                    string name = Console.ReadLine();
+                    Console.WriteLine("Escribe el id de la marca");
+                    // Corregido: TryParse evita que el programa se caiga si no se escribe un número
+                    if (!int.TryParse(Console.ReadLine(), out int brandId))
+                    {
+                        Console.WriteLine("El id de la marca debe ser un número.");
+                        return;
+                    }
+                    // Corregido: se valida que la marca exista para evitar el error de llave foránea al guardar
+                    if (context.Brands.Find(brandId) == null)
+                    {
+                        Console.WriteLine("La marca no existe");
+                        return;
+                    }
+                    beer.Name = name;
+                    beer.BrandId = brandId;
+                    context.Entry(beer).State = EntityState.Modified;
+                    context.SaveChanges();
+                }
+                else
+                {
+                    Console.WriteLine("Cerveza no existe");
+                }
+            }
+        }
+
+        public static void Delete(DbContextOptionsBuilder<CsharpDbContext> optionsBuilder)
+        {
+            Console.Clear();
+            Show(optionsBuilder);
+            Console.WriteLine("Eliminar cerveza");
+            Console.WriteLine("Escribe el id de la cerveza a eliminar:");
+            // Corregido: TryParse evita que el programa se caiga si no se escribe un número
+            if (!int.TryParse(Console.ReadLine(), out int id))
+            {
+                Console.WriteLine("El id debe ser un número.");
+                return;
+            }
+
+            using (var context = new CsharpDbContext(optionsBuilder.Options))
+            {
+                Beer beer = context.Beers.Find(id);
+                if (beer != null)
+                {
+                    context.Beers.Remove(beer);
+                    context.SaveChanges();
+                }
+                else
+                {
+                    Console.WriteLine("Cerveza no existe");
+                }
+            }
+
+
+
+        }
+
+        public static void ShowMenu()
+        {
+            Console.WriteLine("\n-----------Menu----------");
+            Console.WriteLine("1.- Mostrar");
+            Console.WriteLine("2.- Agregar");
+            Console.WriteLine("3.- Editar");
+            Console.WriteLine("4.- Eliminar");
+            Console.WriteLine("5.- Salir");
+        }
+    }
+}</script>
+<script>
+window.PAGINA = {
+  "archivo": "25-EntityFramework",
+  "proyecto": "EntityFrameworkSystem",
+  "resumen": "<b>Entity Framework</b> es un ORM: en vez de escribir SQL, se trabaja con objetos (<code>Beer</code>, <code>Brand</code>) y un <code>DbContext</code>. El mismo menú CRUD del tema anterior, pero con <code>Add</code>, <code>Remove</code>, <code>SaveChanges</code> y LINQ. Las clases del modelo (<code>CsharpDbContext</code>, <code>Beer</code>, <code>Brand</code>) están en el proyecto <b>BD</b>, generadas desde la base de datos.",
+  "tipos": [
+    "CsharpDbContext",
+    "Beer",
+    "Brand",
+    "DbContextOptionsBuilder",
+    "EntityState"
+  ],
+  "bloques": [
+    {
+      "de": 1,
+      "a": 10,
+      "color": "archivo",
+      "titulo": "El archivo y el namespace"
+    },
+    {
+      "de": 11,
+      "a": 54,
+      "color": "main",
+      "titulo": "Program y Main: el menú"
+    },
+    {
+      "de": 55,
+      "a": 71,
+      "color": "funcion",
+      "titulo": "Show: mostrar con LINQ"
+    },
+    {
+      "de": 72,
+      "a": 103,
+      "color": "funcion",
+      "titulo": "Add: agregar"
+    },
+    {
+      "de": 104,
+      "a": 147,
+      "color": "funcion",
+      "titulo": "Edit: editar"
+    },
+    {
+      "de": 148,
+      "a": 178,
+      "color": "funcion",
+      "titulo": "Delete: eliminar"
+    },
+    {
+      "de": 179,
+      "a": 189,
+      "color": "funcion",
+      "titulo": "ShowMenu"
+    }
+  ],
+  "notas": {
+    1: [
+      "Directiva using",
+      "Importa el proyecto <b>BD</b> (el modelo de Entity Framework)."
+    ],
+    2: [
+      "Directiva using (sin uso)",
+      "No se usa."
+    ],
+    3: [
+      "Directiva using",
+      "Entity Framework Core: <code>DbContextOptionsBuilder</code>, <code>EntityState</code>, <code>Include</code>."
+    ],
+    4: [
+      "Directiva using (sin uso)",
+      "No se usa."
+    ],
+    5: [
+      "Directiva using",
+      "Importa <code>System</code>."
+    ],
+    6: [
+      "Directiva using (sin uso)",
+      "No se usa."
+    ],
+    7: [
+      "Directiva using",
+      "Para LINQ."
+    ],
+    9: [
+      "Namespace",
+      "Agrupa el código."
+    ],
+    11: [
+      "Declaración de clase",
+      "Define <code>Program</code>."
+    ],
+    13: [
+      "Método Main (punto de entrada)",
+      "Lo primero que ejecuta .NET."
+    ],
+    15: [
+      "optionsBuilder",
+      "Prepara las opciones del contexto."
+    ],
+    16: [
+      "Crea el builder",
+      ""
+    ],
+    17: [
+      "UseSqlServer",
+      "Le dice a EF que use SQL Server con esa cadena de conexión."
+    ],
+    19: [
+      "again",
+      "Mientras sea true, el menú se repite."
+    ],
+    20: [
+      "op",
+      "Opción elegida."
+    ],
+    22: [
+      "do",
+      "Repite el menú."
+    ],
+    24: [
+      "Muestra el menú",
+      ""
+    ],
+    25: [
+      "Pregunta",
+      "Pide la opción."
+    ],
+    26: [
+      "Comentario",
+      "Evita caerse si no es número."
+    ],
+    27: [
+      "TryParse",
+      "Convierte el texto a número; si falla, repite el menú."
+    ],
+    29: [
+      "Imprime",
+      "Mensaje de error."
+    ],
+    30: [
+      "continue",
+      "Vuelve al inicio del ciclo."
+    ],
+    33: [
+      "switch",
+      "Elige la acción."
+    ],
+    35: [
+      "case 1",
+      "Mostrar."
+    ],
+    36: [
+      "Show",
+      ""
+    ],
+    38: [
+      "case 2",
+      "Agregar."
+    ],
+    39: [
+      "Add",
+      ""
+    ],
+    41: [
+      "case 3",
+      "Editar."
+    ],
+    42: [
+      "Edit",
+      ""
+    ],
+    44: [
+      "case 4",
+      "Eliminar."
+    ],
+    45: [
+      "Delete",
+      ""
+    ],
+    47: [
+      "case 5",
+      "Salir."
+    ],
+    48: [
+      "again = false",
+      "Termina el ciclo."
+    ],
+    52: [
+      "while",
+      "Repite mientras again sea true."
+    ],
+    55: [
+      "Método Show",
+      "Muestra las cervezas con su marca."
+    ],
+    57: [
+      "Console.Clear",
+      "Limpia la pantalla."
+    ],
+    58: [
+      "Título",
+      ""
+    ],
+    59: [
+      "using",
+      "Abre el contexto y lo cierra solo al terminar el bloque."
+    ],
+    61: [
+      "Consulta LINQ",
+      "Consulta sobre la tabla Beer (<code>Context.Beers</code>)."
+    ],
+    62: [
+      "Comentario",
+      "Filtro desactivado."
+    ],
+    63: [
+      "orderby",
+      "Ordena por nombre."
+    ],
+    64: [
+      "Include + ToList",
+      "<code>Include(b =&gt; b.Brand)</code> trae también la marca (como un JOIN). <code>ToList()</code> ejecuta la consulta."
+    ],
+    65: [
+      "foreach",
+      "Recorre las cervezas."
+    ],
+    67: [
+      "Imprime",
+      "Id, nombre de la cerveza y nombre de su marca."
+    ],
+    72: [
+      "Método Add",
+      "Agrega una cerveza."
+    ],
+    74: [
+      "Console.Clear",
+      ""
+    ],
+    75: [
+      "Título",
+      ""
+    ],
+    76: [
+      "Pide el nombre",
+      ""
+    ],
+    77: [
+      "name",
+      "Lee el nombre."
+    ],
+    78: [
+      "Pide la marca",
+      ""
+    ],
+    79: [
+      "Comentario",
+      "Evita caerse si no es número."
+    ],
+    80: [
+      "TryParse",
+      "Convierte el id de la marca."
+    ],
+    82: [
+      "Imprime",
+      "Mensaje de error."
+    ],
+    83: [
+      "return",
+      "Sale sin guardar."
+    ],
+    85: [
+      "using",
+      "Abre el contexto."
+    ],
+    87: [
+      "Comentario",
+      "Evita el error de llave foránea."
+    ],
+    88: [
+      "Find",
+      "<code>Find</code> busca por llave primaria; regresa null si la marca no existe."
+    ],
+    90: [
+      "Imprime",
+      "Mensaje de error."
+    ],
+    91: [
+      "return",
+      "Sale."
+    ],
+    93: [
+      "Crea la cerveza",
+      "Un objeto normal; el id lo genera la BD."
+    ],
+    95: [
+      "Name",
+      ""
+    ],
+    96: [
+      "BrandId",
+      "La llave foránea."
+    ],
+    98: [
+      "Add",
+      "Marca el objeto como nuevo (todavía no se guarda)."
+    ],
+    99: [
+      "SaveChanges",
+      "Envía el <code>INSERT</code> a la base de datos."
+    ],
+    104: [
+      "Método Edit",
+      "Edita una cerveza."
+    ],
+    106: [
+      "Console.Clear",
+      ""
+    ],
+    107: [
+      "Show",
+      "Muestra la lista para elegir el id."
+    ],
+    108: [
+      "Título",
+      ""
+    ],
+    109: [
+      "Pide el id",
+      ""
+    ],
+    110: [
+      "Comentario",
+      "Evita caerse si no es número."
+    ],
+    111: [
+      "TryParse",
+      "Convierte el id."
+    ],
+    113: [
+      "Imprime",
+      "Mensaje de error."
+    ],
+    114: [
+      "return",
+      "Sale."
+    ],
+    116: [
+      "using",
+      "Abre el contexto."
+    ],
+    118: [
+      "Find",
+      "Busca la cerveza por id."
+    ],
+    119: [
+      "if",
+      "Solo edita si existe."
+    ],
+    121: [
+      "Pide el nombre",
+      ""
+    ],
+    122: [
+      "name",
+      ""
+    ],
+    123: [
+      "Pide la marca",
+      ""
+    ],
+    124: [
+      "Comentario",
+      "Evita caerse si no es número."
+    ],
+    125: [
+      "TryParse",
+      "Convierte la marca."
+    ],
+    127: [
+      "Imprime",
+      "Mensaje de error."
+    ],
+    128: [
+      "return",
+      "Sale."
+    ],
+    130: [
+      "Comentario",
+      "Evita el error de llave foránea."
+    ],
+    131: [
+      "Find",
+      "Valida que la marca exista."
+    ],
+    133: [
+      "Imprime",
+      "Mensaje de error."
+    ],
+    134: [
+      "return",
+      "Sale."
+    ],
+    136: [
+      "Cambia el nombre",
+      "Se edita el objeto."
+    ],
+    137: [
+      "Cambia la marca",
+      ""
+    ],
+    138: [
+      "EntityState.Modified",
+      "Le avisa a EF que el objeto cambió."
+    ],
+    139: [
+      "SaveChanges",
+      "Envía el <code>UPDATE</code>."
+    ],
+    141: [
+      "else",
+      "Si no existe."
+    ],
+    143: [
+      "Imprime",
+      "Mensaje de error."
+    ],
+    148: [
+      "Método Delete",
+      "Elimina una cerveza."
+    ],
+    150: [
+      "Console.Clear",
+      ""
+    ],
+    151: [
+      "Show",
+      "Muestra la lista."
+    ],
+    152: [
+      "Título",
+      ""
+    ],
+    153: [
+      "Pide el id",
+      ""
+    ],
+    154: [
+      "Comentario",
+      "Evita caerse si no es número."
+    ],
+    155: [
+      "TryParse",
+      "Convierte el id."
+    ],
+    157: [
+      "Imprime",
+      "Mensaje de error."
+    ],
+    158: [
+      "return",
+      "Sale."
+    ],
+    161: [
+      "using",
+      "Abre el contexto."
+    ],
+    163: [
+      "Find",
+      "Busca la cerveza."
+    ],
+    164: [
+      "if",
+      "Solo borra si existe."
+    ],
+    166: [
+      "Remove",
+      "Marca la cerveza para borrarla."
+    ],
+    167: [
+      "SaveChanges",
+      "Envía el <code>DELETE</code>."
+    ],
+    169: [
+      "else",
+      "Si no existe."
+    ],
+    171: [
+      "Imprime",
+      "Mensaje de error."
+    ],
+    179: [
+      "Método ShowMenu",
+      "Imprime las opciones."
+    ],
+    182: [
+      "Opción 1",
+      ""
+    ],
+    183: [
+      "Opción 2",
+      ""
+    ],
+    184: [
+      "Opción 3",
+      ""
+    ],
+    185: [
+      "Opción 4",
+      ""
+    ],
+    186: [
+      "Opción 5",
+      ""
+    ]
+  },
+  "flujo": [
+    "Prepara las opciones de EF con la cadena de conexión.",
+    "Muestra el menú y lee la opción.",
+    "Cada opción abre un <code>CsharpDbContext</code> dentro de un <code>using</code>.",
+    "Agregar, editar y eliminar terminan con <code>SaveChanges()</code>, que es lo que escribe en la base de datos.",
+    "Repite hasta elegir 5 (Salir)."
+  ],
+  "salida": "-----------Menu----------\n1.- Mostrar\n2.- Agregar\n3.- Editar\n4.- Eliminar\n5.- Salir\nElige una opción:",
+  "salidaNota": "Después de cada opción se vuelve a mostrar el menú. Al mostrar, cada línea es: id, nombre de la cerveza y marca.",
+  "clave": "Con <b>Entity Framework</b> no se escribe SQL: se cambian objetos y <code>SaveChanges()</code> guarda. Las consultas se hacen con LINQ y <code>Include</code> trae los datos relacionados."
+};
+</script>
+<script src="_recursos/anotado.js?v=5"></script>
+</body>
+</html>

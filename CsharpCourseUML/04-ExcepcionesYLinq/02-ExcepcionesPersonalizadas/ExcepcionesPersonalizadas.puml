@@ -1,0 +1,60 @@
+@startuml ExcepcionesPersonalizadas
+' Diagrama de clases del proyecto ExcepcionesPersonalizadas (curso C# de Héctor de León)
+' Fuente: D:\Archivos\HdeLeon\CsharpCourse\ExcepcionesPersonalizadas\Program.cs
+
+title Excepciones personalizadas: heredar de Exception
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam noteBackgroundColor #FFFDE7
+skinparam noteBorderColor #C9B458
+hide empty members
+
+class Exception <<System>> {
+    + Message : string
+}
+
+class InvalidBeerException {
+    + InvalidBeerException()
+}
+
+class Beer {
+    + Name : string
+    + Brand : string
+    + ToString() : string
+}
+
+class Program {
+    {static} + Main(args : string[]) : void
+}
+
+Exception <|-- InvalidBeerException
+Program ..> Beer : crea
+Beer ..> InvalidBeerException : lanza (throw)
+Program ..> InvalidBeerException : atrapa (catch)
+
+note right of InvalidBeerException
+  **Excepción propia**
+  <code>
+  public InvalidBeerException() :
+      base("La cerveza no tiene marca...")
+  </code>
+  El mensaje se manda al constructor base.
+end note
+
+note bottom of Beer
+  **ToString sobreescrito**
+  <code>
+  if (Name == null || Brand == null)
+      throw new InvalidBeerException();
+  </code>
+  En el ejemplo la Brand está comentada,
+  así que se lanza la excepción.
+end note
+
+note left of Program
+  **catch específico primero**
+  catch (InvalidBeerException) → mensaje propio
+  catch (Exception) → cualquier otra
+end note
+@enduml

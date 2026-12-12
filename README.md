@@ -14,9 +14,9 @@
 
 [![Ver el código anotado en línea](https://img.shields.io/badge/📝_Ver_el_código_anotado_en_línea-1565C0?style=for-the-badge)](https://pepecantu.github.io/curso-csharp/CsharpCourseUML/CodigoAnotado/)
 
-![Temas](https://img.shields.io/badge/temas-19-blue?style=flat-square)
-![Capítulos](https://img.shields.io/badge/capítulos-3-blueviolet?style=flat-square)
-![Estado](https://img.shields.io/badge/estado-en_curso-orange?style=flat-square)
+![Temas](https://img.shields.io/badge/temas-26-blue?style=flat-square)
+![Capítulos](https://img.shields.io/badge/capítulos-6-blueviolet?style=flat-square)
+![Estado](https://img.shields.io/badge/estado-terminado-brightgreen?style=flat-square)
 
 </div>
 
@@ -29,6 +29,9 @@
 - [📘 Capítulo 1 · Introducción a C#](#-capítulo-1--introducción-a-c)
 - [🧱 Capítulo 2 · Programación orientada a objetos](#-capítulo-2--programación-orientada-a-objetos)
 - [🗃️ Capítulo 3 · JSON y colecciones](#️-capítulo-3--json-y-colecciones)
+- [📚 Capítulo 4 · Excepciones y LINQ](#-capítulo-4--excepciones-y-linq)
+- [🗄️ Capítulo 5 · Base de datos y Entity Framework](#-capítulo-5--base-de-datos-y-entity-framework)
+- [λ Capítulo 6 · Programación funcional](#-capítulo-6--programación-funcional)
 - [🖼️ Galería de diagramas](#️-galería-de-diagramas)
 - [▶️ Cómo ejecutarlo](#️-cómo-ejecutarlo)
 - [🛠️ Herramientas](#️-herramientas)
@@ -47,6 +50,9 @@
     ├── 01-IntroduccionCSharp/  → Diagramas UML (.puml) de cada tema
     ├── 02-POO/                 → Diagramas UML (.puml) de cada tema
     ├── 03-JsonYColecciones/    → Diagramas UML (.puml) de cada tema
+    ├── 04-ExcepcionesYLinq/    → Diagramas UML (.puml) de cada tema
+    ├── 05-BaseDeDatos/         → Diagramas UML (.puml) de cada tema
+    ├── 06-ProgramacionFuncional/ → Diagramas UML (.puml) de cada tema
     ├── 📝 CodigoAnotado/       → Una página HTML por tema, explicada línea por línea
     └── 🖼️ out/                 → Imágenes PNG de los diagramas
 ```
@@ -111,6 +117,34 @@ Cada tema tiene **tres formas de verlo**:
 | 17 | 🧰 Métodos comunes de List | [`.cs`](CsharpCourse/LISTCommonMethods/Program.cs) | [`.puml`](CsharpCourseUML/03-JsonYColecciones/04-ListMetodos/ListMetodos.puml) | [`.png`](CsharpCourseUML/out/ListMetodos.png) | [🌐 Ver](https://pepecantu.github.io/curso-csharp/CsharpCourseUML/CodigoAnotado/17-ListMetodos.html) |
 | 18 | 👻 Tipos anónimos | [`.cs`](CsharpCourse/TiposAnonimos/Program.cs) | [`.puml`](CsharpCourseUML/03-JsonYColecciones/05-TiposAnonimos/TiposAnonimos.puml) | [`.png`](CsharpCourseUML/out/TiposAnonimos.png) | [🌐 Ver](https://pepecantu.github.io/curso-csharp/CsharpCourseUML/CodigoAnotado/18-TiposAnonimos.html) |
 | 19 | 🧩 Tuplas | [`.cs`](CsharpCourse/Tuplas/Program.cs) | [`.puml`](CsharpCourseUML/03-JsonYColecciones/06-Tuplas/Tuplas.puml) | [`.png`](CsharpCourseUML/out/Tuplas.png) | [🌐 Ver](https://pepecantu.github.io/curso-csharp/CsharpCourseUML/CodigoAnotado/19-Tuplas.html) |
+
+---
+
+## 📚 Capítulo 4 · Excepciones y LINQ
+
+| # | Tema | 💻 Código | 📐 UML | 🖼️ Diagrama | 📝 Anotado |
+|:-:|---|:-:|:-:|:-:|:-:|
+| 20 | 🛡️ Excepciones: try, catch y finally | [`.cs`](CsharpCourse/Excepciones/Program.cs) | [`.puml`](CsharpCourseUML/04-ExcepcionesYLinq/01-Excepciones/Excepciones.puml) | [`.png`](CsharpCourseUML/out/Excepciones.png) | [🌐 Ver](https://pepecantu.github.io/curso-csharp/CsharpCourseUML/CodigoAnotado/20-Excepciones.html) |
+| 21 | 🧯 Excepciones personalizadas | [`.cs`](CsharpCourse/ExcepcionesPersonalizadas/Program.cs) | [`.puml`](CsharpCourseUML/04-ExcepcionesYLinq/02-ExcepcionesPersonalizadas/ExcepcionesPersonalizadas.puml) | [`.png`](CsharpCourseUML/out/ExcepcionesPersonalizadas.png) | [🌐 Ver](https://pepecantu.github.io/curso-csharp/CsharpCourseUML/CodigoAnotado/21-ExcepcionesPersonalizadas.html) |
+| 22 | 🔎 LINQ | [`.cs`](CsharpCourse/LINQ/Program.cs) | [`.puml`](CsharpCourseUML/04-ExcepcionesYLinq/03-Linq/Linq.puml) | [`.png`](CsharpCourseUML/out/Linq.png) | [🌐 Ver](https://pepecantu.github.io/curso-csharp/CsharpCourseUML/CodigoAnotado/22-Linq.html) |
+| 23 | 🔗 LINQ Join | [`.cs`](CsharpCourse/LINQ_Join/Program.cs) | [`.puml`](CsharpCourseUML/04-ExcepcionesYLinq/04-LinqJoin/LinqJoin.puml) | [`.png`](CsharpCourseUML/out/LinqJoin.png) | [🌐 Ver](https://pepecantu.github.io/curso-csharp/CsharpCourseUML/CodigoAnotado/23-LinqJoin.html) |
+
+---
+
+## 🗄️ Capítulo 5 · Base de datos y Entity Framework
+
+| # | Tema | 💻 Código | 📐 UML | 🖼️ Diagrama | 📝 Anotado |
+|:-:|---|:-:|:-:|:-:|:-:|
+| 24 | 🛢️ Base de datos con ADO.NET | [`.cs`](CsharpCourse/BaseDeDatos/Program.cs) | [`.puml`](CsharpCourseUML/05-BaseDeDatos/01-BaseDeDatos/BaseDeDatos.puml) | [`.png`](CsharpCourseUML/out/BaseDeDatos.png) | [🌐 Ver](https://pepecantu.github.io/curso-csharp/CsharpCourseUML/CodigoAnotado/24-BaseDeDatos.html) |
+| 25 | 🧬 Entity Framework | [`.cs`](CsharpCourse/EntityFrameworkSystem/Program.cs) | [`.puml`](CsharpCourseUML/05-BaseDeDatos/02-EntityFramework/EntityFramework.puml) | [`.png`](CsharpCourseUML/out/EntityFramework.png) | [🌐 Ver](https://pepecantu.github.io/curso-csharp/CsharpCourseUML/CodigoAnotado/25-EntityFramework.html) |
+
+---
+
+## λ Capítulo 6 · Programación funcional
+
+| # | Tema | 💻 Código | 📐 UML | 🖼️ Diagrama | 📝 Anotado |
+|:-:|---|:-:|:-:|:-:|:-:|
+| 26 | λ Delegados, Action, Func, Predicate y lambdas | [`.cs`](CsharpCourse/FunctionalProgramming/Program.cs) | [`.puml`](CsharpCourseUML/06-ProgramacionFuncional/01-ProgramacionFuncional/ProgramacionFuncional.puml) | [`.png`](CsharpCourseUML/out/ProgramacionFuncional.png) | [🌐 Ver](https://pepecantu.github.io/curso-csharp/CsharpCourseUML/CodigoAnotado/26-ProgramacionFuncional.html) |
 
 ---
 
@@ -220,6 +254,50 @@ Haz clic en un tema para ver su diagrama UML.
 <summary>🧩 <b>19 · Tuplas</b></summary>
 <br>
 <p align="center"><img src="CsharpCourseUML/out/Tuplas.png" alt="Diagrama UML: Tuplas" width="760"></p>
+</details>
+
+**📚 Capítulo 4 · Excepciones y LINQ**
+
+<details>
+<summary>🛡️ <b>20 · Excepciones: try, catch y finally</b></summary>
+<br>
+<p align="center"><img src="CsharpCourseUML/out/Excepciones.png" alt="Diagrama UML: Excepciones: try, catch y finally" width="760"></p>
+</details>
+<details>
+<summary>🧯 <b>21 · Excepciones personalizadas</b></summary>
+<br>
+<p align="center"><img src="CsharpCourseUML/out/ExcepcionesPersonalizadas.png" alt="Diagrama UML: Excepciones personalizadas" width="760"></p>
+</details>
+<details>
+<summary>🔎 <b>22 · LINQ</b></summary>
+<br>
+<p align="center"><img src="CsharpCourseUML/out/Linq.png" alt="Diagrama UML: LINQ" width="760"></p>
+</details>
+<details>
+<summary>🔗 <b>23 · LINQ Join</b></summary>
+<br>
+<p align="center"><img src="CsharpCourseUML/out/LinqJoin.png" alt="Diagrama UML: LINQ Join" width="760"></p>
+</details>
+
+**🗄️ Capítulo 5 · Base de datos y Entity Framework**
+
+<details>
+<summary>🛢️ <b>24 · Base de datos con ADO.NET</b></summary>
+<br>
+<p align="center"><img src="CsharpCourseUML/out/BaseDeDatos.png" alt="Diagrama UML: Base de datos con ADO.NET" width="760"></p>
+</details>
+<details>
+<summary>🧬 <b>25 · Entity Framework</b></summary>
+<br>
+<p align="center"><img src="CsharpCourseUML/out/EntityFramework.png" alt="Diagrama UML: Entity Framework" width="760"></p>
+</details>
+
+**λ Capítulo 6 · Programación funcional**
+
+<details>
+<summary>λ <b>26 · Delegados, Action, Func, Predicate y lambdas</b></summary>
+<br>
+<p align="center"><img src="CsharpCourseUML/out/ProgramacionFuncional.png" alt="Diagrama UML: Delegados, Action, Func, Predicate y lambdas" width="760"></p>
 </details>
 
 ---

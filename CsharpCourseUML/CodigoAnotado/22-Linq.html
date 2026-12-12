@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>22 · Linq – código anotado</title>
+<link rel="stylesheet" href="_recursos/anotado.css?v=3">
+<script src="_recursos/tema.js?v=3"></script>
+</head>
+<body>
+<script type="text/plain" id="codigo" data-fuente="LINQ\Program.cs">using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Security.Cryptography;
+
+
+// LINQ es una forma de programar declarariva: Permite trabajar con colecciones: Arreglos, Lista de objetos, BD's, .xml, etc como si se tratara de SQL
+namespace LINQ
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            List<Beer> beers = new List<Beer>()
+            {
+                new Beer()
+                {
+                  Name = "Corona", Country = "México"
+                },
+                new Beer()
+                {
+                    Name = "Delirium", Country = "Bélgica"
+                },
+                new Beer()
+                {
+                    Name = "Erdinger", Country = "Alemania"
+                }
+            };
+                // Recorriedo las cervezas
+
+                foreach (var beer in beers)
+                Console.WriteLine(beer);
+
+            Console.WriteLine("---------------------");
+
+            // Select: Hace la selección de ciertos o todos los elementos de nuestra lista
+            // Seleccionando todos los elementos
+            var beersName = from b in beers
+                            select new
+                            {
+                                Name = b.Name,
+                                Letters = b.Name.Length,
+                                Fixed = 1
+                            };
+            foreach(var beer in beersName)
+                Console.WriteLine($"{beer.Name} {beer.Letters} {beer.Fixed}");
+
+            Console.WriteLine("---------------------");
+
+            // Selecionando´por name
+            var beersNameReal = from b in beersName
+                                select new
+                                {
+                                    Name = b.Name,
+                                };
+            foreach(var beer in beersNameReal)
+                Console.WriteLine(beer.Name);
+
+            Console.WriteLine("---------------------");
+
+            // Seleccionando por Coutry con where y or
+            var beersMéxico = from b in beers
+                              where b.Country == "México"
+                              || b.Country == "Alemania"
+                              select b;
+            foreach(var beer in beersMéxico)
+                Console.WriteLine(beer);
+
+            Console.WriteLine("---------------------");
+
+            // seleccionando por orderby en forma ascendente
+            var beersOrders = from b in beers
+                             orderby b.Country  ascending                           
+                             select b;
+            foreach (var beer in beersOrders)
+                Console.WriteLine(beer);
+        }
+    }
+
+    public class Beer
+    {
+        public string Name { get; set; }
+        public string Country { get; set; }
+            
+        // Se sobreescribe para ponerle un formato de retorno
+        public override string ToString()
+        {
+            return $"Nombre: {Name} País: {Country}";
+        }
+    }   
+}
+</script>
+<script>
+window.PAGINA = {
+  "archivo": "22-Linq",
+  "proyecto": "LINQ",
+  "resumen": "<b>LINQ</b> permite consultar colecciones (listas, arreglos, BD, XML) con una sintaxis parecida a SQL: <code>from</code>, <code>where</code>, <code>orderby</code> y <code>select</code>.",
+  "bloques": [
+    {
+      "de": 1,
+      "a": 9,
+      "color": "archivo",
+      "titulo": "El archivo y el namespace"
+    },
+    {
+      "de": 10,
+      "a": 13,
+      "color": "main",
+      "titulo": "Program y Main"
+    },
+    {
+      "de": 14,
+      "a": 28,
+      "color": "main",
+      "titulo": "La lista de cervezas"
+    },
+    {
+      "de": 29,
+      "a": 35,
+      "color": "main",
+      "titulo": "Recorrer la lista"
+    },
+    {
+      "de": 36,
+      "a": 49,
+      "color": "main",
+      "titulo": "select: elegir qué columnas"
+    },
+    {
+      "de": 50,
+      "a": 60,
+      "color": "main",
+      "titulo": "select sobre otra consulta"
+    },
+    {
+      "de": 61,
+      "a": 70,
+      "color": "main",
+      "titulo": "where: filtrar"
+    },
+    {
+      "de": 71,
+      "a": 79,
+      "color": "main",
+      "titulo": "orderby: ordenar"
+    },
+    {
+      "de": 80,
+      "a": 91,
+      "color": "clase",
+      "titulo": "La clase Beer"
+    }
+  ],
+  "notas": {
+    1: [
+      "Directiva using",
+      "Importa <code>System</code>."
+    ],
+    2: [
+      "Directiva using",
+      "Para <code>List&lt;T&gt;</code>."
+    ],
+    3: [
+      "Directiva using",
+      "Habilita LINQ."
+    ],
+    4: [
+      "Directiva using (sin uso)",
+      "Agregada automáticamente; no se usa."
+    ],
+    7: [
+      "Comentario",
+      "LINQ trabaja con colecciones como si fueran SQL."
+    ],
+    8: [
+      "Namespace",
+      "Agrupa el código."
+    ],
+    10: [
+      "Declaración de clase",
+      "Define <code>Program</code>."
+    ],
+    12: [
+      "Método Main (punto de entrada)",
+      "Lo primero que ejecuta .NET."
+    ],
+    14: [
+      "Lista de Beer",
+      "Crea la lista con tres cervezas."
+    ],
+    18: [
+      "Corona",
+      "Corona · México."
+    ],
+    22: [
+      "Delirium",
+      "Delirium · Bélgica."
+    ],
+    26: [
+      "Erdinger",
+      "Erdinger · Alemania."
+    ],
+    31: [
+      "foreach",
+      "Recorre la lista; imprime cada cerveza con su <code>ToString()</code>."
+    ],
+    38: [
+      "Consulta con select",
+      "<code>from b in beers select new {...}</code> crea objetos nuevos (tipo anónimo)."
+    ],
+    41: [
+      "Name",
+      "Copia el nombre."
+    ],
+    42: [
+      "Letters",
+      "Calcula cuántas letras tiene el nombre."
+    ],
+    43: [
+      "Fixed",
+      "Un valor fijo para todos."
+    ],
+    45: [
+      "foreach",
+      "Imprime nombre, letras y fijo."
+    ],
+    51: [
+      "Segunda consulta",
+      "Parte de la consulta anterior y deja solo el nombre."
+    ],
+    56: [
+      "foreach",
+      "Imprime solo el nombre."
+    ],
+    62: [
+      "where con ||",
+      "Filtra con condiciones. <code>||</code> significa “o”."
+    ],
+    63: [
+      "where",
+      "Solo los de México o Alemania."
+    ],
+    64: [
+      "Segunda condición",
+      "O los de Alemania."
+    ],
+    65: [
+      "select b",
+      "Regresa la cerveza completa."
+    ],
+    66: [
+      "foreach",
+      "Imprime Corona y Erdinger."
+    ],
+    72: [
+      "Consulta con orderby",
+      "Ordena el resultado."
+    ],
+    73: [
+      "orderby",
+      "<code>ascending</code> = de la A a la Z (es el valor por defecto)."
+    ],
+    75: [
+      "foreach",
+      "Imprime ordenadas por país: Alemania, Bélgica, México."
+    ],
+    80: [
+      "Declaración de clase",
+      "Define <code>Beer</code>."
+    ],
+    82: [
+      "Propiedad Name",
+      "Nombre de la cerveza."
+    ],
+    83: [
+      "Propiedad Country",
+      "País de origen."
+    ],
+    85: [
+      "Comentario",
+      "Da formato al texto."
+    ],
+    86: [
+      "ToString sobreescrito",
+      "Cómo se imprime una <code>Beer</code>."
+    ],
+    88: [
+      "Regresa el texto",
+      "Ej.: <b>Nombre: Corona País: México</b>."
+    ]
+  },
+  "flujo": [
+    "Crea la lista de tres cervezas e imprime cada una.",
+    "Consulta con <code>select</code>: arma objetos con nombre, letras y un valor fijo.",
+    "Segunda consulta que se queda solo con el nombre.",
+    "Consulta con <code>where</code>: solo México o Alemania.",
+    "Consulta con <code>orderby</code>: ordena por país."
+  ],
+  "salida": "Nombre: Corona País: México\nNombre: Delirium País: Bélgica\nNombre: Erdinger País: Alemania\n---------------------\nCorona 6 1\nDelirium 8 1\nErdinger 8 1\n---------------------\nCorona\nDelirium\nErdinger\n---------------------\nNombre: Corona País: México\nNombre: Erdinger País: Alemania\n---------------------\nNombre: Erdinger País: Alemania\nNombre: Delirium País: Bélgica\nNombre: Corona País: México",
+  "clave": "<b>LINQ</b> consulta colecciones con <code>from … where … orderby … select</code>, igual que SQL pero dentro de C#."
+};
+</script>
+<script src="_recursos/anotado.js?v=5"></script>
+</body>
+</html>

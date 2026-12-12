@@ -1,0 +1,90 @@
+@startuml ProgramacionFuncional
+' Diagrama de clases del proyecto FunctionalProgramming (curso C# de Héctor de León)
+' Fuente: D:\Archivos\HdeLeon\CsharpCourse\FunctionalProgramming\Program.cs
+
+title Programación funcional: delegados, Action, Func, Predicate y lambdas
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam noteBackgroundColor #FFFDE7
+skinparam noteBorderColor #C9B458
+hide empty members
+
+class Functions {
+    {static} + Sum(x : int, y : int) : int
+    {static} + Mul(num1 : int, num2 : int) : int
+    {static} + ConsoleShow(m : string) : void
+    {static} + Some(name, lastName, fn : Show) : void
+    {static} + SomeAction(name, lastName, fn : Action<string>) : void
+}
+
+class "Operation" as Operation <<delegate>> {
+    (a : int, b : int) : int
+}
+
+class "Show" as Show <<delegate>> {
+    (message : string) : void
+}
+
+class "Show2" as Show2 <<delegate>> {
+    (message, message2 : string) : void
+}
+
+class "Action<T>" as Action <<System>> {
+    (T...) : void
+}
+
+class "Func<TResult>" as Func <<System>> {
+    (...) : TResult
+}
+
+class "Predicate<T>" as Predicate <<System>> {
+    (T) : bool
+}
+
+Operation <.. Functions : Sum, Mul
+Show <.. Functions : ConsoleShow
+Functions ..> Show : parámetro
+Functions ..> Action : parámetro
+Show -[hidden]right-> Show2
+Action -[hidden]right-> Func
+Func -[hidden]right-> Predicate
+
+note right of Operation
+  **Delegado** = variable que guarda un método.
+  <code>
+  Operation mySum = Functions.Sum;
+  mySum = Functions.Mul;   // cambia el método
+  </code>
+end note
+
+note bottom of Show
+  **Multicast**: un delegado puede tener varios métodos.
+  <code>
+  Show cw = Console.WriteLine;
+  cw += Functions.ConsoleShow;
+  </code>
+end note
+
+note bottom of Action
+  **Action**: no regresa valor.
+  <code>
+  Action<string, string> m2 = (a, b) => Console.WriteLine(a + b);
+  </code>
+end note
+
+note bottom of Func
+  **Func**: el último tipo es lo que regresa.
+  <code>
+  Func<int, int> random = (limit) => new Random().Next(0, limit);
+  </code>
+end note
+
+note bottom of Predicate
+  **Predicate**: regresa bool, sirve para filtrar.
+  <code>
+  words.FindAll(hasSpaceOrA);
+  words.FindAll(w => !hasSpaceOrA(w));
+  </code>
+end note
+@enduml

@@ -1,0 +1,80 @@
+@startuml BaseDeDatos
+' Diagrama de clases del proyecto BaseDeDatos, ADO.NET (curso C# de Héctor de León)
+' Fuente: D:\Archivos\HdeLeon\CsharpCourse\BaseDeDatos\*.cs
+
+title Base de datos con ADO.NET: DB, BeerDB y consultas con parámetros
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam noteBackgroundColor #FFFDE7
+skinparam noteBorderColor #C9B458
+hide empty members
+
+abstract class DB {
+    - _connectionstring : string
+    # _connection : SqlConnection
+    + DB(server : string, db : string)
+    + Connect() : void
+    + Close() : void
+}
+
+class BeerDB {
+    + BeerDB(server : string, db : string)
+    + GetAll() : List<Beer>
+    + Get(id : int) : Beer
+    + BrandExists(brandId : int) : bool
+    + Add(beer : Beer) : void
+    + Edit(beer : Beer) : void
+    + Delete(id : int) : void
+}
+
+class Beer {
+    + Id : int
+    + Name : string
+    + BrandId : int
+    + Beer(id, name, brandId)
+    + Beer(name, brandId)
+}
+
+class Program {
+    {static} + Main(args : string[]) : void
+    {static} + ShowMenu() : void
+    {static} + Show(beerDB) : void
+    {static} + Add(beerDB) : void
+    {static} + Edit(beerDB) : void
+    {static} + Delete(beerDB) : void
+}
+
+class SqlConnection <<Microsoft.Data.SqlClient>>
+class SqlCommand <<Microsoft.Data.SqlClient>>
+
+DB <|-- BeerDB
+DB o-- SqlConnection
+BeerDB ..> SqlCommand : usa
+BeerDB ..> Beer : crea / recibe
+Program ..> BeerDB : usa
+
+note right of DB
+  **Clase base abstracta**
+  Arma la cadena de conexión y
+  abre (Connect) / cierra (Close) la conexión.
+end note
+
+note bottom of BeerDB
+  **Consulta con parámetros**
+  <code>
+  "SELECT Id, Name, BrandId FROM BEER WHERE id = @id"
+  command.Parameters.AddWithValue("@id", id);
+  </code>
+  Evita la inyección SQL.
+  Patrón: Connect → SqlCommand → ExecuteReader/NonQuery → Close.
+end note
+
+note left of Program
+  **Menú CRUD**
+  1 Mostrar · 2 Agregar · 3 Editar
+  4 Eliminar · 5 Salir
+  int.TryParse valida números y
+  BrandExists valida la llave foránea.
+end note
+@enduml

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>23 · LinqJoin – código anotado</title>
+<link rel="stylesheet" href="_recursos/anotado.css?v=3">
+<script src="_recursos/tema.js?v=3"></script>
+</head>
+<body>
+<script type="text/plain" id="codigo" data-fuente="LINQ_Join\Program.cs">using System;
+using System.Security.Cryptography.X509Certificates;
+using System.Collections.Generic;
+
+
+//LIN!_Join es para unir 2 colecciones de información Data, tablas, Arreglos, etc es como el INNER JOIN de SQL
+namespace LINQ_Join
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            var beers = new List<Beer>()
+            {
+                new Beer()
+                {
+                     Name = "Corona", Country = "México"
+                },
+                new Beer()
+                {
+                     Name = "Delirium", Country = "Bélgica"
+                },
+                new Beer()
+                {
+                     Name = "Erdinger", Country = "Alemania"
+                },
+                new Beer()
+                {
+                     Name = "Minerva", Country = "México"
+                }
+            };
+
+            var countries = new List<Country>()
+            {
+                new Country
+                {
+                    Name = "México", Continent = "América"
+                },
+                new Country
+                {
+                    Name = "Bélgica", Continent = "Europa"
+                },
+                new Country
+                {
+                    Name = "Alemania", Continent = "Europa"
+                }
+            };
+
+            var beersWithContinent = from beer in beers
+                                    join country in countries
+                                    on beer.Country equals country.Name
+                                    select new
+                                    {
+                                        Name = beer.Name,
+                                        Country = beer.Country,
+                                        Continent = country.Continent
+                                    };
+            foreach (var beer in beersWithContinent)
+            {
+                Console.WriteLine($"{beer.Name} {beer.Country} {beer.Continent}");
+            }
+        }
+
+/* Vamos a tener  dos clases Beer y Country con sus listas para unirlas con el ptarón común* que las relaciona Por ejemplo:
+   En la clase Beer tenemos  un Country y en la clase Country tenemos un Nombre por estos campos se hará la unión
+   por medio de linq*/
+
+    }
+    public class Beer
+    {
+        public string Name { get; set; }
+
+        public string Country { get; set; }
+    }
+
+    public class Country
+    {
+        public string Name { get; set; }
+
+        public string Continent { get; set; }
+    }
+
+}
+</script>
+<script>
+window.PAGINA = {
+  "archivo": "23-LinqJoin",
+  "proyecto": "LINQ_Join",
+  "resumen": "<code>join</code> en LINQ une dos colecciones por un campo en común, igual que el <b>INNER JOIN</b> de SQL. Aquí se une cada cerveza con su país para saber el continente.",
+  "tipos": [
+    "Country"
+  ],
+  "bloques": [
+    {
+      "de": 1,
+      "a": 8,
+      "color": "archivo",
+      "titulo": "El archivo y el namespace"
+    },
+    {
+      "de": 9,
+      "a": 12,
+      "color": "main",
+      "titulo": "Program y Main"
+    },
+    {
+      "de": 13,
+      "a": 32,
+      "color": "main",
+      "titulo": "La lista de cervezas"
+    },
+    {
+      "de": 33,
+      "a": 48,
+      "color": "main",
+      "titulo": "La lista de países"
+    },
+    {
+      "de": 49,
+      "a": 63,
+      "color": "main",
+      "titulo": "El join"
+    },
+    {
+      "de": 64,
+      "a": 68,
+      "color": "archivo",
+      "titulo": "Comentario de explicación"
+    },
+    {
+      "de": 69,
+      "a": 75,
+      "color": "clase",
+      "titulo": "La clase Beer"
+    },
+    {
+      "de": 76,
+      "a": 83,
+      "color": "base",
+      "titulo": "La clase Country"
+    }
+  ],
+  "notas": {
+    1: [
+      "Directiva using",
+      "Importa <code>System</code>."
+    ],
+    2: [
+      "Directiva using (sin uso)",
+      "Agregada automáticamente; no se usa."
+    ],
+    3: [
+      "Directiva using",
+      "Para <code>List&lt;T&gt;</code>."
+    ],
+    6: [
+      "Comentario",
+      "El join une dos colecciones, como un INNER JOIN."
+    ],
+    7: [
+      "Namespace",
+      "Agrupa el código."
+    ],
+    9: [
+      "Declaración de clase",
+      "Define <code>Program</code>."
+    ],
+    11: [
+      "Método Main (punto de entrada)",
+      "Lo primero que ejecuta .NET."
+    ],
+    13: [
+      "Lista de Beer",
+      "Cuatro cervezas con su país."
+    ],
+    29: [
+      "Minerva",
+      "Otra cerveza de México: saldrá dos veces México en el resultado."
+    ],
+    33: [
+      "Lista de Country",
+      "Tres países con su continente."
+    ],
+    37: [
+      "México",
+      "Continente América."
+    ],
+    41: [
+      "Bélgica",
+      "Continente Europa."
+    ],
+    45: [
+      "Alemania",
+      "Continente Europa."
+    ],
+    49: [
+      "Consulta con join",
+      "Une las dos listas."
+    ],
+    50: [
+      "join",
+      "La segunda colección que se une."
+    ],
+    51: [
+      "on … equals",
+      "El campo en común. En LINQ se usa <code>equals</code>, no <code>==</code>."
+    ],
+    52: [
+      "select",
+      "Arma el resultado con datos de las dos listas."
+    ],
+    56: [
+      "Continent",
+      "Dato que viene de <code>Country</code>."
+    ],
+    58: [
+      "foreach",
+      "Recorre el resultado del join."
+    ],
+    60: [
+      "Imprime",
+      "Nombre, país y continente."
+    ],
+    64: [
+      "Comentario de bloque",
+      "Explica el patrón común que une las listas."
+    ],
+    69: [
+      "Declaración de clase",
+      "Define <code>Beer</code>."
+    ],
+    71: [
+      "Propiedad Name",
+      "Nombre de la cerveza."
+    ],
+    73: [
+      "Propiedad Country",
+      "Se compara con <code>Country.Name</code>."
+    ],
+    76: [
+      "Declaración de clase",
+      "Define <code>Country</code>."
+    ],
+    78: [
+      "Propiedad Name",
+      "Nombre del país."
+    ],
+    80: [
+      "Propiedad Continent",
+      "Continente del país."
+    ]
+  },
+  "flujo": [
+    "Crea la lista de cervezas y la lista de países.",
+    "El <code>join</code> relaciona <code>beer.Country</code> con <code>country.Name</code>.",
+    "Por cada pareja, <code>select</code> arma un objeto con nombre, país y continente.",
+    "El <code>foreach</code> imprime cada resultado."
+  ],
+  "salida": "Corona México América\nDelirium Bélgica Europa\nErdinger Alemania Europa\nMinerva México América",
+  "clave": "<code>join … on a equals b</code> une dos colecciones por un campo en común: es el <b>INNER JOIN</b> de SQL escrito en C#."
+};
+</script>
+<script src="_recursos/anotado.js?v=5"></script>
+</body>
+</html>

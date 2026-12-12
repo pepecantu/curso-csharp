@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>26 · ProgramacionFuncional – código anotado</title>
+<link rel="stylesheet" href="_recursos/anotado.css?v=3">
+<script src="_recursos/tema.js?v=3"></script>
+</head>
+<body>
+<script type="text/plain" id="codigo" data-fuente="FunctionalProgramming\Program.cs">using System.Threading.Channels;
+
+Operation mySum = Functions.Sum;
+
+Console.WriteLine(mySum(2, 3));
+mySum = Functions.Mul;
+Console.WriteLine(  mySum(2,3));
+
+Console.WriteLine("\n-------------------------\n");
+
+Show cw = Console.WriteLine;cw += Functions.ConsoleShow;
+cw("Hola Mundo");
+
+Console.WriteLine("\n-------------------------\n");
+
+Functions.Some("Juan", "Guevara", cw);
+
+#region Action
+Console.WriteLine("\n-------------------------\n");
+
+string hi = "Hola";
+Action<string> ShowMessage = Console.WriteLine;
+Action<String, string> showMessage2 = (a, b) => 
+{
+    Console.WriteLine($" {hi} {a} {b}");    
+};
+
+Action<string, string, string> showMessage3 = (a, b, c) => Console.WriteLine( $" {hi} {a} {b} {c}" );
+
+showMessage2("José A.", "Cantú M");
+showMessage3("José A.", "Cantú M.", "Deeloper");
+
+Console.WriteLine("\n-------------------------\n");
+
+Functions.SomeAction("José A.", "Cantú M.", (a) =>
+    {
+    Console.WriteLine("soy una expresión lamdba " + a);
+    });
+Console.WriteLine("\n-------------------------\n");
+
+
+Functions.SomeAction("José A", "Cantú M", ShowMessage);
+
+#endregion
+
+#region Func
+
+Func<int> numberRandom = () => new Random().Next(0, 100);
+Func<int,int> numberRandomLimit = (limit) => new Random().Next(0, limit);
+
+Console.WriteLine(numberRandom());
+Console.WriteLine(numberRandomLimit(10000));
+
+#endregion
+
+#region Predicate
+
+Console.WriteLine("\n-------------------------\n");
+
+Predicate<string> hasSpaceOrA = (word) => word.Contains(" ") || word.ToUpper().Contains("A");
+Console.WriteLine(hasSpaceOrA("beer"));
+Console.WriteLine(hasSpaceOrA("Pa ti to"));
+
+Console.WriteLine("\n-------------------------\n");
+
+var words = new List<string>()
+{
+    "beer",
+    "patito",
+    "sandia",
+    "hola mundo",
+    "c#"
+};
+var wordsNew = words.FindAll(hasSpaceOrA);
+foreach (var w in wordsNew) Console.WriteLine(w);
+
+Console.WriteLine("\n-------------------------\n");
+
+var wordsNew2 = words.FindAll(w => !hasSpaceOrA(w) );
+foreach (var w in wordsNew2) Console.WriteLine(w);
+
+#endregion
+
+
+#region Delegados
+delegate int Operation(int a, int b);
+public delegate void Show(string message);
+public delegate void Show2(string message, string message2);
+#endregion
+
+public class Functions
+{
+    public static int Sum(int x, int y) => x + y;
+    public static int Mul(int num1, int num2) => num1 * num2;
+
+    public static void ConsoleShow(string m) => Console.WriteLine(m.ToUpper());
+
+    public static void Some(string name, string lastName, Show fn)
+    {
+        Console.WriteLine("Hago algo al inicio");
+        fn($"Hola {name} {lastName}");
+        Console.WriteLine("Hago algo al final");
+    }
+    
+    public static void SomeAction(string name, string lastName, Action<string> fn)
+    {
+        Console.WriteLine("Hago algo al inicio");
+        fn($"Hola {name} {lastName}");
+        Console.WriteLine("Hago algo al final");
+    }
+}
+</script>
+<script>
+window.PAGINA = {
+  "archivo": "26-ProgramacionFuncional",
+  "proyecto": "FunctionalProgramming",
+  "resumen": "En programación funcional las funciones se tratan como <b>valores</b>: se guardan en variables y se mandan a otros métodos. Se ven los <b>delegados</b> propios (<code>Operation</code>, <code>Show</code>) y los integrados <code>Action</code>, <code>Func</code> y <code>Predicate</code>, con expresiones <b>lambda</b>.",
+  "tipos": [
+    "Operation",
+    "Show",
+    "Show2",
+    "Functions",
+    "Action",
+    "Func",
+    "Predicate"
+  ],
+  "bloques": [
+    {
+      "de": 1,
+      "a": 10,
+      "color": "archivo",
+      "titulo": "Using y delegado Operation",
+      "intro": "Este proyecto usa top-level statements: no hay clase Program ni Main."
+    },
+    {
+      "de": 11,
+      "a": 17,
+      "color": "main",
+      "titulo": "Delegado multicast"
+    },
+    {
+      "de": 18,
+      "a": 45,
+      "color": "main",
+      "titulo": "Action",
+      "intro": "Delegado que <b>no regresa</b> valor."
+    },
+    {
+      "de": 46,
+      "a": 55,
+      "color": "main",
+      "titulo": "Func",
+      "intro": "Delegado que <b>sí regresa</b> valor."
+    },
+    {
+      "de": 56,
+      "a": 84,
+      "color": "main",
+      "titulo": "Predicate",
+      "intro": "Delegado que regresa <b>bool</b>."
+    },
+    {
+      "de": 85,
+      "a": 90,
+      "color": "funcion",
+      "titulo": "Declaración de delegados"
+    },
+    {
+      "de": 91,
+      "a": 111,
+      "color": "clase",
+      "titulo": "La clase Functions"
+    }
+  ],
+  "notas": {
+    1: [
+      "Directiva using (sin uso)",
+      "Agregada automáticamente; no se usa."
+    ],
+    3: [
+      "Delegado Operation",
+      "Guarda en la variable el método <code>Functions.Sum</code>. Una variable que guarda un método."
+    ],
+    5: [
+      "Llama al delegado",
+      "Ejecuta <code>Sum(2, 3)</code>: imprime <b>5</b>."
+    ],
+    6: [
+      "Cambia el método",
+      "Ahora apunta a <code>Mul</code>."
+    ],
+    7: [
+      "Llama al delegado",
+      "Ejecuta <code>Mul(2, 3)</code>: imprime <b>6</b>."
+    ],
+    11: [
+      "Delegado Show",
+      "Primero apunta a <code>Console.WriteLine</code>; luego <code>+=</code> le agrega otro método (<b>multicast</b>)."
+    ],
+    12: [
+      "Llama al delegado",
+      "Ejecuta los dos métodos: imprime <b>Hola Mundo</b> y <b>HOLA MUNDO</b>."
+    ],
+    16: [
+      "Delegado como parámetro",
+      "Manda <code>cw</code> a otro método para que lo ejecute."
+    ],
+    18: [
+      "Región Action",
+      "Agrupa el código de Action."
+    ],
+    21: [
+      "Variable hi",
+      "Las lambdas pueden usar variables de afuera."
+    ],
+    22: [
+      "Action con un método",
+      "Guarda <code>Console.WriteLine</code> en un <code>Action&lt;string&gt;</code>."
+    ],
+    23: [
+      "Action con lambda",
+      "<code>(a, b) =&gt; { … }</code> es una función sin nombre."
+    ],
+    25: [
+      "Cuerpo de la lambda",
+      "Usa <code>hi</code> y los dos parámetros."
+    ],
+    28: [
+      "Lambda de una línea",
+      "Con una sola instrucción no hacen falta llaves."
+    ],
+    30: [
+      "Llama a la lambda",
+      "Imprime <b> Hola José A. Cantú M</b>."
+    ],
+    31: [
+      "Llama a la lambda",
+      "Imprime con tres datos."
+    ],
+    35: [
+      "Lambda como argumento",
+      "Manda la lambda directamente al método."
+    ],
+    37: [
+      "Cuerpo",
+      "Imprime <b>soy una expresión lamdba …</b>."
+    ],
+    42: [
+      "Action como argumento",
+      "Manda la variable <code>ShowMessage</code>."
+    ],
+    46: [
+      "Región Func",
+      "Agrupa el código de Func."
+    ],
+    48: [
+      "Func sin parámetros",
+      "El <b>último</b> tipo es lo que regresa: aquí un <code>int</code>."
+    ],
+    49: [
+      "Func con parámetro",
+      "Recibe un <code>int</code> (el límite) y regresa un <code>int</code>."
+    ],
+    51: [
+      "Llama",
+      "Imprime un número entre 0 y 99."
+    ],
+    52: [
+      "Llama",
+      "Imprime un número entre 0 y 9999."
+    ],
+    56: [
+      "Región Predicate",
+      "Agrupa el código de Predicate."
+    ],
+    60: [
+      "Predicate",
+      "Recibe una palabra y regresa <code>true</code> si tiene espacio o la letra A."
+    ],
+    61: [
+      "Prueba",
+      "“beer” no tiene espacio ni A: <b>False</b>."
+    ],
+    62: [
+      "Prueba",
+      "Tiene espacios: <b>True</b>."
+    ],
+    66: [
+      "Lista de palabras",
+      "Cinco palabras."
+    ],
+    68: [
+      "beer",
+      ""
+    ],
+    69: [
+      "patito",
+      ""
+    ],
+    70: [
+      "sandia",
+      ""
+    ],
+    71: [
+      "hola mundo",
+      ""
+    ],
+    72: [
+      "c#",
+      ""
+    ],
+    74: [
+      "FindAll con Predicate",
+      "<code>FindAll</code> se queda con las palabras para las que el predicado da true."
+    ],
+    75: [
+      "foreach",
+      "Imprime patito, sandia y hola mundo."
+    ],
+    79: [
+      "FindAll con lambda",
+      "La lambda niega el predicado: las que <b>no</b> cumplen."
+    ],
+    80: [
+      "foreach",
+      "Imprime beer y c#."
+    ],
+    85: [
+      "Región Delegados",
+      "Agrupa los delegados propios."
+    ],
+    86: [
+      "Delegado Operation",
+      "Define una “firma”: recibe dos <code>int</code> y regresa un <code>int</code>. Sum y Mul la cumplen."
+    ],
+    87: [
+      "Delegado Show",
+      "Recibe un string y no regresa nada."
+    ],
+    88: [
+      "Delegado Show2",
+      "Recibe dos strings (no se usa)."
+    ],
+    91: [
+      "Declaración de clase",
+      "Agrupa los métodos de apoyo."
+    ],
+    93: [
+      "Sum",
+      "Suma con cuerpo de expresión (<code>=&gt;</code>)."
+    ],
+    94: [
+      "Mul",
+      "Multiplica."
+    ],
+    96: [
+      "ConsoleShow",
+      "Imprime el texto en mayúsculas."
+    ],
+    98: [
+      "Some",
+      "Recibe un delegado <code>Show</code> y lo ejecuta entre dos mensajes."
+    ],
+    100: [
+      "Imprime",
+      "Antes."
+    ],
+    101: [
+      "Ejecuta el delegado",
+      "Llama a lo que se haya mandado."
+    ],
+    102: [
+      "Imprime",
+      "Después."
+    ],
+    105: [
+      "SomeAction",
+      "Igual que <code>Some</code> pero recibe un <code>Action&lt;string&gt;</code>."
+    ],
+    107: [
+      "Imprime",
+      "Antes."
+    ],
+    108: [
+      "Ejecuta el Action",
+      "Llama a lo que se haya mandado."
+    ],
+    109: [
+      "Imprime",
+      "Después."
+    ]
+  },
+  "flujo": [
+    "Guarda <code>Sum</code> en <code>mySum</code>, la llama, la cambia a <code>Mul</code> y la llama otra vez.",
+    "Crea el delegado multicast <code>cw</code> y lo ejecuta (dos métodos).",
+    "Muestra <code>Action</code>: con un método, con lambdas y mandando una lambda a <code>SomeAction</code>.",
+    "Muestra <code>Func</code>: dos funciones que regresan números al azar.",
+    "Muestra <code>Predicate</code> y lo usa con <code>FindAll</code> para filtrar una lista de palabras."
+  ],
+  "salida": "5\n6\n\n-------------------------\n\nHola Mundo\nHOLA MUNDO\n\n-------------------------\n\nHago algo al inicio\nHola Juan Guevara\nHOLA JUAN GUEVARA\nHago algo al final\n\n-------------------------\n\n Hola José A. Cantú M\n Hola José A. Cantú M. Deeloper\n\n-------------------------\n\nHago algo al inicio\nHola José A. Cantú M.\nsoy una expresión lamdba Hola José A. Cantú M.\nHago algo al final\n\n-------------------------\n\nHago algo al inicio\nHola José A Cantú M\nHago algo al final\n(un número al azar de 0 a 99)\n(un número al azar de 0 a 9999)\n\n-------------------------\n\nFalse\nTrue\n\n-------------------------\n\npatito\nsandia\nhola mundo\n\n-------------------------\n\nbeer\nc#",
+  "salidaNota": "Los dos números de <code>Func</code> cambian cada vez porque son al azar.",
+  "clave": "<b>Delegado</b> = variable que guarda un método. <code>Action</code> (no regresa), <code>Func</code> (regresa) y <code>Predicate</code> (bool) son delegados ya hechos, y una <b>lambda</b> es una función sin nombre para dárselos."
+};
+</script>
+<script src="_recursos/anotado.js?v=5"></script>
+</body>
+</html>

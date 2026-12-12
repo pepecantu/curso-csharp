@@ -1,0 +1,71 @@
+@startuml EntityFramework
+' Diagrama de clases de los proyectos BD y EntityFrameworkSystem (curso C# de Héctor de León)
+' Fuente: D:\Archivos\HdeLeon\CsharpCourse\BD\*.cs y EntityFrameworkSystem\Program.cs
+
+title Entity Framework: DbContext, entidades y CRUD sin SQL
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam noteBackgroundColor #FFFDE7
+skinparam noteBorderColor #C9B458
+hide empty members
+
+class DbContext <<EF Core>>
+
+class CsharpDbContext {
+    + Beers : DbSet<Beer>
+    + Brands : DbSet<Brand>
+    # OnConfiguring(optionsBuilder) : void
+    # OnModelCreating(modelBuilder) : void
+}
+
+class Beer {
+    + Id : int
+    + Name : string
+    + BrandId : int
+    + Brand : Brand
+}
+
+class Brand {
+    + Id : int
+    + Name : string
+    + Beers : ICollection<Beer>
+}
+
+class Program <<EntityFrameworkSystem>> {
+    {static} + Main(args : string[]) : void
+    {static} + Show(optionsBuilder) : void
+    {static} + Add(optionsBuilder) : void
+    {static} + Edit(optionsBuilder) : void
+    {static} + Delete(optionsBuilder) : void
+}
+
+DbContext <|-- CsharpDbContext
+CsharpDbContext o-- Beer : DbSet
+CsharpDbContext o-- Brand : DbSet
+Brand "1" -- "*" Beer : FK_Beer_Brand
+Program ..> CsharpDbContext : using
+
+note right of CsharpDbContext
+  **Modelo generado desde la BD** (Scaffold-DbContext).
+  <code>
+  entity.HasOne(d => d.Brand).WithMany(p => p.Beers)
+        .HasForeignKey(d => d.BrandId)
+  </code>
+end note
+
+note bottom of Program
+  **CRUD con EF**
+  <code>
+  using (var context = new CsharpDbContext(options))
+  {
+      context.Add(beer);            // Agregar
+      context.Entry(beer).State = EntityState.Modified; // Editar
+      context.Beers.Remove(beer);   // Eliminar
+      context.SaveChanges();        // Guarda todo
+  }
+  </code>
+  **Mostrar** con LINQ: from b in Context.Beers orderby b.Name
+  select b).Include(b => b.Brand).ToList()
+end note
+@enduml

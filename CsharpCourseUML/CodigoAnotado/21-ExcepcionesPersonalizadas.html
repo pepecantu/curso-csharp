@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>21 · ExcepcionesPersonalizadas – código anotado</title>
+<link rel="stylesheet" href="_recursos/anotado.css?v=3">
+<script src="_recursos/tema.js?v=3"></script>
+</head>
+<body>
+<script type="text/plain" id="codigo" data-fuente="ExcepcionesPersonalizadas\Program.cs">using System;
+
+namespace ExcepcionesPersonalizadas
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            try
+            {
+                Beer beer = new Beer()
+                {
+                    Name = "London Porter",
+                    //Brand = "Fuller's"
+                };
+
+                Console.WriteLine(beer);
+            }catch(InvalidBeerException ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+        }
+    }
+
+    public class InvalidBeerException : Exception
+    {
+        public InvalidBeerException() : 
+            base("La cerveza no tiene marca, por lo cual es invalida")
+        {
+
+        }
+    }
+
+    class Beer
+    {
+        public string Name { get; set; }
+        public string Brand { get; set; }
+
+        // Sobreescribir para tener otro formato distinto al default
+        public override string ToString()
+        {
+            if (Name == null || Brand == null)
+                throw new InvalidBeerException();
+
+            return $"Cerveza: {Name}, Marca: {Brand} ";
+        }
+    }
+}
+
+</script>
+<script>
+window.PAGINA = {
+  "archivo": "21-ExcepcionesPersonalizadas",
+  "proyecto": "ExcepcionesPersonalizadas",
+  "resumen": "Se puede crear una <b>excepción propia</b> heredando de <code>Exception</code>. Aquí <code>InvalidBeerException</code> se lanza cuando una cerveza no tiene marca.",
+  "bloques": [
+    {
+      "de": 1,
+      "a": 4,
+      "color": "archivo",
+      "titulo": "El archivo y el namespace"
+    },
+    {
+      "de": 5,
+      "a": 28,
+      "color": "main",
+      "titulo": "Program y Main",
+      "intro": "Crea una cerveza sin marca y la imprime dentro de un try."
+    },
+    {
+      "de": 29,
+      "a": 37,
+      "color": "hija",
+      "titulo": "Mi excepción personalizada",
+      "intro": "Hereda de <code>Exception</code> y manda su mensaje al constructor base."
+    },
+    {
+      "de": 38,
+      "a": 53,
+      "color": "clase",
+      "titulo": "La clase Beer",
+      "intro": "Lanza la excepción propia cuando le falta un dato."
+    }
+  ],
+  "notas": {
+    1: [
+      "Directiva using",
+      "Importa <code>System</code>."
+    ],
+    3: [
+      "Namespace",
+      "Agrupa el código."
+    ],
+    5: [
+      "Declaración de clase",
+      "Define <code>Program</code>."
+    ],
+    7: [
+      "Método Main (punto de entrada)",
+      "Lo primero que ejecuta .NET."
+    ],
+    9: [
+      "try",
+      "Código que puede lanzar la excepción."
+    ],
+    11: [
+      "Crea la cerveza",
+      "Inicializador de objeto: asigna propiedades al crearla."
+    ],
+    13: [
+      "Name",
+      "Solo se asigna el nombre."
+    ],
+    14: [
+      "Brand comentada",
+      "La marca está comentada, así que <code>Brand</code> queda en <b>null</b>."
+    ],
+    17: [
+      "Imprime la cerveza",
+      "Llama a <code>ToString()</code>, que lanza la excepción."
+    ],
+    18: [
+      "catch específico",
+      "Atrapa mi excepción personalizada."
+    ],
+    20: [
+      "Imprime el mensaje",
+      "Imprime <b>La cerveza no tiene marca, por lo cual es invalida</b>."
+    ],
+    22: [
+      "catch general",
+      "Atrapa cualquier otra excepción."
+    ],
+    24: [
+      "Imprime el mensaje",
+      "No se ejecuta aquí."
+    ],
+    29: [
+      "Clase de excepción",
+      "<code>: Exception</code> la convierte en una excepción que se puede lanzar y atrapar."
+    ],
+    31: [
+      "Constructor",
+      "Constructor sin parámetros."
+    ],
+    32: [
+      "Mensaje fijo",
+      "<code>base(...)</code> manda el texto a <code>Exception</code>; luego se lee con <code>ex.Message</code>."
+    ],
+    38: [
+      "Declaración de clase",
+      "Define <code>Beer</code>."
+    ],
+    40: [
+      "Propiedad Name",
+      "Nombre de la cerveza."
+    ],
+    41: [
+      "Propiedad Brand",
+      "Marca de la cerveza."
+    ],
+    43: [
+      "Comentario",
+      "Cambia el formato por defecto de <code>ToString()</code>."
+    ],
+    44: [
+      "ToString sobreescrito",
+      "<code>override</code> reemplaza el <code>ToString</code> de <code>object</code>."
+    ],
+    46: [
+      "Validación",
+      "Si falta el nombre o la marca, el objeto no es válido."
+    ],
+    47: [
+      "throw",
+      "Lanza mi excepción: interrumpe el método y salta al catch."
+    ],
+    49: [
+      "Regresa el texto",
+      "Solo se llega aquí si ambos datos existen."
+    ]
+  },
+  "flujo": [
+    "Crea una <code>Beer</code> con nombre pero sin marca.",
+    "<code>Console.WriteLine(beer)</code> llama a <code>ToString()</code>.",
+    "<code>ToString()</code> ve que <code>Brand</code> es null y lanza <code>InvalidBeerException</code>.",
+    "El <code>catch (InvalidBeerException)</code> la atrapa e imprime su mensaje."
+  ],
+  "salida": "La cerveza no tiene marca, por lo cual es invalida",
+  "clave": "Una excepción propia es una clase que <b>hereda de Exception</b>. Se lanza con <code>throw</code> y se atrapa con su propio <code>catch</code>, que va antes del general."
+};
+</script>
+<script src="_recursos/anotado.js?v=5"></script>
+</body>
+</html>

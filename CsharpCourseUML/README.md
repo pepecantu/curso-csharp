@@ -4,7 +4,7 @@ Diagramas en PlantUML (`.puml`) hechos a partir del código del curso, con notas
 
 ## Organización
 
-- Una carpeta por capítulo del curso (`01-IntroduccionCSharp`, `02-POO`, `03-JsonYColecciones`), y dentro una carpeta por tema, numerada en el orden del capítulo.
+- Una carpeta por capítulo del curso (`01-IntroduccionCSharp`, `02-POO`, `03-JsonYColecciones`, `04-ExcepcionesYLinq`, `05-BaseDeDatos`, `06-ProgramacionFuncional`), y dentro una carpeta por tema, numerada en el orden del capítulo.
 - El código ya no se copia aquí: cada tema enlaza a su `Program.cs` original en `CsharpCourse` y a su página de código anotado en `CodigoAnotado`.
 - Excepción: `02-POO\01-ClasesYObjetos\Program.cs` se conserva porque tiene comentarios de estudio propios.
 - Todas las imágenes exportadas van a `out\` en la raíz.
@@ -46,6 +46,28 @@ Temas: Creación de un proyecto, Variables, Tipos de datos, Funciones, Sentencia
 | 04 Métodos comunes de List | [ListMetodos.puml](03-JsonYColecciones/04-ListMetodos/ListMetodos.puml) | [Program.cs](../CsharpCourse/LISTCommonMethods/Program.cs) | [17-ListMetodos.html](CodigoAnotado/17-ListMetodos.html) |
 | 05 Tipos anónimos | [TiposAnonimos.puml](03-JsonYColecciones/05-TiposAnonimos/TiposAnonimos.puml) | [Program.cs](../CsharpCourse/TiposAnonimos/Program.cs) | [18-TiposAnonimos.html](CodigoAnotado/18-TiposAnonimos.html) |
 | 06 Tuplas | [Tuplas.puml](03-JsonYColecciones/06-Tuplas/Tuplas.puml) | [Program.cs](../CsharpCourse/Tuplas/Program.cs) | [19-Tuplas.html](CodigoAnotado/19-Tuplas.html) |
+
+### Capítulo 4: Excepciones y LINQ
+
+| Tema | Diagrama | Código | Código anotado |
+|---|---|---|---|
+| 01 Excepciones: try, catch y finally | [Excepciones.puml](04-ExcepcionesYLinq/01-Excepciones/Excepciones.puml) | [Program.cs](../CsharpCourse/Excepciones/Program.cs) | [20-Excepciones.html](CodigoAnotado/20-Excepciones.html) |
+| 02 Excepciones personalizadas | [ExcepcionesPersonalizadas.puml](04-ExcepcionesYLinq/02-ExcepcionesPersonalizadas/ExcepcionesPersonalizadas.puml) | [Program.cs](../CsharpCourse/ExcepcionesPersonalizadas/Program.cs) | [21-ExcepcionesPersonalizadas.html](CodigoAnotado/21-ExcepcionesPersonalizadas.html) |
+| 03 LINQ | [Linq.puml](04-ExcepcionesYLinq/03-Linq/Linq.puml) | [Program.cs](../CsharpCourse/LINQ/Program.cs) | [22-Linq.html](CodigoAnotado/22-Linq.html) |
+| 04 LINQ Join | [LinqJoin.puml](04-ExcepcionesYLinq/04-LinqJoin/LinqJoin.puml) | [Program.cs](../CsharpCourse/LINQ_Join/Program.cs) | [23-LinqJoin.html](CodigoAnotado/23-LinqJoin.html) |
+
+### Capítulo 5: Base de datos y Entity Framework
+
+| Tema | Diagrama | Código | Código anotado |
+|---|---|---|---|
+| 01 Base de datos con ADO.NET | [BaseDeDatos.puml](05-BaseDeDatos/01-BaseDeDatos/BaseDeDatos.puml) | [Program.cs](../CsharpCourse/BaseDeDatos/Program.cs) | [24-BaseDeDatos.html](CodigoAnotado/24-BaseDeDatos.html) |
+| 02 Entity Framework | [EntityFramework.puml](05-BaseDeDatos/02-EntityFramework/EntityFramework.puml) | [Program.cs](../CsharpCourse/EntityFrameworkSystem/Program.cs) | [25-EntityFramework.html](CodigoAnotado/25-EntityFramework.html) |
+
+### Capítulo 6: Programación funcional
+
+| Tema | Diagrama | Código | Código anotado |
+|---|---|---|---|
+| 01 Delegados, Action, Func, Predicate y lambdas | [ProgramacionFuncional.puml](06-ProgramacionFuncional/01-ProgramacionFuncional/ProgramacionFuncional.puml) | [Program.cs](../CsharpCourse/FunctionalProgramming/Program.cs) | [26-ProgramacionFuncional.html](CodigoAnotado/26-ProgramacionFuncional.html) |
 
 ## Cómo verlos en VS Code
 
